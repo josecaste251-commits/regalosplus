@@ -184,6 +184,14 @@ img{display:block}
 .add.done .ok{display:inline}
 .add.done .lbl{display:none}
 
+.wa-btns{display:grid;gap:8px;margin-top:12px}
+.wa-btns .btn{width:100%;justify-content:center;gap:6px;white-space:normal;text-align:center;line-height:1.2}
+@media (max-width:520px){.wa-btns .btn{font-size:10.5px;letter-spacing:.06em;padding:9px 8px;min-height:40px}.wa-btns .btn svg{display:none}}
+.wa-q{background:#1f9e57;border-color:#1f9e57;color:#fff}.wa-q:hover{background:#178a4b;border-color:#178a4b}
+#pdQuote{background:#1f9e57;border-color:#1f9e57;color:#fff;gap:8px}
+.mod-note{display:flex;gap:8px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:14px;background:rgba(185,208,184,.35);color:var(--ink);font-size:14.5px;line-height:1.45}
+.mod-note svg{flex:none;width:18px;height:18px;margin-top:1px}
+
 /* Banda de ofertas */
 .band{background:var(--ink);color:var(--white);border-radius:var(--r-img);padding:40px 24px;display:grid;gap:18px}
 .band h2{font-size:clamp(30px,5vw,48px);line-height:1.05}
@@ -516,8 +524,13 @@ var IC={
 
 /* ---------- precios y ofertas ---------- */
 function activeOffers(){var t=todayMGA();return (S.offers||[]).filter(function(o){return o.active&&(!o.start||o.start<=t)&&(!o.end||o.end>=t)})}
-function priceOf(p){var base=Number(p.price)||0,best=null,bestPrice=base;activeOffers().forEach(function(o){var hit=o.target==='all'||o.target==='prod:'+p.id||(o.target.indexOf('cat:')===0&&p.cats.indexOf(o.target.slice(4))>=0);if(!hit)return;var np=o.type==='percent'?Math.round(base*(1-Number(o.value)/100)):Number(o.value);if(np<bestPrice){bestPrice=np;best=o}});var compare=best?Math.max(base,Number(p.compareAt)||0):(Number(p.compareAt)>base?Number(p.compareAt):null);return {now:bestPrice,was:compare,offer:best,label:best?(best.label||'SALE'):(compare?'SALE':(p.tag||''))}}
-function priceHTML(p){var pr=priceOf(p);if(!(pr.now>0))return '<div class="price"><span class="now ask">Precio a consultar</span></div>';return '<div class="price"><span class="now'+(pr.was?' sale':'')+'">'+money(pr.now)+'</span>'+(pr.was?'<s>'+money(pr.was)+'</s>':'')+'</div>'}
+function priceOf(p){var base=0,best=null,bestPrice=base;activeOffers().forEach(function(o){var hit=o.target==='all'||o.target==='prod:'+p.id||(o.target.indexOf('cat:')===0&&p.cats.indexOf(o.target.slice(4))>=0);if(!hit)return;var np=o.type==='percent'?Math.round(base*(1-Number(o.value)/100)):Number(o.value);if(np<bestPrice){bestPrice=np;best=o}});var compare=best?Math.max(base,Number(p.compareAt)||0):(Number(p.compareAt)>base?Number(p.compareAt):null);return {now:bestPrice,was:compare,offer:best,label:best?(best.label||'SALE'):(compare?'SALE':(p.tag||''))}}
+/* Precios ocultos al público (pedido de la clienta): todo se cotiza por WhatsApp. */
+function priceHTML(p){return ''}
+function fotoUrl(p){try{return new URL(imgSrc(p.img),location.href).href.split('#')[0]}catch(e){return ''}}
+function waCotizar(p){return waLink('Hola, quiero cotizar el precio de "'+p.name+'".\n¿Me pueden dar el precio y la disponibilidad?\nFoto: '+fotoUrl(p))}
+function waPersonalizar(p){return waLink('Hola, quiero personalizar mi pedido basado en "'+p.name+'".\nFoto: '+fotoUrl(p)+'\nMe gustaría cambiar: ')}
+function waBtns(p){return '<div class="wa-btns"><a class="btn btn-sm wa-q" target="_blank" rel="noopener" href="'+esc(waCotizar(p))+'">'+IC.wa.replace('<svg','<svg width="16" height="16"')+' Cotizar precio</a><a class="btn btn-soft btn-sm wa-p" target="_blank" rel="noopener" href="'+esc(waPersonalizar(p))+'">Personalizar mi pedido</a></div>'}
 function tagHTML(p){if(!p.stock)return '<span class="tag out">Agotado</span>';var pr=priceOf(p);if(!pr.label)return '';var cls=/LIMITADA/i.test(pr.label)?'lim':(/SALE|OFERTA/i.test(pr.label)?'sale':'');return '<span class="tag '+cls+'">'+esc(pr.label)+'</span>'}
 function visibleProducts(){return S.products.filter(function(p){return p.published})}
 function catById(id){return S.categories.filter(function(c){return c.id===id})[0]}
@@ -590,7 +603,7 @@ function renderCart(){
 /* ---------- vistas ---------- */
 function pcard(p,i){
  return '<article class="pcard rv" style="--d:'+((i%4)*60)+'ms"><a class="pl" href="#producto-'+esc(p.slug)+'"><div class="frame'+(p.stock?'':' out')+'">'+tagHTML(p)+img(p.img,p.name)+'</div><h3>'+esc(p.name)+'</h3>'+priceHTML(p)+'</a>'+
- (p.stock?'<button class="btn btn-soft btn-sm add" data-add="'+esc(p.id)+'"><span class="lbl">Añadir al carrito</span><span class="ok">'+IC.check+' Agregado</span></button>':'<button class="btn btn-soft btn-sm add" disabled>Agotado</button>')+'</article>';
+ (p.stock?waBtns(p):'<button class="btn btn-soft btn-sm add" disabled>Agotado</button>')+'</article>';
 }
 function wireAdd(root){$$('[data-add]',root).forEach(function(b){b.onclick=function(){var p=prodById(b.dataset.add);var hasReq=(p.options||[]).some(function(o){return o.type==='select'});var opts={};(p.options||[]).forEach(function(o){if(o.type==='select'&&o.choices[0])opts[o.name]=o.choices[0].label});addToCart(p,opts,1);flashBtn(b);toast('Agregado a tu bolsa'+(hasReq?' con las opciones básicas':''))}})}
 function flashBtn(b){b.classList.add('done');clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove('done')},1200)}
@@ -622,23 +635,23 @@ function customHTML(){
 }
 function wireCustom(){var f=$('#customForm');if(!f)return;var a=$('#cf-send');function build(){var t='SOLICITUD DE REGALO PERSONALIZADO\n\nCliente: '+$('#cf-name').value.trim()+'\nTipo: '+$('#cf-tipo').value+'\nOcasión: '+$('#cf-oc').value+'\nColores: '+($('#cf-col').value.trim()||'A elección')+'\nPresupuesto: '+($('#cf-bud').value.trim()?money($('#cf-bud').value.replace(/\D/g,'')):'Por definir')+'\nDedicatoria: '+($('#cf-ded').value.trim()||'Sin dedicatoria')+'\nDetalles: '+($('#cf-det').value.trim()||'Ninguno');a.href=waLink(t)}build();f.addEventListener('input',build);f.addEventListener('submit',function(e){e.preventDefault()});a.addEventListener('click',function(e){if(!$('#cf-name').value.trim()){e.preventDefault();$('#cf-name').classList.add('bad');$('#cf-name-err').textContent='Escribe tu nombre para que sepamos quién eres.';$('#cf-name').focus();return}$('#cf-name').classList.remove('bad');$('#cf-name-err').textContent='';toast('Abriendo WhatsApp con tu idea')})}
 
-var cat={q:'',c:'all',price:'all',sort:'feat'};
+var cat={q:'',c:'all',price:'all',sort:'feat'};if(cat.sort==='asc'||cat.sort==='desc')cat.sort='feat';
 function vCatalog(title,sub,preset){
  if(preset)cat.c=preset;
  var cats=S.categories.filter(function(c){return c.visible});
  return '<section class="wrap"><div class="page-title"><p class="eyebrow">'+esc(S.settings.name)+'</p><h1 style="margin-top:10px">'+esc(title)+'</h1>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div>'+
  '<div class="tools"><div class="field"><label for="q" class="lab">Buscar</label><input class="in" id="q" type="search" placeholder="Rosas, tulipanes, desayuno..." value="'+esc(cat.q)+'" enterkeyhint="search"></div>'+
- '<div class="field"><label for="pr" class="lab">Precio</label><select class="in" id="pr"><option value="all">Todos los precios</option><option value="0-1000">Hasta C$1,000</option><option value="1000-1500">C$1,000 a C$1,500</option><option value="1500-99999">Más de C$1,500</option></select></div>'+
- '<div class="field"><label for="so" class="lab">Ordenar</label><select class="in" id="so"><option value="feat">Destacados</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option><option value="new">Más nuevos</option></select></div></div>'+
+ ''+
+ '<div class="field"><label for="so" class="lab">Ordenar</label><select class="in" id="so"><option value="feat">Destacados</option><option value="new">Más nuevos</option></select></div></div>'+
  '<div class="chips" role="group" aria-label="Filtrar por ocasión"><button class="chip" data-c="all" aria-pressed="'+(cat.c==='all')+'">Todo</button>'+cats.map(function(c){return '<button class="chip" data-c="'+esc(c.id)+'" aria-pressed="'+(cat.c===c.id)+'">'+esc(c.name)+'</button>'}).join('')+'</div>'+
  '<p class="count" id="count"></p><div class="grid" id="catGrid"></div></section>';
 }
 function filtered(onlyOffers){var list=visibleProducts().map(function(p,i){return {p:p,i:i}});if(onlyOffers)list=list.filter(function(x){return priceOf(x.p).was});if(cat.c!=='all')list=list.filter(function(x){return x.p.cats.indexOf(cat.c)>=0});var q=cat.q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');if(q)list=list.filter(function(x){return (x.p.name+' '+x.p.desc).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').indexOf(q)>=0});if(cat.price!=='all'){var r=cat.price.split('-').map(Number);list=list.filter(function(x){var n=priceOf(x.p).now;return n>=r[0]&&n<=r[1]})}list.sort(function(a,b){if(cat.sort==='asc')return priceOf(a.p).now-priceOf(b.p).now;if(cat.sort==='desc')return priceOf(b.p).now-priceOf(a.p).now;if(cat.sort==='new')return b.i-a.i;return (b.p.featured-a.p.featured)||(b.p.stock-a.p.stock)||a.i-b.i});return list.map(function(x){return x.p})}
 function wireCatalog(onlyOffers){
- $('#pr').value=cat.price;$('#so').value=cat.sort;
- function draw(){var g=$('#catGrid');var l=filtered(onlyOffers);g.classList.remove('swap');void g.offsetWidth;g.classList.add('swap');g.innerHTML=l.length?l.map(pcard).join(''):'<div class="empty" style="grid-column:1/-1"><p style="font:500 24px/1.2 var(--display);color:var(--ink)">No encontramos productos</p><p style="margin-top:8px">Prueba con otra palabra o quita los filtros.</p><button class="btn btn-ghost" style="margin-top:18px" id="clearF">Quitar filtros</button></div>';$('#count').textContent=l.length+(l.length===1?' producto':' productos');wireAdd(g);var cf=$('#clearF');if(cf)cf.onclick=function(){cat={q:'',c:'all',price:'all',sort:'feat'};$('#q').value='';$('#pr').value='all';$('#so').value='feat';$$('.chip').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.c==='all'))});draw()}}
+ $('#so').value=cat.sort;
+ function draw(){var g=$('#catGrid');var l=filtered(onlyOffers);g.classList.remove('swap');void g.offsetWidth;g.classList.add('swap');g.innerHTML=l.length?l.map(pcard).join(''):'<div class="empty" style="grid-column:1/-1"><p style="font:500 24px/1.2 var(--display);color:var(--ink)">No encontramos productos</p><p style="margin-top:8px">Prueba con otra palabra o quita los filtros.</p><button class="btn btn-ghost" style="margin-top:18px" id="clearF">Quitar filtros</button></div>';$('#count').textContent=l.length+(l.length===1?' producto':' productos');wireAdd(g);var cf=$('#clearF');if(cf)cf.onclick=function(){cat={q:'',c:'all',price:'all',sort:'feat'};$('#q').value='';$('#so').value='feat';$$('.chip').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.c==='all'))});draw()}}
  var t;$('#q').addEventListener('input',function(e){cat.q=e.target.value;clearTimeout(t);t=setTimeout(draw,120)});
- $('#pr').onchange=function(e){cat.price=e.target.value;draw()};$('#so').onchange=function(e){cat.sort=e.target.value;draw()};
+ $('#so').onchange=function(e){cat.sort=e.target.value;draw()};
  $$('.chip').forEach(function(b){b.onclick=function(){cat.c=b.dataset.c;$$('.chip').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});draw()}});
  draw();
 }
@@ -651,17 +664,17 @@ function vProduct(slug){
  var opts=(p.options||[]).map(function(o,i){if(o.type==='select')return '<div class="field"><label for="op'+i+'">'+esc(o.name)+'</label><select class="in" id="op'+i+'" data-opt="'+esc(o.name)+'">'+o.choices.map(function(ch){return '<option value="'+esc(ch.label)+'">'+esc(ch.label)+(Number(ch.extra)?' (+'+money(ch.extra)+')':'')+'</option>'}).join('')+'</select></div>';return '<div class="field"><label for="op'+i+'">'+esc(o.name)+' <span class="muted" style="text-transform:none;letter-spacing:0">(opcional)</span></label><input class="in" id="op'+i+'" data-opt="'+esc(o.name)+'" maxlength="160" placeholder="Escribe aquí" enterkeyhint="done"></div>'}).join('');
  return '<section class="wrap"><p class="crumb"><a href="#catalogo">Catálogo</a>'+(c?' / <a href="#ocasion-'+esc(c.id)+'">'+esc(c.name)+'</a>':'')+'</p><div class="pd">'+
  '<div class="frame reveal-img'+(p.stock?'':' out')+'">'+tagHTML(p)+img(p.img,p.name,'loading="eager"')+'</div>'+
- '<div><p class="eyebrow">'+esc(c?c.name:'Arreglo')+'</p><h1>'+esc(p.name)+'</h1><div id="pdPrice">'+priceHTML(p)+'</div><p class="stock '+(p.stock?'yes':'no')+'">'+(p.stock?'Disponible':'Agotado por ahora')+'</p><p class="desc">'+esc(p.desc)+'</p>'+
+ '<div><p class="eyebrow">'+esc(c?c.name:'Arreglo')+'</p><h1>'+esc(p.name)+'</h1><div id="pdPrice">'+priceHTML(p)+'</div><p class="stock '+(p.stock?'yes':'no')+'">'+(p.stock?'Disponible':'Agotado por ahora')+'</p><p class="desc">'+esc(p.desc)+'</p><p class="mod-note">'+IC.check+' Las temáticas, colores, nombres y algunos elementos se pueden elegir o cambiar a tu gusto.</p>'+
  (opts?'<div class="fgrid" style="margin-top:24px">'+opts+'</div>':'')+
  '<div class="row" style="margin-top:20px;justify-content:flex-start;gap:16px"><span class="label">Cantidad</span><div class="qty"><button id="qm" aria-label="Menos">−</button><span id="qv">1</span><button id="qp" aria-label="Más">+</button></div></div>'+
- '<div class="pd-actions">'+(p.stock?'<button class="btn btn-block add" id="pdAdd"><span class="lbl">Añadir al carrito</span><span class="ok">'+IC.check+' Agregado</span></button><button class="btn btn-ghost btn-block" id="pdBuy">Comprar ahora</button>':'<button class="btn btn-block" disabled>Agotado</button>')+'<a class="btn btn-soft btn-block" id="pdWa" target="_blank" rel="noopener" href="#">'+IC.wa.replace('<svg','<svg width="18" height="18"')+' Consultar por WhatsApp'+'</a></div></div></div>'+
+ '<div class="pd-actions">'+(p.stock?'<a class="btn btn-block" id="pdQuote" target="_blank" rel="noopener" href="'+esc(waCotizar(p))+'">'+IC.wa.replace('<svg','<svg width="18" height="18"')+' Cotizar precio</a><a class="btn btn-ghost btn-block" id="pdCustom" target="_blank" rel="noopener" href="'+esc(waPersonalizar(p))+'">Personalizar mi pedido</a><button class="btn btn-soft btn-block add" id="pdAdd"><span class="lbl">Añadir al carrito</span><span class="ok">'+IC.check+' Agregado</span></button><button class="btn btn-soft btn-block" id="pdBuy" hidden>Comprar ahora</button>':'<button class="btn btn-block" disabled>Agotado</button>')+'<a class="btn btn-soft btn-block" id="pdWa" target="_blank" rel="noopener" href="#" hidden>Consultar por WhatsApp</a></div></div></div>'+
  (rel.length?'<div class="sec"><div class="sec-head"><h2>También te puede gustar</h2></div><div class="grid">'+rel.map(pcard).join('')+'</div></div>':'')+'</section>';
 }
 function wireProduct(slug){
  var p=S.products.filter(function(x){return x.slug===slug})[0];if(!p)return;var q=1;
  function opts(){var o={};$$('[data-opt]').forEach(function(el){if(el.value.trim())o[el.dataset.opt]=el.value.trim()});return o}
  function unit(){return lineUnit({id:p.id,opts:opts()})}
- function upd(){var pr=priceOf(p);var u=unit();if(!(u>0)){var o=opts(),ex=Object.keys(o).map(function(k){return '\n'+k+': '+o[k]}).join('');$('#pdPrice').innerHTML=priceHTML(p);$('#pdWa').href=waLink('Hola, me interesa "'+p.name+'" (cantidad: '+q+').'+ex+'\n¿Me pueden dar el precio y disponibilidad?');return}$('#pdPrice').innerHTML='<div class="price"><span class="now'+(pr.was?' sale':'')+'">'+money(u)+'</span>'+(pr.was?'<s>'+money(pr.was+(u-pr.now))+'</s>':'')+'</div>';$('#pdWa').href=waLink('Hola, me interesa el producto "'+p.name+'" ('+money(u)+'). ¿Me das más información?')}
+ function upd(){var pr=priceOf(p);var u=unit();if(!(u>0)){var o=opts(),ex=Object.keys(o).map(function(k){return '\n'+k+': '+o[k]}).join('');$('#pdPrice').innerHTML=priceHTML(p);$('#pdWa').href=waLink('Hola, me interesa "'+p.name+'" (cantidad: '+q+').'+ex+'\n¿Me pueden dar el precio y disponibilidad?');if($('#pdQuote'))$('#pdQuote').href=waLink('Hola, quiero cotizar el precio de "'+p.name+'" (cantidad: '+q+').'+ex+'\n¿Me pueden dar el precio y la disponibilidad?\nFoto: '+fotoUrl(p));if($('#pdCustom'))$('#pdCustom').href=waLink('Hola, quiero personalizar mi pedido basado en "'+p.name+'" (cantidad: '+q+').'+ex+'\nFoto: '+fotoUrl(p)+'\nMe gustaría cambiar: ');return}$('#pdPrice').innerHTML='<div class="price"><span class="now'+(pr.was?' sale':'')+'">'+money(u)+'</span>'+(pr.was?'<s>'+money(pr.was+(u-pr.now))+'</s>':'')+'</div>';$('#pdWa').href=waLink('Hola, me interesa el producto "'+p.name+'" ('+money(u)+'). ¿Me das más información?')}
  $$('[data-opt]').forEach(function(el){el.addEventListener('input',upd);el.addEventListener('change',upd)});upd();
  $('#qm').onclick=function(){q=Math.max(1,q-1);$('#qv').textContent=q;upd()};$('#qp').onclick=function(){q=Math.min(20,q+1);$('#qv').textContent=q;upd()};
  if($('#pdAdd')){$('#pdAdd').onclick=function(){addToCart(p,opts(),q);flashBtn($('#pdAdd'));toast('Agregado a tu bolsa')};$('#pdBuy').onclick=function(){addToCart(p,opts(),q);location.hash='#checkout'}}
@@ -954,6 +967,8 @@ function aPedidos(v){
 /* ---------- inicio ---------- */
 /* Precios, descripciones y fotos vienen del organizador (precios/catalogo.json).
    Aquí no se edita nada: todo se cambia en /precios/. */
+var nuevosPorSec={};
+function nombreLegible(n,sec){n=String(n||'').trim();if(n&&!/^[0-9a-f]{6,}([ -][0-9a-f]{3,})*( \d+)?$/i.test(n)&&!/^\d+$/.test(n))return n;var c=catById(sec)||S.categories[0]||{name:'Regalo'};nuevosPorSec[sec]=(nuevosPorSec[sec]||0)+1;return 'Diseño '+String(c.name).toLowerCase()+' '+nuevosPorSec[sec]}
 function aplicarOrganizador(d){
  var it=(d&&d.items)||{};var porImg={};
  S.products.forEach(function(p){if(p.img&&p.img.src)porImg['base:'+p.img.src]=p});
@@ -966,7 +981,7 @@ function aplicarOrganizador(d){
    if(o.hidden)p.published=false;
    if(o.sec&&p.cats&&p.cats[0]!==o.sec){p.cats=[o.sec].concat(p.cats.filter(function(c){return c!==o.sec}))}
   }else if(k.indexOf('gh:')===0&&o.img&&!o.hidden){
-   var nm=o.name||'Producto nuevo',base=slugify(nm),sl=base,n=2;
+   var nm=nombreLegible(o.name,o.sec),base=slugify(nm),sl=base,n=2;
    while(S.products.some(function(x){return x.slug===sl}))sl=base+'-'+(n++);
    S.products.push({id:'o'+Math.abs(k.split('').reduce(function(a,c){return (a*31+c.charCodeAt(0))|0},7)),slug:sl,name:nm,desc:o.desc||'',price:Number(o.price)||0,compareAt:null,cats:[o.sec||((S.categories[0]||{}).id)],tag:'',stock:true,featured:false,best:false,published:true,img:{src:o.img},options:[{name:'Nombre o dedicatoria',type:'text',choices:[]}]});
   }

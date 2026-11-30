@@ -1,6 +1,6 @@
 {
  "v": 1,
- "actualizado": "2026-11-28T04:33:43.703Z",
+ "actualizado": "2026-11-30T16:26:15.183Z",
  "items": {
   "base:p4.webp": {
    "desc": "Peluche de Snoopy, globos metalizados con el número de años y estrellas, rosas rosadas, girasoles mini y chocolates Snickers. Base de madera rosada con lazo.",
@@ -843,6 +843,76 @@
    "img": "precios/fotos/cumpleanos/1795840417334-99-eeb3029a-a503-4230-8351-6188aa099b26-2.jpg",
    "sec": "cumpleanos",
    "name": "eeb3029a a503 4230 8351 6188aa099b26 2",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796055959882-0-f85af1f4-ab5f-42fa-ac1e-f45e477a7170.jpg": {
+   "img": "precios/fotos/cumpleanos/1796055959882-0-f85af1f4-ab5f-42fa-ac1e-f45e477a7170.jpg",
+   "sec": "cumpleanos",
+   "name": "f85af1f4 ab5f 42fa ac1e f45e477a7170",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796055959886-1-326e6dc3-987e-455b-9d33-4c9af3c5204d.jpg": {
+   "img": "precios/fotos/cumpleanos/1796055959886-1-326e6dc3-987e-455b-9d33-4c9af3c5204d.jpg",
+   "sec": "cumpleanos",
+   "name": "326e6dc3 987e 455b 9d33 4c9af3c5204d",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796055961180-2-77f63012-8cf7-416c-9821-952e4e9242b4.jpg": {
+   "img": "precios/fotos/cumpleanos/1796055961180-2-77f63012-8cf7-416c-9821-952e4e9242b4.jpg",
+   "sec": "cumpleanos",
+   "name": "77f63012 8cf7 416c 9821 952e4e9242b4",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796055961762-3-388f82f8-9ec1-4234-87ec-254fd402e24f.jpg": {
+   "img": "precios/fotos/cumpleanos/1796055961762-3-388f82f8-9ec1-4234-87ec-254fd402e24f.jpg",
+   "sec": "cumpleanos",
+   "name": "388f82f8 9ec1 4234 87ec 254fd402e24f",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796055962749-4-1345b5ec-6f22-4b42-a7c0-73907ff4972d.jpg": {
+   "img": "precios/fotos/cumpleanos/1796055962749-4-1345b5ec-6f22-4b42-a7c0-73907ff4972d.jpg",
+   "sec": "cumpleanos",
+   "name": "1345b5ec 6f22 4b42 a7c0 73907ff4972d",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796055963644-5-1664ff52-6005-4db6-9405-9d89a02c89c1.jpg": {
+   "img": "precios/fotos/cumpleanos/1796055963644-5-1664ff52-6005-4db6-9405-9d89a02c89c1.jpg",
+   "sec": "cumpleanos",
+   "name": "1664ff52 6005 4db6 9405 9d89a02c89c1",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796055964739-6-ec6055ee-75bb-43f6-8904-126aa08ea3b5.jpg": {
+   "img": "precios/fotos/cumpleanos/1796055964739-6-ec6055ee-75bb-43f6-8904-126aa08ea3b5.jpg",
+   "sec": "cumpleanos",
+   "name": "ec6055ee 75bb 43f6 8904 126aa08ea3b5",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796055965665-7-a367ca3b-bf37-4630-a90c-9d64a0c69b96.jpg": {
+   "img": "precios/fotos/cumpleanos/1796055965665-7-a367ca3b-bf37-4630-a90c-9d64a0c69b96.jpg",
+   "sec": "cumpleanos",
+   "name": "a367ca3b bf37 4630 a90c 9d64a0c69b96",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796055966727-8-71f87afa-b015-4c23-ae25-8af6fc17deb6.jpg": {
+   "img": "precios/fotos/cumpleanos/1796055966727-8-71f87afa-b015-4c23-ae25-8af6fc17deb6.jpg",
+   "sec": "cumpleanos",
+   "name": "71f87afa b015 4c23 ae25 8af6fc17deb6",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796055967774-9-3bb30f69-1759-4b97-ae21-63570053ca49.jpg": {
+   "img": "precios/fotos/cumpleanos/1796055967774-9-3bb30f69-1759-4b97-ae21-63570053ca49.jpg",
+   "sec": "cumpleanos",
+   "name": "3bb30f69 1759 4b97 ae21 63570053ca49",
    "price": 0,
    "desc": ""
   }

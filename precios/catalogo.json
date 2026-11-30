@@ -1,6 +1,6 @@
 {
  "v": 1,
- "actualizado": "2026-11-30T16:26:15.183Z",
+ "actualizado": "2026-11-30T16:33:29.757Z",
  "items": {
   "base:p4.webp": {
    "desc": "Peluche de Snoopy, globos metalizados con el número de años y estrellas, rosas rosadas, girasoles mini y chocolates Snickers. Base de madera rosada con lazo.",
@@ -913,6 +913,314 @@
    "img": "precios/fotos/cumpleanos/1796055967774-9-3bb30f69-1759-4b97-ae21-63570053ca49.jpg",
    "sec": "cumpleanos",
    "name": "3bb30f69 1759 4b97 ae21 63570053ca49",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796055996518-0-ec6055ee-75bb-43f6-8904-126aa08ea3b5.jpg": {
+   "img": "precios/fotos/cumpleanos/1796055996518-0-ec6055ee-75bb-43f6-8904-126aa08ea3b5.jpg",
+   "sec": "cumpleanos",
+   "name": "ec6055ee 75bb 43f6 8904 126aa08ea3b5",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796055996519-1-a367ca3b-bf37-4630-a90c-9d64a0c69b96.jpg": {
+   "img": "precios/fotos/cumpleanos/1796055996519-1-a367ca3b-bf37-4630-a90c-9d64a0c69b96.jpg",
+   "sec": "cumpleanos",
+   "name": "a367ca3b bf37 4630 a90c 9d64a0c69b96",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796055997413-2-71f87afa-b015-4c23-ae25-8af6fc17deb6.jpg": {
+   "img": "precios/fotos/cumpleanos/1796055997413-2-71f87afa-b015-4c23-ae25-8af6fc17deb6.jpg",
+   "sec": "cumpleanos",
+   "name": "71f87afa b015 4c23 ae25 8af6fc17deb6",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796055998492-3-f702f35d-d60f-4043-94b0-fe5816baa801.jpg": {
+   "img": "precios/fotos/cumpleanos/1796055998492-3-f702f35d-d60f-4043-94b0-fe5816baa801.jpg",
+   "sec": "cumpleanos",
+   "name": "f702f35d d60f 4043 94b0 fe5816baa801",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796055999230-4-4e0949a0-bc4d-47b9-a499-798aafeee0b4.jpg": {
+   "img": "precios/fotos/cumpleanos/1796055999230-4-4e0949a0-bc4d-47b9-a499-798aafeee0b4.jpg",
+   "sec": "cumpleanos",
+   "name": "4e0949a0 bc4d 47b9 a499 798aafeee0b4",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056000325-5-275697bc-6120-41d6-b567-e57aab45d3f0.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056000325-5-275697bc-6120-41d6-b567-e57aab45d3f0.jpg",
+   "sec": "cumpleanos",
+   "name": "275697bc 6120 41d6 b567 e57aab45d3f0",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056001364-6-3a71b0c3-6eb7-4ad9-a51d-eaa0966533c7.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056001364-6-3a71b0c3-6eb7-4ad9-a51d-eaa0966533c7.jpg",
+   "sec": "cumpleanos",
+   "name": "3a71b0c3 6eb7 4ad9 a51d eaa0966533c7",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056002269-7-088d1e54-2703-442d-81ff-a27527f9cb35.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056002269-7-088d1e54-2703-442d-81ff-a27527f9cb35.jpg",
+   "sec": "cumpleanos",
+   "name": "088d1e54 2703 442d 81ff a27527f9cb35",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056003384-8-f453628c-014f-442c-a508-a1d24d4b0b92.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056003384-8-f453628c-014f-442c-a508-a1d24d4b0b92.jpg",
+   "sec": "cumpleanos",
+   "name": "f453628c 014f 442c a508 a1d24d4b0b92",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056004205-9-feee1bd0-9d02-4263-af75-b82b50d20bee.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056004205-9-feee1bd0-9d02-4263-af75-b82b50d20bee.jpg",
+   "sec": "cumpleanos",
+   "name": "feee1bd0 9d02 4263 af75 b82b50d20bee",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056005292-10-91b493cb-0876-4438-a690-e523d4697a74.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056005292-10-91b493cb-0876-4438-a690-e523d4697a74.jpg",
+   "sec": "cumpleanos",
+   "name": "91b493cb 0876 4438 a690 e523d4697a74",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056006307-11-4f7dcd40-faf0-42cf-a0bc-f33b69704bfe.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056006307-11-4f7dcd40-faf0-42cf-a0bc-f33b69704bfe.jpg",
+   "sec": "cumpleanos",
+   "name": "4f7dcd40 faf0 42cf a0bc f33b69704bfe",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056007437-12-0674f35d-a6cb-4c79-b224-2dd8d812087b.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056007437-12-0674f35d-a6cb-4c79-b224-2dd8d812087b.jpg",
+   "sec": "cumpleanos",
+   "name": "0674f35d a6cb 4c79 b224 2dd8d812087b",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056008309-13-2942ba62-884c-42ed-98b8-3c2a3500663f.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056008309-13-2942ba62-884c-42ed-98b8-3c2a3500663f.jpg",
+   "sec": "cumpleanos",
+   "name": "2942ba62 884c 42ed 98b8 3c2a3500663f",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056009230-14-3b94ec6b-bd0b-46b7-88d5-84ac1ee71ec4.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056009230-14-3b94ec6b-bd0b-46b7-88d5-84ac1ee71ec4.jpg",
+   "sec": "cumpleanos",
+   "name": "3b94ec6b bd0b 46b7 88d5 84ac1ee71ec4",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056010392-15-c4758a6d-5da9-4937-9e7e-d8e9128cbb63.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056010392-15-c4758a6d-5da9-4937-9e7e-d8e9128cbb63.jpg",
+   "sec": "cumpleanos",
+   "name": "c4758a6d 5da9 4937 9e7e d8e9128cbb63",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056011226-16-e1307906-51fb-4023-b8b6-a0b68f7165fa.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056011226-16-e1307906-51fb-4023-b8b6-a0b68f7165fa.jpg",
+   "sec": "cumpleanos",
+   "name": "e1307906 51fb 4023 b8b6 a0b68f7165fa",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056012390-17-12a9b3f0-994d-481b-84d4-b87c40d3ae17.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056012390-17-12a9b3f0-994d-481b-84d4-b87c40d3ae17.jpg",
+   "sec": "cumpleanos",
+   "name": "12a9b3f0 994d 481b 84d4 b87c40d3ae17",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056013296-18-8085b219-1bea-4a25-a5e7-068cde018097.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056013296-18-8085b219-1bea-4a25-a5e7-068cde018097.jpg",
+   "sec": "cumpleanos",
+   "name": "8085b219 1bea 4a25 a5e7 068cde018097",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056014321-19-a33d234f-500f-4af9-881c-eb36c26a7529.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056014321-19-a33d234f-500f-4af9-881c-eb36c26a7529.jpg",
+   "sec": "cumpleanos",
+   "name": "a33d234f 500f 4af9 881c eb36c26a7529",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056339251-20-a21c4297-adcc-4da7-8e30-3270c2941bd1.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056339251-20-a21c4297-adcc-4da7-8e30-3270c2941bd1.jpg",
+   "sec": "cumpleanos",
+   "name": "a21c4297 adcc 4da7 8e30 3270c2941bd1",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056339252-21-51d44d0f-6bdd-4c3c-af07-724f35138811.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056339252-21-51d44d0f-6bdd-4c3c-af07-724f35138811.jpg",
+   "sec": "cumpleanos",
+   "name": "51d44d0f 6bdd 4c3c af07 724f35138811",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056340401-22-0969921c-b396-45ec-ba90-c3df4d6128d4.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056340401-22-0969921c-b396-45ec-ba90-c3df4d6128d4.jpg",
+   "sec": "cumpleanos",
+   "name": "0969921c b396 45ec ba90 c3df4d6128d4",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056341086-23-c8391678-14c9-4b54-bf11-0d10581fd347.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056341086-23-c8391678-14c9-4b54-bf11-0d10581fd347.jpg",
+   "sec": "cumpleanos",
+   "name": "c8391678 14c9 4b54 bf11 0d10581fd347",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056342062-24-54b15194-70d8-4fd5-9370-c9eae6402797.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056342062-24-54b15194-70d8-4fd5-9370-c9eae6402797.jpg",
+   "sec": "cumpleanos",
+   "name": "54b15194 70d8 4fd5 9370 c9eae6402797",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056343097-25-14395e6a-2a67-433d-8132-2ce71e01c7b7.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056343097-25-14395e6a-2a67-433d-8132-2ce71e01c7b7.jpg",
+   "sec": "cumpleanos",
+   "name": "14395e6a 2a67 433d 8132 2ce71e01c7b7",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056344185-26-1f777742-647c-4e7c-9899-a5d268bf6754.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056344185-26-1f777742-647c-4e7c-9899-a5d268bf6754.jpg",
+   "sec": "cumpleanos",
+   "name": "1f777742 647c 4e7c 9899 a5d268bf6754",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056345031-27-29414c33-1b6d-46d5-9b34-e75557b426e7.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056345031-27-29414c33-1b6d-46d5-9b34-e75557b426e7.jpg",
+   "sec": "cumpleanos",
+   "name": "29414c33 1b6d 46d5 9b34 e75557b426e7",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056346134-28-e8c011a0-e3ea-4450-becf-3670dfa851a5.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056346134-28-e8c011a0-e3ea-4450-becf-3670dfa851a5.jpg",
+   "sec": "cumpleanos",
+   "name": "e8c011a0 e3ea 4450 becf 3670dfa851a5",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056347160-29-487d973a-e0bd-442d-8e51-4bfdded193a0.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056347160-29-487d973a-e0bd-442d-8e51-4bfdded193a0.jpg",
+   "sec": "cumpleanos",
+   "name": "487d973a e0bd 442d 8e51 4bfdded193a0",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056348077-30-c2dc17e5-5eda-42ad-8b67-6dd3f6fcd47e.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056348077-30-c2dc17e5-5eda-42ad-8b67-6dd3f6fcd47e.jpg",
+   "sec": "cumpleanos",
+   "name": "c2dc17e5 5eda 42ad 8b67 6dd3f6fcd47e",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056349231-31-7eea07ad-1243-4f48-b392-ae981416709f.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056349231-31-7eea07ad-1243-4f48-b392-ae981416709f.jpg",
+   "sec": "cumpleanos",
+   "name": "7eea07ad 1243 4f48 b392 ae981416709f",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056350000-32-b82ca424-87be-433c-a720-a744017e5fd2.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056350000-32-b82ca424-87be-433c-a720-a744017e5fd2.jpg",
+   "sec": "cumpleanos",
+   "name": "b82ca424 87be 433c a720 a744017e5fd2",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056351081-33-063c96bd-8451-4554-9a7d-ffe160567ad3.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056351081-33-063c96bd-8451-4554-9a7d-ffe160567ad3.jpg",
+   "sec": "cumpleanos",
+   "name": "063c96bd 8451 4554 9a7d ffe160567ad3",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056352195-34-c2dc17e5-5eda-42ad-8b67-6dd3f6fcd47e.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056352195-34-c2dc17e5-5eda-42ad-8b67-6dd3f6fcd47e.jpg",
+   "sec": "cumpleanos",
+   "name": "c2dc17e5 5eda 42ad 8b67 6dd3f6fcd47e",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056353103-35-4db66230-f5c9-4d7c-ab9f-3c910478f24a.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056353103-35-4db66230-f5c9-4d7c-ab9f-3c910478f24a.jpg",
+   "sec": "cumpleanos",
+   "name": "4db66230 f5c9 4d7c ab9f 3c910478f24a",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056353984-36-07c83797-22a9-4402-8d34-fe3bab1e54d4.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056353984-36-07c83797-22a9-4402-8d34-fe3bab1e54d4.jpg",
+   "sec": "cumpleanos",
+   "name": "07c83797 22a9 4402 8d34 fe3bab1e54d4",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056355093-37-52fdc6ad-d22e-4afb-97b0-8315be481964.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056355093-37-52fdc6ad-d22e-4afb-97b0-8315be481964.jpg",
+   "sec": "cumpleanos",
+   "name": "52fdc6ad d22e 4afb 97b0 8315be481964",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056394359-38-07c83797-22a9-4402-8d34-fe3bab1e54d4.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056394359-38-07c83797-22a9-4402-8d34-fe3bab1e54d4.jpg",
+   "sec": "cumpleanos",
+   "name": "07c83797 22a9 4402 8d34 fe3bab1e54d4",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056394391-39-f176d353-9711-4edd-8229-b23987e60ea2.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056394391-39-f176d353-9711-4edd-8229-b23987e60ea2.jpg",
+   "sec": "cumpleanos",
+   "name": "f176d353 9711 4edd 8229 b23987e60ea2",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056400820-40-c6b272ee-6bd1-4d53-9ad5-ad917d694151.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056400820-40-c6b272ee-6bd1-4d53-9ad5-ad917d694151.jpg",
+   "sec": "cumpleanos",
+   "name": "c6b272ee 6bd1 4d53 9ad5 ad917d694151",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056400820-41-d67a8599-db3d-4f5a-a8b4-b4ad6ce5fe75.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056400820-41-d67a8599-db3d-4f5a-a8b4-b4ad6ce5fe75.jpg",
+   "sec": "cumpleanos",
+   "name": "d67a8599 db3d 4f5a a8b4 b4ad6ce5fe75",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056401726-42-3f22b97e-1aa3-4d41-9561-6e5bde8caf2a.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056401726-42-3f22b97e-1aa3-4d41-9561-6e5bde8caf2a.jpg",
+   "sec": "cumpleanos",
+   "name": "3f22b97e 1aa3 4d41 9561 6e5bde8caf2a",
+   "price": 0,
+   "desc": ""
+  },
+  "gh:precios/fotos/cumpleanos/1796056402861-43-0a2cb56e-040c-47ea-91a2-fdeb0e0b92bb.jpg": {
+   "img": "precios/fotos/cumpleanos/1796056402861-43-0a2cb56e-040c-47ea-91a2-fdeb0e0b92bb.jpg",
+   "sec": "cumpleanos",
+   "name": "0a2cb56e 040c 47ea 91a2 fdeb0e0b92bb",
    "price": 0,
    "desc": ""
   }

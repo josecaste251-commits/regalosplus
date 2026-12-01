@@ -20,11 +20,11 @@
   },
   "base:p3.webp": {
    "desc": "Arco de globos azul y plateado con mensaje, globo burbuja de cumpleaños, pastel, tabla de embutidos, frutas, galletas, Ferrero Rocher y termo con nombre. Bandeja decorada con el nombre.",
-   "sec": "cumpleanos"
+   "sec": "cumpleanos-caballero"
   },
   "base:p13.webp": {
    "desc": "Arco de globos negro, celeste y amarillo, peluche de Snoopy, frutas, uvas, embutidos, jugo, postre y taza temática. Bandeja con el nombre.",
-   "sec": "cumpleanos"
+   "sec": "cumpleanos-caballero"
   },
   "base:p15.webp": {
    "desc": "Arco de globos rosa y dorado, globo burbuja con nombre, bouquet de rosas, frutas (kiwi, manzanas y uvas), embutidos, quesos y postre. Bandeja rosada con el nombre.",
@@ -264,7 +264,7 @@
   },
   "gh:precios/fotos/cumpleanos/1795840316342-15-19120cd4-ff5f-4ed1-a2aa-8b7c7f7a013e-2.jpg": {
    "img": "precios/fotos/cumpleanos/1795840316342-15-19120cd4-ff5f-4ed1-a2aa-8b7c7f7a013e-2.jpg",
-   "sec": "cumpleanos",
+   "sec": "cumpleanos-caballero",
    "name": "Bandeja de cumpleaños con arco de globos de equipo",
    "price": 0,
    "desc": "Arco de globos negro, rojo, azul y blanco, globo burbuja con mensaje de cumpleaños y nombre, pastel, tabla de embutidos y quesos, frutas, termo y detalles de su equipo favorito. Base decorada a juego con lazo azul."
@@ -521,7 +521,7 @@
   },
   "gh:precios/fotos/cumpleanos/1795840361108-51-6260c5bc-23ff-4d20-b598-9be9d3772b7b-2.jpg": {
    "img": "precios/fotos/cumpleanos/1795840361108-51-6260c5bc-23ff-4d20-b598-9be9d3772b7b-2.jpg",
-   "sec": "cumpleanos",
+   "sec": "cumpleanos-caballero",
    "name": "Bandeja de cumpleaños de su profesión",
    "price": 0,
    "desc": "Panel con la temática de su profesión o pasatiempo (en la foto, finanzas), con el nombre, fotos personales, uvas, fresas con chocolate, frappé, galletas y termo con su nombre. Bandeja de madera con nombre. La temática se adapta a lo que le guste."
@@ -1910,35 +1910,35 @@
   },
   "gh:precios/fotos/cumpleanos/1796057130357-57-0d8307b3-c5fe-4704-889a-8bfb7a28167a.jpg": {
    "img": "precios/fotos/cumpleanos/1796057130357-57-0d8307b3-c5fe-4704-889a-8bfb7a28167a.jpg",
-   "sec": "cumpleanos",
+   "sec": "cumpleanos-caballero",
    "name": "Bandeja de cumpleaños con rosas azules",
    "price": 0,
    "desc": "Arco de globos azules y plateados, globo burbuja \"Mereces lo mejor, te amo\", caja de rosas azules con el nombre, picada de quesos y embutidos, frutas y galletas. Bandeja azul con el nombre."
   },
   "gh:precios/fotos/cumpleanos/1796057131254-58-c7ddf085-d942-45b6-996c-75e58047131d.jpg": {
    "img": "precios/fotos/cumpleanos/1796057131254-58-c7ddf085-d942-45b6-996c-75e58047131d.jpg",
-   "sec": "cumpleanos",
+   "sec": "cumpleanos-caballero",
    "name": "Bandeja Feliz Cumpleaños Amor Mío",
    "price": 0,
    "desc": "Globo corazón azul \"¡Feliz Cumpleaños Amor Mío!\", uvas, fresas, kiwi, embutidos, galletas y postre. Bandeja de madera con el nombre y lazo azul."
   },
   "gh:precios/fotos/cumpleanos/1796057132220-59-284311e7-42f8-406e-a61d-634fbae92dba.jpg": {
    "img": "precios/fotos/cumpleanos/1796057132220-59-284311e7-42f8-406e-a61d-634fbae92dba.jpg",
-   "sec": "cumpleanos",
+   "sec": "cumpleanos-caballero",
    "name": "Bandeja de cumpleaños azul con pastel",
    "price": 0,
    "desc": "Globo burbuja azul \"¡Feliz Cumpleaños!\" con el nombre, globo corazón, banderines, pastel, frutas, jugo y tarjeta. Bandeja de madera con el nombre y lazo azul."
   },
   "gh:precios/fotos/cumpleanos/1796057138230-60-66c10198-c760-45e3-9b0d-cdf75bcf4ce1.jpg": {
    "img": "precios/fotos/cumpleanos/1796057138230-60-66c10198-c760-45e3-9b0d-cdf75bcf4ce1.jpg",
-   "sec": "cumpleanos",
+   "sec": "cumpleanos-caballero",
    "name": "Bandeja Feliz Cumpleaños negro y dorado",
    "price": 0,
    "desc": "Arco de globos negros y dorados con letrero \"¡Feliz Cumpleaños!\" y el nombre, globo burbuja con mensaje, postres, embutidos, frutas y jugo. Bandeja negra con lazo."
   },
   "gh:precios/fotos/cumpleanos/1796057138230-61-3c31ddfb-f349-443f-8c10-51f979de5061.jpg": {
    "img": "precios/fotos/cumpleanos/1796057138230-61-3c31ddfb-f349-443f-8c10-51f979de5061.jpg",
-   "sec": "cumpleanos",
+   "sec": "cumpleanos-caballero",
    "name": "Bandeja Feliz Cumpleaños azul y plata",
    "price": 0,
    "desc": "Arco de globos azules y plateados con letrero de cumpleaños con el nombre, uvas, manzanas, jugo, cervezas y tarjeta. Bandeja azul con lazo."
@@ -1961,7 +1961,7 @@
   },
   "gh:precios/fotos/cumpleanos/1796057141045-64-d9ce33a8-5d7e-4819-8f62-5e1ccb7145a1.jpg": {
    "img": "precios/fotos/cumpleanos/1796057141045-64-d9ce33a8-5d7e-4819-8f62-5e1ccb7145a1.jpg",
-   "sec": "cumpleanos",
+   "sec": "cumpleanos-caballero",
    "name": "Bandeja de cumpleaños con mariposas plateadas",
    "price": 0,
    "desc": "Arco de globos azul, negro y plateado con mariposas, letrero \"¡Feliz Cumpleaños!\" con el nombre, postre \"Happy Birthday\", uvas y jugo. Bandeja de madera con el nombre."
@@ -1983,7 +1983,7 @@
   },
   "gh:precios/fotos/cumpleanos/1796057143972-67-86c8edf4-2cd2-42f1-9ca3-b7a590675881.jpg": {
    "img": "precios/fotos/cumpleanos/1796057143972-67-86c8edf4-2cd2-42f1-9ca3-b7a590675881.jpg",
-   "sec": "cumpleanos",
+   "sec": "cumpleanos-caballero",
    "name": "Bandeja Feliz Cumpleaños Mi Amor",
    "price": 0,
    "desc": "Globo burbuja azul \"Feliz Cumpleaños Mi Amor\" y globo corazón, uvas, manzanas, postres, jugo y tarjeta. Bandeja de madera con el nombre y lazo azul."
@@ -2005,14 +2005,14 @@
   },
   "gh:precios/fotos/cumpleanos/1796057147005-70-df65e5ea-11e0-46ac-8843-29888285adc6.jpg": {
    "img": "precios/fotos/cumpleanos/1796057147005-70-df65e5ea-11e0-46ac-8843-29888285adc6.jpg",
-   "sec": "cumpleanos",
+   "sec": "cumpleanos-caballero",
    "name": "Bandeja Feliz Cumpleaños Abuelito",
    "price": 0,
    "desc": "Globo estrella azul \"¡Feliz Cumpleaños Abuelito!\", uvas, manzanas, jugo, postre y carta con mensaje. Bandeja de madera con el nombre y lazo de cuadros azul."
   },
   "gh:precios/fotos/cumpleanos/1796057147984-71-d597f897-c006-42fc-a01b-059e31d6f694.jpg": {
    "img": "precios/fotos/cumpleanos/1796057147984-71-d597f897-c006-42fc-a01b-059e31d6f694.jpg",
-   "sec": "cumpleanos",
+   "sec": "cumpleanos-caballero",
    "name": "Bandeja Happy Bday Amor Mío",
    "price": 0,
    "desc": "Globo estrella azul \"Happy Bday Amor Mío\", uvas, manzanas, jugo, sándwich y tarjeta. Bandeja de madera con el nombre y lazo de cuadros azul."
@@ -2026,7 +2026,7 @@
   },
   "gh:precios/fotos/cumpleanos/1796057149953-73-aac571ae-8ad6-431b-814f-2ae8d7f41f6f.jpg": {
    "img": "precios/fotos/cumpleanos/1796057149953-73-aac571ae-8ad6-431b-814f-2ae8d7f41f6f.jpg",
-   "sec": "cumpleanos",
+   "sec": "cumpleanos-caballero",
    "name": "Bandeja de cumpleaños con vino y picada 2",
    "price": 0,
    "desc": "Arco de globos azules, blancos y dorados con letrero de cumpleaños con mensaje, vino tinto, tabla de quesos y embutidos, uvas y galletas. Bandeja de madera con el nombre."
@@ -2040,7 +2040,7 @@
   },
   "gh:precios/fotos/cumpleanos/1796057151932-75-4c318154-ab82-403c-8f96-9390d68e9908.jpg": {
    "img": "precios/fotos/cumpleanos/1796057151932-75-4c318154-ab82-403c-8f96-9390d68e9908.jpg",
-   "sec": "cumpleanos",
+   "sec": "cumpleanos-caballero",
    "name": "Bandeja Feliz Cumpleaños Amor con pastel",
    "price": 0,
    "desc": "Globo burbuja azul \"Feliz Cumpleaños Amor\" y globo corazón, pastel, uvas, manzanas, jugo y postre \"Happy Birthday\". Bandeja de madera con el nombre."
@@ -2055,14 +2055,14 @@
   },
   "gh:precios/fotos/cumpleanos/1796057153957-77-24bffdcb-e7c2-4530-add5-7993c2c76730.jpg": {
    "img": "precios/fotos/cumpleanos/1796057153957-77-24bffdcb-e7c2-4530-add5-7993c2c76730.jpg",
-   "sec": "cumpleanos",
+   "sec": "cumpleanos-caballero",
    "name": "Bandeja Feliz Cumpleaños Mi Amor verde",
    "price": 0,
    "desc": "Arco de globos verdes, azules y plateados, globo corazón verde \"¡Te amo!\", letrero \"¡Feliz Cumpleaños Mi Amor!\", frutas, jugo y postres. Bandeja con el nombre."
   },
   "gh:precios/fotos/cumpleanos/1796057154987-78-5be827cc-ff40-4e8a-9eb1-2c2a745a3dc1.jpg": {
    "img": "precios/fotos/cumpleanos/1796057154987-78-5be827cc-ff40-4e8a-9eb1-2c2a745a3dc1.jpg",
-   "sec": "cumpleanos",
+   "sec": "cumpleanos-caballero",
    "name": "Bandeja Feliz Cumpleaños con globo burbuja",
    "price": 0,
    "desc": "Arco de globos azul marino, blanco y dorado con letrero \"Feliz Cumpleaños\", globo burbuja con el nombre, fresas, uvas, kiwi, manzanas y postres. Bandeja azul con lazo."

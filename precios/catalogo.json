@@ -12,7 +12,8 @@
   },
   "base:p1.webp": {
    "desc": "Bandeja con arco de globos rosa, blanco y dorado con mariposas, bouquet de rosas, postre, frutas (uvas y manzanas) y dulces en frascos. Personalizada con el nombre en la bandeja.",
-   "sec": "cumpleanos"
+   "sec": "cumpleanos",
+   "name": "Bandeja de cumpleaños con arco de globos"
   },
   "base:p2.webp": {
    "desc": "Gran arreglo de rosas, lirios y margaritas en tonos rosa, con frutas frescas, jugo natural, cajitas de regalo con lazo y toppers de Happy Birthday.",
@@ -20,7 +21,8 @@
   },
   "base:p3.webp": {
    "desc": "Arco de globos azul y plateado con mensaje, globo burbuja de cumpleaños, pastel, tabla de embutidos, frutas, galletas, Ferrero Rocher y termo con nombre. Bandeja decorada con el nombre.",
-   "sec": "cumpleanos-caballero"
+   "sec": "cumpleanos-caballero",
+   "name": "Bandeja Feliz Cumpleaños personalizada"
   },
   "base:p13.webp": {
    "desc": "Arco de globos negro, celeste y amarillo, peluche de Snoopy, frutas, uvas, embutidos, jugo, postre y taza temática. Bandeja con el nombre.",
@@ -28,15 +30,18 @@
   },
   "base:p15.webp": {
    "desc": "Arco de globos rosa y dorado, globo burbuja con nombre, bouquet de rosas, frutas (kiwi, manzanas y uvas), embutidos, quesos y postre. Bandeja rosada con el nombre.",
-   "sec": "cumpleanos"
+   "sec": "cumpleanos",
+   "name": "Bandeja Con Cariño"
   },
   "base:p23.webp": {
    "desc": "Arco de globos rojo, blanco y dorado con globo burbuja con nombre, rosas rojas, frutas, kiwi, tabla de embutidos y quesos, postre y mensaje personalizado.",
-   "sec": "cumpleanos"
+   "sec": "cumpleanos",
+   "name": "Bandeja con arco de globos rojos"
   },
   "base:p31.webp": {
    "desc": "Arco de globos verde, dorado y blanco con mensaje de Feliz Cumpleaños y nombre, globo burbuja, pastel red velvet, Ferrero Rocher y detalles dulces.",
-   "sec": "cumpleanos-caballero"
+   "sec": "cumpleanos-caballero",
+   "name": "Bandeja dorada con globo burbuja"
   },
   "base:p20.webp": {
    "desc": "Canasta blanca con racimo de globos rosa y crema, flores de temporada, jugo natural, fresas, frutas y postre, con lazo rosado.",

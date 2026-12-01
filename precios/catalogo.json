@@ -16,7 +16,7 @@
   },
   "base:p2.webp": {
    "desc": "Gran arreglo de rosas, lirios y margaritas en tonos rosa, con frutas frescas, jugo natural, cajitas de regalo con lazo y toppers de Happy Birthday.",
-   "sec": "flores"
+   "sec": "cumpleanos"
   },
   "base:p3.webp": {
    "desc": "Arco de globos azul y plateado con mensaje, globo burbuja de cumpleaños, pastel, tabla de embutidos, frutas, galletas, Ferrero Rocher y termo con nombre. Bandeja decorada con el nombre.",
@@ -28,15 +28,15 @@
   },
   "base:p15.webp": {
    "desc": "Arco de globos rosa y dorado, globo burbuja con nombre, bouquet de rosas, frutas (kiwi, manzanas y uvas), embutidos, quesos y postre. Bandeja rosada con el nombre.",
-   "sec": "anchetas"
+   "sec": "cumpleanos"
   },
   "base:p23.webp": {
    "desc": "Arco de globos rojo, blanco y dorado con globo burbuja con nombre, rosas rojas, frutas, kiwi, tabla de embutidos y quesos, postre y mensaje personalizado.",
-   "sec": "anchetas"
+   "sec": "cumpleanos"
   },
   "base:p31.webp": {
    "desc": "Arco de globos verde, dorado y blanco con mensaje de Feliz Cumpleaños y nombre, globo burbuja, pastel red velvet, Ferrero Rocher y detalles dulces.",
-   "sec": "anchetas"
+   "sec": "cumpleanos-caballero"
   },
   "base:p20.webp": {
    "desc": "Canasta blanca con racimo de globos rosa y crema, flores de temporada, jugo natural, fresas, frutas y postre, con lazo rosado.",
@@ -988,7 +988,7 @@
   },
   "gh:precios/fotos/cumpleanos/1796056000325-5-275697bc-6120-41d6-b567-e57aab45d3f0.jpg": {
    "img": "precios/fotos/cumpleanos/1796056000325-5-275697bc-6120-41d6-b567-e57aab45d3f0.jpg",
-   "sec": "personalizados",
+   "sec": "tematicos",
    "name": "Ramo de rosas azules con carritos de colección",
    "price": 0,
    "desc": "Ramo de rosas azules con gypsophila y tres carritos de colección en su empaque, envuelto en papel negro con lazo azul. Un regalo diferente para él; los carritos se pueden cambiar."
@@ -1018,7 +1018,7 @@
   },
   "gh:precios/fotos/cumpleanos/1796056004205-9-feee1bd0-9d02-4263-af75-b82b50d20bee.jpg": {
    "img": "precios/fotos/cumpleanos/1796056004205-9-feee1bd0-9d02-4263-af75-b82b50d20bee.jpg",
-   "sec": "personalizados",
+   "sec": "tematicos",
    "name": "Caja sorpresa de carritos con fotos",
    "price": 0,
    "desc": "Caja que se abre con fotos y mensaje de aniversario, carritos de colección, chocolates y decoración de pista de carreras. Las fotos y el mensaje son los que nos envíes."
@@ -1817,10 +1817,10 @@
   },
   "gh:precios/fotos/cumpleanos/1796056676458-44-ef13cf8d-f41d-48e7-9c5b-6109a46c8fc3.jpg": {
    "img": "precios/fotos/cumpleanos/1796056676458-44-ef13cf8d-f41d-48e7-9c5b-6109a46c8fc3.jpg",
-   "sec": "madre",
-   "name": "Bandeja con pastel de rosas para mamá",
+   "sec": "cumpleanos",
+   "name": "Bandeja de cumpleaños con pastel de rosas",
    "price": 0,
-   "desc": "Bandeja de madera con el nombre, pastel decorado con rosas, uvas, manzanas, arreglo de rosas y tarjeta \"Feliz Día de la Madre\". Lazo de cuadros lila."
+   "desc": "Bandeja de madera con el nombre, pastel decorado con rosas, uvas, manzanas, arreglo de rosas y tarjeta con mensaje. Lazo de cuadros lila."
   },
   "gh:precios/fotos/cumpleanos/1796056677490-45-a4e0c312-88ec-4cec-a2d4-77669e2bcf20.jpg": {
    "img": "precios/fotos/cumpleanos/1796056677490-45-a4e0c312-88ec-4cec-a2d4-77669e2bcf20.jpg",

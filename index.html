@@ -640,7 +640,7 @@ function vCatalog(title,sub,preset){
  if(preset)cat.c=preset;
  var cats=S.categories.filter(function(c){return c.visible});
  return '<section class="wrap"><div class="page-title"><p class="eyebrow">'+esc(S.settings.name)+'</p><h1 style="margin-top:10px">'+esc(title)+'</h1>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div>'+
- '<div class="tools"><div class="field"><label for="q" class="lab">Buscar</label><input class="in" id="q" type="search" placeholder="Rosas, tulipanes, desayuno..." value="'+esc(cat.q)+'" enterkeyhint="search"></div>'+
+ '<div class="tools"><div class="field"><label for="q" class="lab">Buscar</label><input class="in" id="q" type="search" placeholder="Arreglos florales, desayunos sorpresa..." value="'+esc(cat.q)+'" enterkeyhint="search"></div>'+
  ''+
  '<div class="field"><label for="so" class="lab">Ordenar</label><select class="in" id="so"><option value="feat">Destacados</option><option value="new">Más nuevos</option></select></div></div>'+
  '<div class="chips" role="group" aria-label="Filtrar por ocasión"><button class="chip" data-c="all" aria-pressed="'+(cat.c==='all')+'">Todo</button>'+cats.map(function(c){return '<button class="chip" data-c="'+esc(c.id)+'" aria-pressed="'+(cat.c===c.id)+'">'+esc(c.name)+'</button>'}).join('')+'</div>'+

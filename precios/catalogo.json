@@ -4,11 +4,11 @@
  "items": {
   "base:p4.webp": {
    "desc": "Peluche de Snoopy, globos metalizados con el número de años y estrellas, rosas rosadas, girasoles mini y chocolates Snickers. Base de madera rosada con lazo.",
-   "sec": "cumpleanos"
+   "sec": "tematicos"
   },
   "base:p5.webp": {
    "desc": "Peluche de Snoopy con globo gigante de Snoopy, globo corazón lila con mensaje de cumpleaños y globo espiral plateado. Rosas blancas, flores lila, termo personalizado y base de madera con lazo.",
-   "sec": "cumpleanos"
+   "sec": "tematicos"
   },
   "base:p1.webp": {
    "desc": "Bandeja con arco de globos rosa, blanco y dorado con mariposas, bouquet de rosas, postre, frutas (uvas y manzanas) y dulces en frascos. Personalizada con el nombre en la bandeja.",
@@ -16,7 +16,7 @@
   },
   "base:p2.webp": {
    "desc": "Gran arreglo de rosas, lirios y margaritas en tonos rosa, con frutas frescas, jugo natural, cajitas de regalo con lazo y toppers de Happy Birthday.",
-   "sec": "cumpleanos"
+   "sec": "flores"
   },
   "base:p3.webp": {
    "desc": "Arco de globos azul y plateado con mensaje, globo burbuja de cumpleaños, pastel, tabla de embutidos, frutas, galletas, Ferrero Rocher y termo con nombre. Bandeja decorada con el nombre.",
@@ -24,7 +24,7 @@
   },
   "base:p13.webp": {
    "desc": "Arco de globos negro, celeste y amarillo, peluche de Snoopy, frutas, uvas, embutidos, jugo, postre y taza temática. Bandeja con el nombre.",
-   "sec": "cumpleanos-caballero"
+   "sec": "tematicos"
   },
   "base:p15.webp": {
    "desc": "Arco de globos rosa y dorado, globo burbuja con nombre, bouquet de rosas, frutas (kiwi, manzanas y uvas), embutidos, quesos y postre. Bandeja rosada con el nombre.",
@@ -264,7 +264,7 @@
   },
   "gh:precios/fotos/cumpleanos/1795840316342-15-19120cd4-ff5f-4ed1-a2aa-8b7c7f7a013e-2.jpg": {
    "img": "precios/fotos/cumpleanos/1795840316342-15-19120cd4-ff5f-4ed1-a2aa-8b7c7f7a013e-2.jpg",
-   "sec": "cumpleanos-caballero",
+   "sec": "tematicos",
    "name": "Bandeja de cumpleaños con arco de globos de equipo",
    "price": 0,
    "desc": "Arco de globos negro, rojo, azul y blanco, globo burbuja con mensaje de cumpleaños y nombre, pastel, tabla de embutidos y quesos, frutas, termo y detalles de su equipo favorito. Base decorada a juego con lazo azul."
@@ -506,7 +506,7 @@
   },
   "gh:precios/fotos/cumpleanos/1795840359185-49-5fe57ec7-5ffb-4b5f-9121-e6f6871cac80.jpg": {
    "img": "precios/fotos/cumpleanos/1795840359185-49-5fe57ec7-5ffb-4b5f-9121-e6f6871cac80.jpg",
-   "sec": "cumpleanos",
+   "sec": "flores",
    "name": "Arreglo floral con globo burbuja de cumpleaños",
    "price": 0,
    "desc": "Caja redonda rosada con rosas, lirios, claveles y gypsophila en tonos rosa y blanco, coronada con globo burbuja de confeti con \"Feliz Cumpleaños\" y el nombre. Mensaje y colores personalizables."
@@ -521,7 +521,7 @@
   },
   "gh:precios/fotos/cumpleanos/1795840361108-51-6260c5bc-23ff-4d20-b598-9be9d3772b7b-2.jpg": {
    "img": "precios/fotos/cumpleanos/1795840361108-51-6260c5bc-23ff-4d20-b598-9be9d3772b7b-2.jpg",
-   "sec": "cumpleanos-caballero",
+   "sec": "tematicos",
    "name": "Bandeja de cumpleaños de su profesión",
    "price": 0,
    "desc": "Panel con la temática de su profesión o pasatiempo (en la foto, finanzas), con el nombre, fotos personales, uvas, fresas con chocolate, frappé, galletas y termo con su nombre. Bandeja de madera con nombre. La temática se adapta a lo que le guste."
@@ -557,7 +557,7 @@
   },
   "gh:precios/fotos/cumpleanos/1795840365990-56-6d097a97-be95-4430-94a3-277002253530.jpg": {
    "img": "precios/fotos/cumpleanos/1795840365990-56-6d097a97-be95-4430-94a3-277002253530.jpg",
-   "sec": "cumpleanos",
+   "sec": "flores",
    "name": "Arreglo floral con globo burbuja Feliz Cumpleaños",
    "price": 0,
    "desc": "Caja lila con rosas, lirios y flores de temporada, bajo un globo burbuja con globos plateados y rosados y el mensaje de cumpleaños con el nombre. La caja lleva el nombre de quien recibe."
@@ -713,7 +713,7 @@
   },
   "gh:precios/fotos/cumpleanos/1795840392339-78-c0be55b9-059c-4ae9-a695-d99e5600453a.jpg": {
    "img": "precios/fotos/cumpleanos/1795840392339-78-c0be55b9-059c-4ae9-a695-d99e5600453a.jpg",
-   "sec": "cumpleanos",
+   "sec": "flores",
    "name": "Arreglo de girasoles con globo burbuja",
    "price": 0,
    "desc": "Caja lila con girasoles y margaritas, bajo globo burbuja con globos lilas y plateados y mensaje \"¡Feliz Cumple!\" con el nombre. Incluye tarjeta."

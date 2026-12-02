@@ -53,7 +53,8 @@
   },
   "base:p28.webp": {
    "desc": "Caja redonda rosada con rosas blancas y durazno, flores amarillas, gypsophila y eucalipto, con el nombre de quien recibe en la caja.",
-   "sec": "flores"
+   "sec": "flores",
+   "hidden": true
   },
   "base:p21.webp": {
    "desc": "Girasoles con rosas rosadas y gypsophila, envueltos en papel lila. Alegre y luminoso.",

@@ -69,7 +69,8 @@
   },
   "base:p9.webp": {
    "desc": "Ramo de rosas azules con gypsophila y carritos Hot Wheels de colección. Un regalo diferente para él.",
-   "sec": "tematicos"
+   "sec": "tematicos",
+   "hidden": true
   },
   "base:p11.webp": {
    "desc": "Caja estilo pista de carreras Hot Wheels con banderas a cuadros, llamas, lazo azul y tarjeta con mensaje personalizado.",

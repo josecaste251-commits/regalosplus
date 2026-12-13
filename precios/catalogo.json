@@ -45,7 +45,7 @@
   },
   "base:p20.webp": {
    "desc": "Canasta blanca con racimo de globos rosa y crema, flores de temporada, jugo natural, fresas, frutas y postre, con lazo rosado.",
-   "sec": "anchetas"
+   "sec": "cumpleanos"
   },
   "base:p6.webp": {
    "desc": "Gran bouquet de rosas rojas, rosadas y lila con claveles y flores de temporada, envuelto en tul y papel coreano.",
@@ -242,7 +242,7 @@
   },
   "gh:precios/fotos/cumpleanos/1795840312446-11-13904f20-e433-4766-ac80-ee5e37ded2f0.jpg": {
    "img": "precios/fotos/cumpleanos/1795840312446-11-13904f20-e433-4766-ac80-ee5e37ded2f0.jpg",
-   "sec": "anchetas",
+   "sec": "flores",
    "name": "Canasta de frutas y flores",
    "price": 0,
    "desc": "Canasta de mimbre grande con frutas frescas variadas (piña, manzanas, uvas, fresas, naranjas, bananos) acompañada de un arreglo de flores rosas, lilas y blancas. Decorada con cinta rosada. Un regalo fresco y abundante para compartir."
@@ -355,7 +355,7 @@
   },
   "gh:precios/fotos/cumpleanos/1795840332892-27-35f84cbd-1164-47d7-9a45-31717335c29d-2.jpg": {
    "img": "precios/fotos/cumpleanos/1795840332892-27-35f84cbd-1164-47d7-9a45-31717335c29d-2.jpg",
-   "sec": "anchetas",
+   "sec": "personalizados",
    "name": "Bandeja Feliz Día del Maestro",
    "price": 0,
    "desc": "Arco de globos de colores, letrero \"Feliz Día del Maestro\" con el nombre del profesor, frutas, jugo, postre y detalles escolares (lápices y cuadernos). Bandeja con borde de colores. Ideal para agradecer a un docente."
@@ -585,7 +585,7 @@
   },
   "gh:precios/fotos/cumpleanos/1795840369176-59-727d5a38-bbd7-4124-8647-0dbf1cf5308e.jpg": {
    "img": "precios/fotos/cumpleanos/1795840369176-59-727d5a38-bbd7-4124-8647-0dbf1cf5308e.jpg",
-   "sec": "anchetas",
+   "sec": "flores",
    "name": "Canasta de flores y frutas",
    "price": 0,
    "desc": "Canasta blanca con rosas, claveles, alstroemerias y eucalipto, junto a uvas, manzanas verdes y rojas. Lazo rosado. Fresca y colorida para cumpleaños o visitas especiales."
@@ -692,7 +692,7 @@
   },
   "gh:precios/fotos/cumpleanos/1795840387986-74-9a51d577-7ba1-4cbf-ab70-569dfe05e533.jpg": {
    "img": "precios/fotos/cumpleanos/1795840387986-74-9a51d577-7ba1-4cbf-ab70-569dfe05e533.jpg",
-   "sec": "anchetas",
+   "sec": "flores",
    "name": "Canasta de recuperación con globo burbuja",
    "price": 0,
    "desc": "Canasta con frutas frescas variadas y arreglo de flores, coronada con globo burbuja \"Recupérate pronto\". Para desear salud a alguien especial; el mensaje se puede cambiar."
@@ -808,7 +808,7 @@
   },
   "gh:precios/fotos/cumpleanos/1795840408317-90-d6ec1cf6-219c-40d0-b1e8-87a71f342a88.jpg": {
    "img": "precios/fotos/cumpleanos/1795840408317-90-d6ec1cf6-219c-40d0-b1e8-87a71f342a88.jpg",
-   "sec": "anchetas",
+   "sec": "flores",
    "name": "Canasta de frutas con rosas y margaritas",
    "price": 0,
    "desc": "Canasta con rosas rosadas, margaritas, solidago y frutas frescas: piña, manzanas, peras, uvas y kiwis. Lazo rosado. Ideal para compartir en familia."
@@ -861,7 +861,8 @@
    "sec": "flores",
    "name": "Ramo de girasoles y rosas rosadas",
    "price": 0,
-   "desc": "Ramo redondo de girasoles con rosas rosadas y gypsophila, envuelto en papel rosado. Lleno de alegría para cumpleaños o felicitaciones."
+   "desc": "Ramo redondo de girasoles con rosas rosadas y gypsophila, envuelto en papel rosado. Lleno de alegría para cumpleaños o felicitaciones.",
+   "hidden": true
   },
   "gh:precios/fotos/cumpleanos/1795840416231-98-ec6055ee-75bb-43f6-8904-126aa08ea3b5-2.jpg": {
    "img": "precios/fotos/cumpleanos/1795840416231-98-ec6055ee-75bb-43f6-8904-126aa08ea3b5-2.jpg",
@@ -987,11 +988,10 @@
   },
   "gh:precios/fotos/cumpleanos/1796055999230-4-4e0949a0-bc4d-47b9-a499-798aafeee0b4.jpg": {
    "img": "precios/fotos/cumpleanos/1796055999230-4-4e0949a0-bc4d-47b9-a499-798aafeee0b4.jpg",
-   "sec": "cumpleanos",
-   "name": "4e0949a0 bc4d 47b9 a499 798aafeee0b4",
+   "sec": "tematicos",
+   "name": "Caja sorpresa Hot Wheels con lazo rojo",
    "price": 0,
-   "desc": "",
-   "hidden": true
+   "desc": "Caja decorada estilo pista de carreras Hot Wheels, con llamas, banderas a cuadros, lazo rojo y tarjeta \"Conmigo siempre serás protagonista\". Se personaliza con nombre y mensaje."
   },
   "gh:precios/fotos/cumpleanos/1796056000325-5-275697bc-6120-41d6-b567-e57aab45d3f0.jpg": {
    "img": "precios/fotos/cumpleanos/1796056000325-5-275697bc-6120-41d6-b567-e57aab45d3f0.jpg",
@@ -1525,7 +1525,7 @@
   },
   "gh:precios/fotos/cumpleanos/1796056628399-5-9236037e-c530-40b6-ae31-a76e12f2f1b6.jpg": {
    "img": "precios/fotos/cumpleanos/1796056628399-5-9236037e-c530-40b6-ae31-a76e12f2f1b6.jpg",
-   "sec": "anchetas",
+   "sec": "flores",
    "name": "Canasta grande de frutas y flores",
    "price": 0,
    "desc": "Canasta con frutas variadas (manzanas, bananos, piña, fresas, uvas, mango) y arreglo de rosas y margaritas lilas. Abundante para compartir."
@@ -2026,7 +2026,7 @@
   },
   "gh:precios/fotos/cumpleanos/1796057148907-72-abfc8d00-ad28-47b2-9952-beb7a2ee02ae.jpg": {
    "img": "precios/fotos/cumpleanos/1796057148907-72-abfc8d00-ad28-47b2-9952-beb7a2ee02ae.jpg",
-   "sec": "anchetas",
+   "sec": "cumpleanos-caballero",
    "name": "Bandeja de picada con frutas",
    "price": 0,
    "desc": "Bandeja grande con tabla de quesos y embutidos, uvas, manzanas, galletas, gomitas, frutos secos y termo personalizado. Lazo azul. Perfecta para compartir."
@@ -2073,6 +2073,94 @@
    "name": "Bandeja Feliz Cumpleaños con globo burbuja",
    "price": 0,
    "desc": "Arco de globos azul marino, blanco y dorado con letrero \"Feliz Cumpleaños\", globo burbuja con el nombre, fresas, uvas, kiwi, manzanas y postres. Bandeja azul con lazo."
+  },
+  "gh:precios/fotos/cumpleanos/1795838325118-7f830709-6b14-483f-870d-b70482a361b2.webp": {
+   "img": "precios/fotos/cumpleanos/1795838325118-7f830709-6b14-483f-870d-b70482a361b2.webp",
+   "sec": "cumpleanos",
+   "name": "",
+   "price": 0,
+   "desc": "",
+   "hidden": true
+  },
+  "gh:precios/fotos/cumpleanos/1795838328138-8e774e6f-864e-4515-a0b7-11baa74b5d83.webp": {
+   "img": "precios/fotos/cumpleanos/1795838328138-8e774e6f-864e-4515-a0b7-11baa74b5d83.webp",
+   "sec": "cumpleanos",
+   "name": "",
+   "price": 0,
+   "desc": "",
+   "hidden": true
+  },
+  "gh:precios/fotos/cumpleanos/1795838604413-9236037e-c530-40b6-ae31-a76e12f2f1b6.webp": {
+   "img": "precios/fotos/cumpleanos/1795838604413-9236037e-c530-40b6-ae31-a76e12f2f1b6.webp",
+   "sec": "cumpleanos",
+   "name": "",
+   "price": 0,
+   "desc": "",
+   "hidden": true
+  },
+  "gh:precios/fotos/cumpleanos/1795838211635-0f64f874-faff-4ef8-b147-b5ef0b152173-2.webp": {
+   "img": "precios/fotos/cumpleanos/1795838211635-0f64f874-faff-4ef8-b147-b5ef0b152173-2.webp",
+   "sec": "cumpleanos",
+   "name": "",
+   "price": 0,
+   "desc": "",
+   "hidden": true
+  },
+  "gh:precios/fotos/cumpleanos/1795837566215-3ffa91b5-083d-45a2-b338-9e2759210774.webp": {
+   "img": "precios/fotos/cumpleanos/1795837566215-3ffa91b5-083d-45a2-b338-9e2759210774.webp",
+   "sec": "cumpleanos",
+   "name": "",
+   "price": 0,
+   "desc": "",
+   "hidden": true
+  },
+  "gh:precios/fotos/cumpleanos/1795838301374-4db66230-f5c9-4d7c-ab9f-3c910478f24a-2.webp": {
+   "img": "precios/fotos/cumpleanos/1795838301374-4db66230-f5c9-4d7c-ab9f-3c910478f24a-2.webp",
+   "sec": "cumpleanos",
+   "name": "",
+   "price": 0,
+   "desc": "",
+   "hidden": true
+  },
+  "gh:precios/fotos/cumpleanos/1795838207549-1f777742-647c-4e7c-9899-a5d268bf6754-2.webp": {
+   "img": "precios/fotos/cumpleanos/1795838207549-1f777742-647c-4e7c-9899-a5d268bf6754-2.webp",
+   "sec": "cumpleanos",
+   "name": "",
+   "price": 0,
+   "desc": "",
+   "hidden": true
+  },
+  "gh:precios/fotos/cumpleanos/1795837984734-0a2cb56e-040c-47ea-91a2-fdeb0e0b92bb.webp": {
+   "img": "precios/fotos/cumpleanos/1795837984734-0a2cb56e-040c-47ea-91a2-fdeb0e0b92bb.webp",
+   "sec": "cumpleanos",
+   "name": "",
+   "price": 0,
+   "desc": "",
+   "hidden": true
+  },
+  "gh:precios/fotos/cumpleanos/1795838600139-336b72bc-9d42-4532-911f-580dbc2f4e92-2.webp": {
+   "img": "precios/fotos/cumpleanos/1795838600139-336b72bc-9d42-4532-911f-580dbc2f4e92-2.webp",
+   "sec": "cumpleanos",
+   "name": "",
+   "price": 0,
+   "desc": "",
+   "hidden": true
+  },
+  "gh:precios/fotos/cumpleanos/1795837987917-c6b272ee-6bd1-4d53-9ad5-ad917d694151.webp": {
+   "img": "precios/fotos/cumpleanos/1795837987917-c6b272ee-6bd1-4d53-9ad5-ad917d694151.webp",
+   "sec": "cumpleanos",
+   "name": "",
+   "price": 0,
+   "desc": "",
+   "hidden": true
+  },
+  "gh:precios/fotos/cumpleanos/1795838305529-3f3f4184-6345-48be-bb7f-922beb1ff7bf.webp": {
+   "img": "precios/fotos/cumpleanos/1795838305529-3f3f4184-6345-48be-bb7f-922beb1ff7bf.webp",
+   "sec": "cumpleanos",
+   "name": "",
+   "price": 0,
+   "desc": "",
+   "hidden": true
   }
  }
 }

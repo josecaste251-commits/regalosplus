@@ -85,6 +85,15 @@ body.inicio .pick{display:inline-block}
 .desc{width:100%;min-height:64px;resize:vertical;border:1.5px solid var(--rosa2);border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.4;background:#fff;outline:none}
 .desc:focus{border-color:var(--cobre)}
 .desc::placeholder{color:#b9aeab}
+.secsel{width:100%;border:1.5px solid var(--rosa2);border-radius:12px;padding:7px 8px;font-size:13px;font-weight:700;background:#fff;color:var(--salvia)}
+.lbl{font-size:11px;font-weight:800;color:var(--gris);margin:0 0 -4px;text-transform:uppercase;letter-spacing:.04em}
+body.sinclave .bd input,body.sinclave .bd textarea,body.sinclave .bd select{background:#f6f1ef;color:var(--gris)}
+.card.recien{outline:3px solid var(--cobre);outline-offset:2px}
+.ordsec{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:#fff;border:1.5px solid var(--rosa2);font-weight:800;font-size:13px;color:var(--salvia)}
+.srow{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.srow input{margin:0;flex:1;padding:9px 10px}
+.srow button{width:38px;height:38px;border-radius:10px;background:var(--rosa);font-weight:800;font-size:16px}
+.srow button:disabled{opacity:.35}
 .empty{grid-column:1/-1;text-align:center;padding:40px 16px;color:var(--gris);background:#fff;border-radius:var(--r);border:1.5px dashed var(--rosa2)}
 .cargando{grid-column:1/-1;text-align:center;padding:50px 16px;color:var(--gris);font-weight:700}
 
@@ -125,7 +134,7 @@ body.inicio .pick{display:inline-block}
       <span id="gearTxt">Conectar</span>
     </button>
   </div>
-  <div class="aviso"><div><span>Los cambios solo se guardan en este teléfono. Conectá el organizador para que pasen al catálogo.</span><button id="avisoBtn">Conectar</button></div></div>
+  <div class="aviso"><div><span id="avisoTxt">Este teléfono no está conectado al catálogo: así no se puede editar ni subir fotos. Tocá Conectar.</span><button id="avisoBtn">Conectar</button></div></div>
   <div class="prog"><div class="bar"><i id="barFill"></i></div><span id="progTxt">0 de 0</span></div>
   <nav class="tabs" id="tabs"></nav>
 </header>
@@ -146,6 +155,7 @@ body.inicio .pick{display:inline-block}
       </button>
       </div>
       <a class="carp-link" id="carpetaLink" target="_blank" rel="noopener">Abrir la carpeta para poner fotos</a>
+      <button class="ordsec" id="ordBtn">Ordenar secciones</button>
     </div>
   </div>
   <div class="grid" id="grid"><div class="cargando">Cargando el catálogo…</div></div>
@@ -165,12 +175,25 @@ body.inicio .pick{display:inline-block}
 <div class="ov" id="adminOv">
   <div class="panel">
     <h3>Conectar al catálogo</h3>
-    <p>Con la clave de GitHub, cada precio, descripción o foto que pongás aquí se guarda y aparece en el catálogo en más o menos un minuto. Se pega una sola vez en cada teléfono.</p>
+    <p>Conectado, cada foto, descripción o cambio de sección que hagás aquí se guarda y aparece en el catálogo público en 1 o 2 minutos. Arriba vas a ver <b>"Publicado en el catálogo"</b> cuando ya se vea.</p>
+    <p>Se hace una sola vez en cada teléfono: abrí el <b>enlace de conexión</b> que te mandó tu programador, o pegá aquí la clave.</p>
     <input type="password" id="tokIn" placeholder="Pegá la clave aquí" autocomplete="off">
     <div class="row">
       <button class="btn pri" id="tokSave">Conectar</button>
       <button class="btn" id="tokOff">Desconectar este teléfono</button>
       <button class="btn" id="adminClose">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="secOv">
+  <div class="panel">
+    <h3>Ordenar secciones</h3>
+    <p>Con las flechas cambiás el orden en que aparecen las secciones en el catálogo. También podés corregir el nombre.</p>
+    <div id="secList"></div>
+    <div class="row">
+      <button class="btn pri" id="secSave">Guardar orden</button>
+      <button class="btn" id="secClose">Cancelar</button>
     </div>
   </div>
 </div>
@@ -204,7 +227,10 @@ let tt; function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on
 let token = LS.get("rp_token","");
 let actual = LS.get("rp_sec","todas");
 let pend = LS.get("rp_pend",{});        // cambios sin subir: clave -> campos
-let SECCIONES = [];                     // del catálogo
+let SECCIONES = [];                     // del catálogo (ya ordenadas)
+let SEC_HTML = [];                      // secciones tal como vienen en index.html
+let secPend = LS.get("rp_secpend",null); // orden/nombres de secciones sin subir
+let pubEsperado = LS.get("rp_pub","");  // fecha del último guardado que todavía no se ve en el catálogo público
 let base = {};                          // clave -> producto del catálogo
 let remoto = {items:{}};                // lo guardado en precios/catalogo.json
 let ghFotos = {};                       // clave -> {img,src,sha,sec,name}
@@ -218,25 +244,35 @@ async function cargarCatalogo(){
   const html = await r.text();
   const m = html.match(/<script type="application\/json" id="store-data">([\s\S]*?)<\/script>/);
   const S = JSON.parse(m[1]);
-  SECCIONES = S.categories.filter(c=>c.visible!==false).map(c=>({id:c.id,name:c.name,desc:c.desc||""}));
+  SEC_HTML = S.categories.filter(c=>c.visible!==false).map(c=>({id:c.id,name:c.name,desc:c.desc||""}));
+  SECCIONES = SEC_HTML.slice();
   base = {};
   S.products.forEach(p=>{
     if(!p.img||!p.img.src) return;
-    base["base:"+p.img.src] = {key:"base:"+p.img.src, sec:(p.cats&&p.cats[0])||SECCIONES[0].id, name:p.name, desc:p.desc||"", price:Number(p.price)||0, src:"../"+p.img.src, origen:"base", hidden:p.published===false};
+    base["base:"+p.img.src] = {key:"base:"+p.img.src, sec:(p.cats&&p.cats[0])||SEC_HTML[0].id, name:p.name, desc:p.desc||"", price:Number(p.price)||0, src:"../"+p.img.src, origen:"base", hidden:p.published===false};
   });
 }
-async function leerDatos(){
+async function leerDatos(ref=BRANCH){
   try{
-    const r = await fetch(API+DATA+"?ref="+BRANCH+"&t="+Date.now(),{headers:hdr(),cache:"no-store"});
-    if(r.status===404) return {items:{}, sha:null};
+    const r = await fetch(API+DATA+"?ref="+ref+"&t="+Date.now(),{headers:hdr(),cache:"no-store"});
+    if(r.status===404) return {items:{}, secciones:null, sha:null};
     if(!r.ok) throw new Error("api");
     const j = await r.json();
     const d = JSON.parse(b64dec(j.content));
-    return {items:d.items||{}, sha:j.sha};
+    return {items:d.items||{}, secciones:d.secciones||null, sha:j.sha};
   }catch(e){
-    try{ const r=await fetch(RAW+DATA+"?t="+Date.now(),{cache:"no-store"}); if(r.ok){const d=await r.json();return {items:d.items||{},sha:undefined}} }catch(_){}
-    return {items:{},sha:undefined};
+    if(ref!==BRANCH) throw e;
+    try{ const r=await fetch(RAW+DATA+"?t="+Date.now(),{cache:"no-store"}); if(r.ok){const d=await r.json();return {items:d.items||{},secciones:d.secciones||null,sha:undefined}} }catch(_){}
+    return {items:{},secciones:null,sha:undefined};
   }
+}
+/* Orden y nombres de secciones: se guardan en catalogo.json ("secciones") y el catálogo público los usa igual */
+function ordenarSecciones(){
+  const orden = secPend || remoto.secciones;
+  if(!Array.isArray(orden)){ SECCIONES = SEC_HTML.slice(); return; }
+  const pos = {}; orden.forEach((s,i)=>pos[s.id]=i);
+  SECCIONES = SEC_HTML.map(s=>{const o=orden.find(x=>x.id===s.id);return {...s, name:(o&&o.name)||s.name}})
+    .sort((a,b)=>((a.id in pos)?pos[a.id]:999)-((b.id in pos)?pos[b.id]:999));
 }
 async function leerFotos(){
   const res={};
@@ -276,11 +312,18 @@ async function cargarTodo(){
   try{
     await cargarCatalogo();
   }catch(e){ $("grid").innerHTML=`<div class="empty">No se pudo leer el catálogo. Revisá la conexión y recargá.</div>`; return; }
-  $("secPick").innerHTML = SECCIONES.map(x=>`<option value="${x.id}">Subir a: ${esc(x.name)}</option>`).join("");
   const [d,f] = await Promise.all([leerDatos(), leerFotos()]);
   remoto=d; ghFotos=f;
+  // fotos que están en la carpeta pero nunca se anotaron en el catálogo: se anotan ahora para que no queden a medias
+  Object.values(ghFotos).forEach(g=>{ if(!remoto.items[g.key]&&!pend[g.key]) pend[g.key]={img:g.img,sec:g.sec,name:g.name,price:0,desc:""}; });
+  LS.set("rp_pend",pend);
+  ordenarSecciones(); pintarPick();
   armar(); render(); pintarEstado();
-  if(Object.keys(pend).length) programarGuardado(500);
+  if(Object.keys(pend).length||secPend) programarGuardado(500);
+  if(pubEsperado) verificarPublicado();
+}
+function pintarPick(){
+  $("secPick").innerHTML = SECCIONES.map(x=>`<option value="${x.id}">Subir a: ${esc(x.name)}</option>`).join("");
 }
 
 /* ====== Pintar ====== */
@@ -318,15 +361,17 @@ function contar(){
   document.querySelectorAll(".sec-lbl").forEach(l=>{const g=items.filter(i=>i.sec===l.dataset.l);l.querySelector("small").textContent=`${g.filter(i=>i.price>0).length}/${g.length}`});
 }
 function card(i){
-  const p=i.price;
+  const p=i.price, ro=token?"":" readonly";
   return `<div class="card" data-k="${esc(i.key)}">
     <div class="ph"><img src="${esc(i.src)}" alt="${esc(i.name)}" loading="lazy" data-view>
       <span class="badge ${p>0?"ok":""}">${p>0?"Listo":(i.origen==="gh"?"Nueva":"Sin precio")}</span>
       <button class="del" data-del aria-label="Quitar del catálogo">&times;</button></div>
     <div class="bd">
-      <input class="name" value="${esc(i.name)}" data-f="name" aria-label="Nombre">
-      <label class="price ${p>0?"ok":""}"><span>C$</span><input type="text" inputmode="decimal" placeholder="Precio" value="${p>0?p:""}" data-f="price" aria-label="Precio"></label>
-      <textarea class="desc" data-f="desc" placeholder="Descripción: qué incluye, tamaño, colores…" aria-label="Descripción">${esc(i.desc)}</textarea>
+      <input class="name" value="${esc(i.name)}" data-f="name" aria-label="Nombre"${ro}>
+      <label class="price ${p>0?"ok":""}"><span>C$</span><input type="text" inputmode="decimal" placeholder="Precio" value="${p>0?p:""}" data-f="price" aria-label="Precio"${ro}></label>
+      <textarea class="desc" data-f="desc" placeholder="Descripción: qué incluye, tamaño, colores…" aria-label="Descripción"${ro}>${esc(i.desc)}</textarea>
+      <p class="lbl">Sección</p>
+      <select class="secsel" data-f="sec" aria-label="Sección de esta foto"${token?"":" disabled"}>${SECCIONES.map(s=>`<option value="${s.id}"${s.id===i.sec?" selected":""}>${esc(s.name)}</option>`).join("")}</select>
     </div></div>`;
 }
 
@@ -337,53 +382,85 @@ function cambiar(k,campos){
   pintarEstado(); programarGuardado();
 }
 function programarGuardado(ms=1500){ if(!token||subiendo) return; clearTimeout(timer); timer=setTimeout(guardar,ms); }
+let errGuardar=false;
 async function guardar(){
-  if(!token||!Object.keys(pend).length) return pintarEstado();
+  if(!token||(!Object.keys(pend).length&&!secPend)) return pintarEstado();
   if(guardando){otraVez=true;return}
-  guardando=true; pintarEstado();
+  guardando=true; errGuardar=false; pintarEstado();
   const enviando=JSON.parse(JSON.stringify(pend));
-  let ok=false;
+  const secEnv=secPend?JSON.parse(JSON.stringify(secPend)):null;
+  let ok=false, act="";
   for(let n=0;n<3&&!ok;n++){
     try{
       const d=await leerDatos();
       if(d.sha===undefined) throw new Error("leer");
       const its={...d.items};
       Object.entries(enviando).forEach(([k,v])=>{const c={...v};delete c.localSrc;its[k]={...(its[k]||{}),...c}});
-      const body={message:"Organizador: actualizar catálogo",content:b64enc(JSON.stringify({v:1,actualizado:new Date().toISOString(),items:its},null,1)),branch:BRANCH};
+      act=new Date().toISOString();
+      const secs=secEnv||d.secciones;
+      const datos={v:1,actualizado:act,...(secs?{secciones:secs}:{}),items:its};
+      const body={message:"Organizador: actualizar catálogo",content:b64enc(JSON.stringify(datos,null,1)),branch:BRANCH};
       if(d.sha) body.sha=d.sha;
       const r=await fetch(API+DATA,{method:"PUT",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify(body)});
       if(r.status===401||r.status===403){ toast("La clave ya no sirve. Conectá de nuevo."); break; }
       if(!r.ok) throw new Error("put "+r.status);
-      remoto.items=its; ok=true;
+      remoto.items=its; remoto.secciones=secs||null; ok=true;
     }catch(e){ await new Promise(r=>setTimeout(r,800*(n+1))); }
   }
   if(ok){
     // quitar de pendientes solo lo que no cambió mientras se guardaba
     Object.keys(enviando).forEach(k=>{ if(JSON.stringify(pend[k])===JSON.stringify(enviando[k])) delete pend[k]; });
     LS.set("rp_pend",pend);
+    if(secEnv&&JSON.stringify(secPend)===JSON.stringify(secEnv)){secPend=null;LS.set("rp_secpend",null)}
+    esperarPublicacion(act);
   }
-  guardando=false; pintarEstado(ok?null:"error");
-  if(otraVez||(!ok&&false)){otraVez=false;programarGuardado(300)}
-  else if(Object.keys(pend).length&&ok) programarGuardado(300);
+  guardando=false; errGuardar=!ok; pintarEstado();
+  if(otraVez){otraVez=false;programarGuardado(300)}
+  else if((Object.keys(pend).length||secPend)&&ok) programarGuardado(300);
+  else if(!ok) setTimeout(()=>programarGuardado(0),15000); // reintenta solo
 }
-function pintarEstado(err){
-  const e=$("estado"), n=Object.keys(pend).length;
+/* Comprobación real: lee el catálogo PÚBLICO (el que ven los clientes) hasta que muestre el último guardado */
+let pubTimer=null, pubDesde=0;
+function esperarPublicacion(act){ pubEsperado=act; pubDesde=Date.now(); LS.set("rp_pub",act); pintarEstado(); clearTimeout(pubTimer); pubTimer=setTimeout(verificarPublicado,8000); }
+async function verificarPublicado(){
+  clearTimeout(pubTimer);
+  if(!pubEsperado) return;
+  if(!pubDesde) pubDesde=Date.now();
+  try{
+    const r=await fetch("catalogo.json?t="+Date.now(),{cache:"no-store"});
+    if(r.ok){ const d=await r.json(); if(d.actualizado&&d.actualizado>=pubEsperado){ pubEsperado=""; LS.set("rp_pub",""); pintarEstado(); toast("Listo: ya se ve en el catálogo público"); return; } }
+  }catch(e){}
+  pintarEstado();
+  pubTimer=setTimeout(verificarPublicado,10000);
+}
+function pintarEstado(){
+  const e=$("estado"), n=Object.keys(pend).length+(secPend?1:0);
   document.body.classList.toggle("sinclave",!token);
   $("gearTxt").textContent=token?"Conectado":"Conectar";
-  let cls="ok",txt="Todo guardado en el catálogo";
-  if(!token){cls="off";txt=n?`${n} cambio(s) sin pasar al catálogo`:"Sin conectar al catálogo"}
-  else if(guardando){cls="save";txt="Guardando en el catálogo…"}
-  else if(err){cls="off";txt="No se pudo guardar. Se reintenta al editar."}
+  $("avisoTxt").textContent = n
+    ? `Este teléfono no está conectado: ${n} cambio(s) quedaron solo aquí y NO están en el catálogo. Tocá Conectar para pasarlos.`
+    : "Este teléfono no está conectado al catálogo: así no se puede editar ni subir fotos. Tocá Conectar.";
+  let cls="ok",txt="Publicado: el catálogo está al día";
+  if(!token){cls="off";txt=n?`${n} cambio(s) NO publicados`:"Sin conectar: solo para ver"}
+  else if(guardando||subiendo){cls="save";txt="Guardando…"}
+  else if(errGuardar){cls="off";txt="No se pudo guardar. Reintentando…"}
   else if(n){cls="save";txt="Cambios por guardar…"}
+  else if(pubEsperado){cls="save";txt=(Date.now()-pubDesde>6*60000)?"Guardado. El catálogo está tardando en actualizarse…":"Guardado. Apareciendo en el catálogo (1–2 min)…"}
   e.className="estado "+cls; e.querySelector("span").textContent=txt;
 }
-window.addEventListener("beforeunload",e=>{ if(token&&(Object.keys(pend).length||guardando)){e.preventDefault();e.returnValue=""} });
+window.addEventListener("beforeunload",e=>{ if(token&&(Object.keys(pend).length||secPend||guardando)){e.preventDefault();e.returnValue=""} });
 
 /* ====== Eventos ====== */
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;actual=b.dataset.s;LS.set("rp_sec",actual);render();window.scrollTo({top:0,behavior:"smooth"})});
 $("grid").addEventListener("input",e=>{
   const c=e.target.closest(".card"); if(!c) return;
   const k=c.dataset.k, f=e.target.dataset.f, it=items.find(i=>i.key===k); if(!f||!it) return;
+  if(!token){ render(); pedirConexion(); return; }
+  if(f==="sec"){
+    const dest=e.target.value, nom=(SECCIONES.find(s=>s.id===dest)||{}).name||dest;
+    it.sec=dest; cambiar(k,{sec:dest,...(it.origen==="gh"?{img:it.img,name:it.name}:{})});
+    render(); toast(`Foto movida a "${nom}"`); return;
+  }
   if(f==="price"){
     const v=parseFloat(e.target.value.replace(/[^\d.,]/g,"").replace(",","."))||0;
     it.price=v; e.target.parentElement.classList.toggle("ok",v>0);
@@ -401,16 +478,19 @@ $("grid").addEventListener("click",async e=>{
   const it=items.find(i=>i.key===c.dataset.k);
   if(e.target.matches("[data-view]")){$("viewImg").src=it.src;$("viewer").classList.add("on")}
   if(e.target.closest("[data-del]")){
-    if(!confirm("¿Quitar este producto del catálogo?")) return;
+    if(!token){ pedirConexion(); return; }
+    if(!confirm("¿Quitar esta foto del catálogo?\nDejará de verse en el catálogo público.")) return;
     cambiar(it.key,{hidden:true,sec:it.sec,...(it.origen==="gh"?{img:it.img}:{})});
     items=items.filter(i=>i.key!==it.key); render(); toast("Quitado del catálogo");
   }
 });
+$("grid").addEventListener("focusin",e=>{ if(!token&&e.target.matches("[data-f]")){ e.target.blur(); pedirConexion(); } });
+function pedirConexion(){ toast("Primero conectá este teléfono al catálogo"); abrirPanel(); }
 $("viewer").addEventListener("click",()=>$("viewer").classList.remove("on"));
 
 /* ====== Fotos nuevas ====== */
 $("addBtn").addEventListener("click",()=>{
-  if(!token){ toast("Primero conectá el organizador"); abrirPanel(); return; }
+  if(!token){ pedirConexion(); return; }
   $("fileIn").click();
 });
 /* Subida de muchas fotos (probado para 100+):
@@ -444,19 +524,37 @@ async function gitApi(path,opt={}){
   }
   throw new Error("git "+path+" "+ultimo);
 }
+/* Las fotos y su anotación en catalogo.json van en el MISMO guardado:
+   o queda todo (foto visible en el catálogo) o no queda nada. Así ninguna foto queda "a medias". */
 async function guardarTanda(lista,dest,borrar=[]){
   for(let n=0;n<6;n++){
     try{
       const ref=await gitApi("ref/heads/"+BRANCH);
       const padre=ref.object.sha;
       const com=await gitApi("commits/"+padre);
-      const arbol=await gitApi("trees",{method:"POST",body:JSON.stringify({base_tree:com.tree.sha,tree:lista.map(x=>({path:x.path,mode:"100644",type:"blob",sha:x.sha})).concat(borrar.map(path=>({path,mode:"100644",type:"blob",sha:null})))})});
+      const d=await leerDatos(padre);
+      const its={...d.items};
+      lista.forEach(x=>{ its["gh:"+x.path]={img:x.path,sec:dest,name:x.name,price:0,desc:""}; });
+      const act=new Date().toISOString();
+      const datos=JSON.stringify({v:1,actualizado:act,...(d.secciones?{secciones:d.secciones}:{}),items:its},null,1);
+      const arbol=await gitApi("trees",{method:"POST",body:JSON.stringify({base_tree:com.tree.sha,tree:lista.map(x=>({path:x.path,mode:"100644",type:"blob",sha:x.sha}))
+        .concat(borrar.map(path=>({path,mode:"100644",type:"blob",sha:null})))
+        .concat([{path:DATA,mode:"100644",type:"blob",content:datos}])})});
       const nuevo=await gitApi("commits",{method:"POST",body:JSON.stringify({message:`Organizador: ${lista.length} foto(s) nuevas en ${dest}`,tree:arbol.sha,parents:[padre]})});
       await gitApi("refs/heads/"+BRANCH,{method:"PATCH",sinReintento:true,body:JSON.stringify({sha:nuevo.sha})});
+      remoto.items={...remoto.items,...its}; if(d.secciones) remoto.secciones=d.secciones;
+      esperarPublicacion(act);
       return true;
     }catch(err){ if(err.fatal) throw err; await espera(1500*(n+1)); }
   }
   return false;
+}
+/* Después de subir: muestra la foto nueva marcada y deja el cursor listo en su descripción */
+function mostrarNueva(key){
+  const c=document.querySelector(`.card[data-k="${CSS.escape(key)}"]`); if(!c) return;
+  c.classList.add("recien"); setTimeout(()=>c.classList.remove("recien"),6000);
+  c.scrollIntoView({block:"center",behavior:"smooth"});
+  const t=c.querySelector("textarea"); if(t) setTimeout(()=>t.focus({preventScroll:true}),500);
 }
 let wake=null;
 async function pantallaEncendida(on){
@@ -468,7 +566,7 @@ $("fileIn").addEventListener("change",async e=>{
   if(subiendo){ toast("Esperá que terminen de subir las fotos anteriores"); return; }
   subiendo=true; clearTimeout(timer); pantallaEncendida(true);
   const dest=actual==="todas"?$("secPick").value:actual;
-  let hechos=0, subidas=0, fallas=0;
+  let hechos=0, subidas=0, fallas=0, primera=null;
   const avance=()=>toast(`Subiendo fotos… ${hechos} de ${files.length}. No cerrés la página.`);
   avance();
   try{
@@ -494,16 +592,17 @@ $("fileIn").addEventListener("change",async e=>{
       listos.forEach(x=>{
         const key="gh:"+x.path, localSrc=URL.createObjectURL(x.blob);
         ghFotos[key]={key,img:x.path,src:localSrc,sha:x.sha,sec:dest,name:x.name,origen:"gh"};
-        pend[key]={...(pend[key]||{}),img:x.path,sec:dest,name:x.name,price:0,desc:""};
+        if(!primera) primera=key;
       });
       subidas+=listos.length;
-      LS.set("rp_pend",pend); armar(); render(); pintarEstado();
+      armar(); render(); pintarEstado();
     }
-    toast(fallas?`Se subieron ${subidas} de ${files.length}. Volvé a elegir las ${fallas} que faltan.`:`Listo: ${subidas} foto(s) subidas. Ponele precio y descripción.`);
+    toast(fallas?`Se subieron ${subidas} de ${files.length}. Volvé a elegir las ${fallas} que faltan.`:`Listo: ${subidas} foto(s) en "${(SECCIONES.find(s=>s.id===dest)||{}).name||dest}". Escribí la descripción.`);
+    if(primera) mostrarNueva(primera);
   }catch(err){
     toast(err.fatal?"La clave ya no sirve. Conectá de nuevo.":`Se cortó la subida. Quedaron guardadas ${subidas} de ${files.length}.`);
   }finally{
-    subiendo=false; pantallaEncendida(false); programarGuardado(400);
+    subiendo=false; pantallaEncendida(false); pintarEstado(); programarGuardado(400);
   }
 });
 /* ====== Carpeta de fotos ======
@@ -512,7 +611,7 @@ $("fileIn").addEventListener("change",async e=>{
 const CARPETA="precios/carpeta";
 $("carpetaLink").href=`https://github.com/${OWNER}/${REPO}/upload/${BRANCH}/${CARPETA}`;
 $("carpetaBtn").addEventListener("click",async()=>{
-  if(!token){ toast("Primero conectá el organizador"); abrirPanel(); return; }
+  if(!token){ pedirConexion(); return; }
   if(subiendo){ toast("Esperá que termine la subida que está en curso"); return; }
   let lista=[];
   try{
@@ -525,7 +624,7 @@ $("carpetaBtn").addEventListener("click",async()=>{
   const sec=(SECCIONES.find(s=>s.id===dest)||{}).name||dest;
   if(!confirm(`Hay ${lista.length} foto(s) en la carpeta.\n¿Pasarlas a la sección "${sec}"?`)) return;
   subiendo=true; clearTimeout(timer); pantallaEncendida(true);
-  let hechos=0, subidas=0, fallas=0;
+  let hechos=0, subidas=0, fallas=0, primera=null;
   const avance=()=>toast(`Pasando fotos de la carpeta… ${hechos} de ${lista.length}. No cerrés la página.`);
   avance();
   try{
@@ -552,16 +651,17 @@ $("carpetaBtn").addEventListener("click",async()=>{
       listos.forEach(x=>{
         const key="gh:"+x.path, localSrc=URL.createObjectURL(x.blob);
         ghFotos[key]={key,img:x.path,src:localSrc,sha:x.sha,sec:dest,name:x.name,origen:"gh"};
-        pend[key]={...(pend[key]||{}),img:x.path,sec:dest,name:x.name,price:0,desc:""};
+        if(!primera) primera=key;
       });
       subidas+=listos.length;
-      LS.set("rp_pend",pend); armar(); render(); pintarEstado();
+      armar(); render(); pintarEstado();
     }
     toast(fallas?`Se pasaron ${subidas} de ${lista.length}. Las ${fallas} que faltan siguen en la carpeta: tocá el botón otra vez.`:`Listo: ${subidas} foto(s) pasadas a "${sec}". La carpeta quedó vacía.`);
+    if(primera) mostrarNueva(primera);
   }catch(err){
     toast(err.fatal?"La clave ya no sirve. Conectá de nuevo.":`Se cortó. Se pasaron ${subidas}; las demás siguen en la carpeta.`);
   }finally{
-    subiendo=false; pantallaEncendida(false); programarGuardado(400);
+    subiendo=false; pantallaEncendida(false); pintarEstado(); programarGuardado(400);
   }
 });
 
@@ -588,17 +688,54 @@ $("gearBtn").addEventListener("click",abrirPanel);
 $("avisoBtn").addEventListener("click",abrirPanel);
 $("adminClose").addEventListener("click",()=>$("adminOv").classList.remove("on"));
 $("adminOv").addEventListener("click",e=>{if(e.target.id==="adminOv")$("adminOv").classList.remove("on")});
-$("tokSave").addEventListener("click",async()=>{
-  const v=$("tokIn").value.trim(); if(!v){$("adminOv").classList.remove("on");return}
+async function conectar(v){
   try{
     const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}`,{headers:{Authorization:"Bearer "+v}});
     const j=await r.json();
     if(!r.ok||!(j.permissions&&j.permissions.push)) throw 0;
     token=v; LS.set("rp_token",token); $("adminOv").classList.remove("on");
-    toast("Conectado: los cambios pasan al catálogo"); pintarEstado(); programarGuardado(200);
-  }catch(e){ toast("Esa clave no sirve para guardar"); }
+    toast("Conectado: lo que cambiés aquí pasa al catálogo"); pintarEstado(); if(items.length) render(); programarGuardado(200);
+    return true;
+  }catch(e){ toast("Esa clave no sirve para guardar. Pedí un enlace nuevo."); return false; }
+}
+$("tokSave").addEventListener("click",()=>{
+  const v=$("tokIn").value.trim(); if(!v){$("adminOv").classList.remove("on");return}
+  conectar(v);
 });
-$("tokOff").addEventListener("click",()=>{token="";LS.set("rp_token","");pintarEstado();$("adminOv").classList.remove("on");toast("Teléfono desconectado")});
+$("tokOff").addEventListener("click",()=>{token="";LS.set("rp_token","");pintarEstado();render();$("adminOv").classList.remove("on");toast("Teléfono desconectado")});
+/* Enlace de conexión: .../precios/#clave=XXXX  (se abre una sola vez en el teléfono; la clave no queda en la dirección) */
+function claveDelEnlace(){
+  const m=location.hash.match(/clave=([^&]+)/);
+  if(!m) return;
+  history.replaceState(null,"",location.pathname+location.search);
+  conectar(decodeURIComponent(m[1]));
+}
+claveDelEnlace(); window.addEventListener("hashchange",claveDelEnlace);
+
+/* ====== Ordenar secciones ====== */
+let borrador=[];
+function pintarSecList(){
+  $("secList").innerHTML=borrador.map((s,i)=>`<div class="srow" data-i="${i}">
+    <button data-mv="-1" aria-label="Subir" ${i===0?"disabled":""}>↑</button>
+    <button data-mv="1" aria-label="Bajar" ${i===borrador.length-1?"disabled":""}>↓</button>
+    <input value="${esc(s.name)}" aria-label="Nombre de la sección"></div>`).join("");
+}
+$("ordBtn").addEventListener("click",()=>{
+  if(!token){ pedirConexion(); return; }
+  borrador=SECCIONES.map(s=>({id:s.id,name:s.name})); pintarSecList(); $("secOv").classList.add("on");
+});
+$("secList").addEventListener("input",e=>{const r=e.target.closest(".srow");if(r&&e.target.tagName==="INPUT")borrador[+r.dataset.i].name=e.target.value});
+$("secList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-mv]"); if(!b) return;
+  const i=+b.closest(".srow").dataset.i, j=i+(+b.dataset.mv); if(j<0||j>=borrador.length) return;
+  [borrador[i],borrador[j]]=[borrador[j],borrador[i]]; pintarSecList();
+});
+$("secClose").addEventListener("click",()=>$("secOv").classList.remove("on"));
+$("secSave").addEventListener("click",()=>{
+  secPend=borrador.map(s=>({id:s.id,name:(s.name||"").trim()||(SEC_HTML.find(x=>x.id===s.id)||{}).name}));
+  LS.set("rp_secpend",secPend); ordenarSecciones(); pintarPick(); render(); pintarEstado();
+  $("secOv").classList.remove("on"); toast("Orden de secciones guardándose…"); programarGuardado(200);
+});
 
 cargarTodo();
 </script>

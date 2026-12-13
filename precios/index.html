@@ -317,6 +317,9 @@ async function cargarTodo(){
   // fotos que están en la carpeta pero nunca se anotaron en el catálogo: se anotan ahora para que no queden a medias
   Object.values(ghFotos).forEach(g=>{ if(!remoto.items[g.key]&&!pend[g.key]) pend[g.key]={img:g.img,sec:g.sec,name:g.name,price:0,desc:""}; });
   LS.set("rp_pend",pend);
+  // cambios viejos de este teléfono que apuntan a una sección que ya no existe: se conserva el resto, no la sección
+  Object.values(pend).forEach(v=>{ if(v.sec&&!SEC_HTML.some(s=>s.id===v.sec)) delete v.sec; });
+  LS.set("rp_pend",pend);
   ordenarSecciones(); pintarPick();
   armar(); render(); pintarEstado();
   if(Object.keys(pend).length||secPend) programarGuardado(500);

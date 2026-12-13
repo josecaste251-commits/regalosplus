@@ -120,7 +120,7 @@ body.sinclave .bd input,body.sinclave .bd textarea,body.sinclave .bd select{back
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body class="inicio">
+<body>
 
 <header class="top">
   <div class="top-in">
@@ -331,13 +331,13 @@ function pintarPick(){
 
 /* ====== Pintar ====== */
 function render(){
-  const inicio = actual==="todas" || !SECCIONES.some(x=>x.id===actual);
-  if(inicio) actual="todas";
+  // sin vista "todas": siempre se trabaja dentro de una sección
+  if(!SECCIONES.some(x=>x.id===actual)) actual=SECCIONES[0].id;
+  const inicio = false;
   document.body.classList.toggle("inicio",inicio);
   const s = inicio ? {name:"Todas las fotos",desc:"Poné el precio y la descripción debajo de cada foto. Se guarda solo."} : SECCIONES.find(x=>x.id===actual);
   const okT = items.filter(i=>i.price>0).length;
-  $("tabs").innerHTML = `<button class="tab ${inicio?"on":""} ${items.length&&okT===items.length?"done":""}" data-s="todas">Inicio<b>${okT}/${items.length}</b></button>` +
-    SECCIONES.map(x=>{const g=items.filter(i=>i.sec===x.id),k=g.filter(i=>i.price>0).length;return `<button class="tab ${x.id===actual?"on":""} ${g.length&&k===g.length?"done":""}" data-s="${x.id}">${esc(x.name)}<b>${k}/${g.length}</b></button>`}).join("");
+  $("tabs").innerHTML = SECCIONES.map(x=>{const g=items.filter(i=>i.sec===x.id),k=g.filter(i=>i.price>0).length;return `<button class="tab ${x.id===actual?"on":""} ${g.length&&k===g.length?"done":""}" data-s="${x.id}">${esc(x.name)}<b>${k}/${g.length}</b></button>`}).join("");
   $("secTitle").textContent=s.name; $("secDesc").textContent=s.desc||"";
   if(inicio){
     $("grid").innerHTML = items.length ? SECCIONES.map(x=>{

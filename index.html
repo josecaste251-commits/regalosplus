@@ -235,6 +235,12 @@ textarea.in{min-height:96px;resize:vertical}
 .page-title h1{font-size:clamp(40px,7vw,72px);line-height:1.02}
 .page-title p{color:var(--muted);margin-top:10px;max-width:56ch}
 .count{font-size:14px;color:var(--muted);margin-bottom:16px}
+.grp-h{grid-column:1/-1;display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-bottom:10px;border-bottom:1px solid var(--line,rgba(0,0,0,.08))}
+.grp-h:first-child{margin-top:0}
+#por-seccion .en3,#por-seccion .en4{display:none}
+@media (min-width:768px){#por-seccion .en3{display:block}}
+@media (min-width:1150px){#por-seccion .en4{display:block}}
+.grp-h h2{font-size:clamp(24px,4vw,34px);line-height:1.1;color:var(--ink)}
 
 /* Ficha */
 .pd{display:grid;gap:28px;padding:24px 0 0}
@@ -615,9 +621,8 @@ function vHome(){
  '<div class="hero-img reveal-img">'+img(s.heroImg,'Arreglo floral de '+s.name,'fetchpriority="high" loading="eager"')+'</div></div></section>'+
  '<section class="sec" id="reel-sec"><div class="wrap"><div class="reel rv"><div class="reel-txt"><p class="eyebrow">Hecho a mano</p><h2 style="margin-top:12px">Así preparamos cada detalle</h2><p class="muted" style="margin-top:14px;max-width:40ch">Flores frescas, frutas, globos y la decoración del personaje favorito. Cada pedido se arma a mano y se personaliza con el nombre de quien lo recibe.</p><div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn" target="_blank" rel="noopener" href="'+esc(waLink('Hola, quisiera cotizar un regalo personalizado.'))+'">Cotizar mi regalo</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://instagram.com/'+esc(s.instagram)+'">Ver más en Instagram</a></div></div><div class="reel-vid"><video data-src="reel.mp4" poster="poster.webp" muted loop playsinline preload="none" width="540" height="960" aria-label="Video de una bandeja de cumpleaños preparada por '+esc(s.name)+'"></video></div></div></div></section>'+
  '<section class="sec" id="ocasiones-sec"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Para cada momento</p><h2>Ocasiones especiales</h2></div><a class="link label" href="#ocasiones">Ver todas</a></div><div class="occ">'+cats.map(function(c,i){return '<a class="rv" style="--d:'+((i%5)*60)+'ms" href="#ocasion-'+esc(c.id)+'"><div class="frame">'+img(c.img,c.name)+'</div><h3>'+esc(c.name)+'</h3><p>'+esc(c.desc)+'</p></a>'}).join('')+'</div></div></section>'+
- (feat.length?'<section class="sec"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Selección de la casa</p><h2>Destacados</h2></div><a class="link label" href="#catalogo">Ver catálogo</a></div><div class="grid">'+feat.map(pcard).join('')+'</div></div></section>':'')+
+ '<section class="sec" id="por-seccion"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Nuestro catálogo</p><h2>Por sección</h2></div><a class="link label" href="#catalogo">Ver catálogo</a></div><div class="grid">'+porSeccion(visibleProducts().slice().sort(function(x,y){return y.featured-x.featured}),4)+'</div></div></section>'+
  (offs.length?'<section class="sec"><div class="wrap"><div class="band rv"><div><p class="eyebrow">Ofertas vigentes</p><h2>'+offs.length+' '+(offs.length===1?'detalle':'detalles')+' con precio especial esta temporada</h2></div><a class="btn" href="#ofertas">Ver ofertas</a></div></div></section>':'')+
- (best.length?'<section class="sec"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Los favoritos</p><h2>Más vendidos</h2></div></div><div class="grid">'+best.map(pcard).join('')+'</div></div></section>':'')+
  customHTML();
 }
 function customHTML(){
@@ -646,10 +651,11 @@ function vCatalog(title,sub,preset){
  '<div class="chips" role="group" aria-label="Filtrar por ocasión">'+cats.map(function(c){return '<button class="chip" data-c="'+esc(c.id)+'" aria-pressed="'+(cat.c===c.id)+'">'+esc(c.name)+'</button>'}).join('')+'</div>'+
  '<p class="count" id="count"></p><div class="grid" id="catGrid"></div></section>';
 }
+function porSeccion(list,max){var cats=S.categories.filter(function(c){return c.visible});var usados={};var out=cats.map(function(c){var g=list.filter(function(p){return p.cats[0]===c.id});g.forEach(function(p){usados[p.id]=1});if(!g.length)return '';var tot=g.length;if(max)g=g.slice(0,max);return '<div class="grp-h"><h2>'+esc(c.name)+'</h2><a class="link label" href="#ocasion-'+esc(c.id)+'">'+(max&&tot>max?'Ver los '+tot:'Ver sección')+'</a></div>'+g.map(function(p,i){var h=pcard(p,i);return max&&i>=2?h.replace('class="pcard ','class="pcard en'+(i+1)+' '):h}).join('')}).join('');var resto=list.filter(function(p){return !usados[p.id]});return out+(max?'':resto.map(pcard).join(''))}
 function filtered(onlyOffers){var list=visibleProducts().map(function(p,i){return {p:p,i:i}});if(onlyOffers)list=list.filter(function(x){return priceOf(x.p).was});if(cat.c!=='all')list=list.filter(function(x){return x.p.cats.indexOf(cat.c)>=0});var q=cat.q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');if(q)list=list.filter(function(x){return (x.p.name+' '+x.p.desc).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').indexOf(q)>=0});if(cat.price!=='all'){var r=cat.price.split('-').map(Number);list=list.filter(function(x){var n=priceOf(x.p).now;return n>=r[0]&&n<=r[1]})}list.sort(function(a,b){if(cat.sort==='asc')return priceOf(a.p).now-priceOf(b.p).now;if(cat.sort==='desc')return priceOf(b.p).now-priceOf(a.p).now;if(cat.sort==='new')return b.i-a.i;return (b.p.featured-a.p.featured)||(b.p.stock-a.p.stock)||a.i-b.i});return list.map(function(x){return x.p})}
 function wireCatalog(onlyOffers){
  $('#so').value=cat.sort;
- function draw(){var g=$('#catGrid');var l=filtered(onlyOffers);g.classList.remove('swap');void g.offsetWidth;g.classList.add('swap');g.innerHTML=l.length?l.map(pcard).join(''):'<div class="empty" style="grid-column:1/-1"><p style="font:500 24px/1.2 var(--display);color:var(--ink)">No encontramos productos</p><p style="margin-top:8px">Prueba con otra palabra o quita los filtros.</p><button class="btn btn-ghost" style="margin-top:18px" id="clearF">Quitar filtros</button></div>';$('#count').textContent=l.length+(l.length===1?' producto':' productos');wireAdd(g);var cf=$('#clearF');if(cf)cf.onclick=function(){cat={q:'',c:'all',price:'all',sort:'feat'};$('#q').value='';$('#so').value='feat';$$('.chip').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.c==='all'))});draw()}}
+ function draw(){var g=$('#catGrid');var l=filtered(onlyOffers);g.classList.remove('swap');void g.offsetWidth;g.classList.add('swap');g.innerHTML=l.length?((cat.c==='all'&&!onlyOffers)?porSeccion(l):l.map(pcard).join('')):'<div class="empty" style="grid-column:1/-1"><p style="font:500 24px/1.2 var(--display);color:var(--ink)">No encontramos productos</p><p style="margin-top:8px">Prueba con otra palabra o quita los filtros.</p><button class="btn btn-ghost" style="margin-top:18px" id="clearF">Quitar filtros</button></div>';$('#count').textContent=l.length+(l.length===1?' producto':' productos');wireAdd(g);var cf=$('#clearF');if(cf)cf.onclick=function(){cat={q:'',c:'all',price:'all',sort:'feat'};$('#q').value='';$('#so').value='feat';$$('.chip').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.c==='all'))});draw()}}
  var t;$('#q').addEventListener('input',function(e){cat.q=e.target.value;clearTimeout(t);t=setTimeout(draw,120)});
  $('#so').onchange=function(e){cat.sort=e.target.value;draw()};
  $$('.chip').forEach(function(b){b.onclick=function(){cat.c=(cat.c===b.dataset.c)?'all':b.dataset.c;$$('.chip').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.c===cat.c))});draw()}});
@@ -660,7 +666,7 @@ function vOccasions(){var cats=S.categories.filter(function(c){return c.visible}
 function vProduct(slug){
  var p=S.products.filter(function(x){return x.slug===slug&&x.published})[0];
  if(!p)return '<section class="wrap"><div class="page-title"><h1>Producto no disponible</h1><p>Puede que ya no esté en el catálogo.</p></div><a class="btn" href="#catalogo">Ver catálogo</a></section>';
- var c=catById(p.cats[0]);var rel=visibleProducts().filter(function(x){return x.id!==p.id&&x.cats.some(function(k){return p.cats.indexOf(k)>=0})}).slice(0,4);
+ var c=catById(p.cats[0]);var rel=visibleProducts().filter(function(x){return x.id!==p.id&&x.cats[0]===p.cats[0]}).slice(0,4);
  var opts=(p.options||[]).map(function(o,i){if(o.type==='select')return '<div class="field"><label for="op'+i+'">'+esc(o.name)+'</label><select class="in" id="op'+i+'" data-opt="'+esc(o.name)+'">'+o.choices.map(function(ch){return '<option value="'+esc(ch.label)+'">'+esc(ch.label)+(Number(ch.extra)?' (+'+money(ch.extra)+')':'')+'</option>'}).join('')+'</select></div>';return '<div class="field"><label for="op'+i+'">'+esc(o.name)+' <span class="muted" style="text-transform:none;letter-spacing:0">(opcional)</span></label><input class="in" id="op'+i+'" data-opt="'+esc(o.name)+'" maxlength="160" placeholder="Escribe aquí" enterkeyhint="done"></div>'}).join('');
  return '<section class="wrap"><p class="crumb"><a href="#catalogo">Catálogo</a>'+(c?' / <a href="#ocasion-'+esc(c.id)+'">'+esc(c.name)+'</a>':'')+'</p><div class="pd">'+
  '<div class="frame reveal-img'+(p.stock?'':' out')+'">'+tagHTML(p)+img(p.img,p.name,'loading="eager"')+'</div>'+
@@ -981,7 +987,7 @@ function aplicarOrganizador(d){
    if(typeof o.desc==='string'&&o.desc.trim())p.desc=o.desc;
    if('price' in o)p.price=Number(o.price)||0;
    if(o.hidden)p.published=false;
-   if(o.sec&&p.cats&&p.cats[0]!==o.sec){p.cats=[o.sec].concat(p.cats.filter(function(c){return c!==o.sec}))}
+   if(o.sec&&catById(o.sec)){p.cats=[o.sec]}
   }else if(k.indexOf('gh:')===0&&o.img&&!o.hidden){
    var nm=nombreLegible(o.name,o.sec),base=slugify(nm),sl=base,n=2;
    while(S.products.some(function(x){return x.slug===sl}))sl=base+'-'+(n++);

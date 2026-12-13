@@ -656,7 +656,7 @@
   },
   "gh:precios/fotos/cumpleanos/1795840383059-69-83645f62-b93a-4b74-8039-1aa4f6d6cca8.jpg": {
    "img": "precios/fotos/cumpleanos/1795840383059-69-83645f62-b93a-4b74-8039-1aa4f6d6cca8.jpg",
-   "sec": "sanvalentin",
+   "sec": "romanticos",
    "name": "Arreglo con oso de peluche, rosas y chocolates",
    "price": 0,
    "desc": "Oso de peluche entre rosas rojas y amarillas, chocolates y globos corazón \"Feliz Cumple\" y \"Te quiero\". Base roja. Ideal para San Valentín o cumpleaños de pareja."
@@ -670,7 +670,7 @@
   },
   "gh:precios/fotos/cumpleanos/1795840385200-71-8b20aced-ef11-45d9-ad0a-d64b18d9c4fe.jpg": {
    "img": "precios/fotos/cumpleanos/1795840385200-71-8b20aced-ef11-45d9-ad0a-d64b18d9c4fe.jpg",
-   "sec": "flores",
+   "sec": "romanticos",
    "name": "Arreglo alto de rosas rojas y frutas",
    "price": 0,
    "desc": "Arreglo vertical de rosas rojas, lisianthus, gypsophila y follaje tropical con frutas (manzana, pera, uvas). Impactante para aniversarios, inauguraciones o agradecimientos."
@@ -981,7 +981,7 @@
   },
   "gh:precios/fotos/cumpleanos/1796055998492-3-f702f35d-d60f-4043-94b0-fe5816baa801.jpg": {
    "img": "precios/fotos/cumpleanos/1796055998492-3-f702f35d-d60f-4043-94b0-fe5816baa801.jpg",
-   "sec": "personalizados",
+   "sec": "flores",
    "name": "Ramo de rosas azules con chocolates",
    "price": 0,
    "desc": "Ramo de rosas azules con margaritas, solidago y chocolates de mantequilla de maní, envuelto en papel negro con lazo azul. Original para él."
@@ -1532,8 +1532,8 @@
   },
   "gh:precios/fotos/cumpleanos/1796056629696-6-a295f24e-12bb-4545-968c-18aa11b8e245.jpg": {
    "img": "precios/fotos/cumpleanos/1796056629696-6-a295f24e-12bb-4545-968c-18aa11b8e245.jpg",
-   "sec": "flores",
-   "name": "Ramo de rosas rojas y crisantemos 2",
+   "sec": "romanticos",
+   "name": "Ramo de rosas rojas con crisantemos blancos",
    "price": 0,
    "desc": "Ramo de rosas rojas, crisantemos blancos y lilas, gypsophila y eucalipto, envuelto en papel blanco con lazo rosado."
   },
@@ -2034,7 +2034,7 @@
   "gh:precios/fotos/cumpleanos/1796057149953-73-aac571ae-8ad6-431b-814f-2ae8d7f41f6f.jpg": {
    "img": "precios/fotos/cumpleanos/1796057149953-73-aac571ae-8ad6-431b-814f-2ae8d7f41f6f.jpg",
    "sec": "cumpleanos-caballero",
-   "name": "Bandeja de cumpleaños con vino y picada 2",
+   "name": "Bandeja de cumpleaños con vino, picada y arco de globos",
    "price": 0,
    "desc": "Arco de globos azules, blancos y dorados con letrero de cumpleaños con mensaje, vino tinto, tabla de quesos y embutidos, uvas y galletas. Bandeja de madera con el nombre."
   },

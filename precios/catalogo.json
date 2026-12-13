@@ -1,6 +1,6 @@
 {
  "v": 1,
- "actualizado": "2026-12-13T04:21:16.488Z",
+ "actualizado": "2026-12-13T04:21:41.671Z",
  "items": {
   "base:p4.webp": {
    "desc": "Peluche de Snoopy, globos metalizados con el número de años y estrellas, rosas rosadas, girasoles mini y chocolates Snickers. Base de madera rosada con lazo.",
@@ -43,7 +43,8 @@
   "base:p31.webp": {
    "desc": "Arco de globos verde, dorado y blanco con mensaje de Feliz Cumpleaños y nombre, globo burbuja, pastel red velvet, Ferrero Rocher y detalles dulces.",
    "sec": "cumpleanos-caballero",
-   "name": "Bandeja dorada con globo burbuja"
+   "name": "Bandeja dorada con globo burbuja",
+   "hidden": true
   },
   "base:p20.webp": {
    "desc": "Canasta blanca con racimo de globos rosa y crema, flores de temporada, jugo natural, fresas, frutas y postre, con lazo rosado.",

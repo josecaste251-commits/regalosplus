@@ -1,6 +1,6 @@
 {
  "v": 1,
- "actualizado": "2026-11-30T16:46:01.811Z",
+ "actualizado": "2026-12-13T04:21:16.488Z",
  "items": {
   "base:p4.webp": {
    "desc": "Peluche de Snoopy, globos metalizados con el número de años y estrellas, rosas rosadas, girasoles mini y chocolates Snickers. Base de madera rosada con lazo.",
@@ -17,7 +17,8 @@
   },
   "base:p2.webp": {
    "desc": "Gran arreglo de rosas, lirios y margaritas en tonos rosa, con frutas frescas, jugo natural, cajitas de regalo con lazo y toppers de Happy Birthday.",
-   "sec": "cumpleanos"
+   "sec": "cumpleanos",
+   "hidden": true
   },
   "base:p3.webp": {
    "desc": "Arco de globos azul y plateado con mensaje, globo burbuja de cumpleaños, pastel, tabla de embutidos, frutas, galletas, Ferrero Rocher y termo con nombre. Bandeja decorada con el nombre.",
@@ -31,7 +32,8 @@
   "base:p15.webp": {
    "desc": "Arco de globos rosa y dorado, globo burbuja con nombre, bouquet de rosas, frutas (kiwi, manzanas y uvas), embutidos, quesos y postre. Bandeja rosada con el nombre.",
    "sec": "cumpleanos",
-   "name": "Bandeja Con Cariño"
+   "name": "Bandeja Con Cariño",
+   "hidden": true
   },
   "base:p23.webp": {
    "desc": "Arco de globos rojo, blanco y dorado con globo burbuja con nombre, rosas rojas, frutas, kiwi, tabla de embutidos y quesos, postre y mensaje personalizado.",

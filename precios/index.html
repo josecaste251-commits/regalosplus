@@ -157,8 +157,20 @@ body.bloqueado .top,body.bloqueado main,body.bloqueado .foot{visibility:hidden}
 .login .links a{color:var(--gris)}
 .oculto{display:none!important}
 
-.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--tinta);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;z-index:80;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--tinta);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;z-index:80;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* Campos con letra de 16px: el iPhone no hace zoom al tocarlos */
+input,textarea,select,.name,.desc,.secsel,.price input,.panel input[type=password],.panel input[type=text],.panel input[type=tel],.panel textarea,.srow input,.squit select{font-size:16px!important}
+.del,.star{width:42px;height:42px;line-height:40px;font-size:20px}
+.star{top:58px}
+.verpass{display:flex;align-items:center;gap:8px;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;font-weight:700!important;color:var(--tinta)!important;margin:8px 0 0!important}
+.deshacer{position:fixed;left:50%;bottom:156px;white-space:nowrap;transform:translateX(-50%);z-index:85;background:var(--tinta);color:#fff;border-radius:999px;padding:8px 8px 8px 18px;display:none;align-items:center;gap:12px;font-weight:700;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:94vw}
+.deshacer.on{display:flex}
+.deshacer button{background:#fff;color:var(--tinta);border-radius:999px;padding:9px 16px;font-weight:800;font-size:15px}
+.qrow{display:flex;gap:12px;align-items:center;border:1px solid var(--linea);border-radius:14px;padding:8px;margin-bottom:8px}
+.qrow img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:10px;flex:none}
+.qrow div{flex:1;min-width:0;font-weight:700;font-size:14px}
+.qrow small{display:block;color:var(--gris);font-weight:600}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -174,6 +186,7 @@ body.bloqueado .top,body.bloqueado main,body.bloqueado .foot{visibility:hidden}
       <input type="text" name="username" value="regalosplusnic" autocomplete="username" hidden>
       <label for="passIn">Contraseña</label>
       <input type="password" id="passIn" autocomplete="current-password" required>
+      <label class="verpass"><input type="checkbox" data-ver="passIn"> Mostrar contraseña</label>
       <label class="chk"><input type="checkbox" id="recordar" checked> Recordar en este teléfono</label>
       <div class="err" id="loginErr"></div>
       <button class="btn pri full" id="loginBtn" type="submit">Entrar</button>
@@ -192,6 +205,7 @@ body.bloqueado .top,body.bloqueado main,body.bloqueado .foot{visibility:hidden}
       <input type="password" id="recPass" autocomplete="new-password" minlength="8" required>
       <label for="recPass2">Repetir contraseña</label>
       <input type="password" id="recPass2" autocomplete="new-password" minlength="8" required>
+      <label class="verpass"><input type="checkbox" data-ver="recPass,recPass2"> Mostrar contraseña</label>
       <div class="err" id="recErr"></div>
       <button class="btn pri full" type="submit" id="recBtn">Guardar contraseña nueva</button>
     </form>
@@ -211,6 +225,7 @@ body.bloqueado .top,body.bloqueado main,body.bloqueado .foot{visibility:hidden}
       <input type="password" id="setPass" autocomplete="new-password" minlength="8" required>
       <label for="setPass2">Repetir contraseña</label>
       <input type="password" id="setPass2" autocomplete="new-password" minlength="8" required>
+      <label class="verpass"><input type="checkbox" data-ver="setPass,setPass2"> Mostrar contraseña</label>
       <div class="err" id="setupErr"></div>
       <button class="btn pri full" type="submit" id="setupBtn">Guardar acceso</button>
     </form>
@@ -239,8 +254,9 @@ body.bloqueado .top,body.bloqueado main,body.bloqueado .foot{visibility:hidden}
       <button id="codBtn" role="menuitem">Crear código de recuperación nuevo</button>
       <button id="salirBtn" role="menuitem">Cerrar sesión</button>
       <hr>
+      <button id="quitBtn" role="menuitem">Fotos quitadas (recuperar)</button>
       <button id="ayudaBtn" role="menuitem">Ayuda: cómo usar el panel</button>
-      <button id="tecBtn" class="peq" role="menuitem">Configuración técnica</button>
+      <button id="tecBtn" class="peq" role="menuitem">Configuración técnica (solo programador)</button>
     </div>
   </div>
   <div class="aviso"><div><span id="avisoTxt"></span><button id="avisoBtn">Entrar</button></div></div>
@@ -271,7 +287,7 @@ body.bloqueado .top,body.bloqueado main,body.bloqueado .foot{visibility:hidden}
   <div class="foot-in">
     <small id="footTxt">Lo que escribás aquí es lo que ven tus clientes en el catálogo.</small>
     <a class="send sec" href="../#catalogo" target="_blank" rel="noopener">Ver catálogo</a>
-    <button class="send" id="sendBtn">Enviar por WhatsApp</button>
+    <button class="send" id="sendBtn">Enviar precios por WhatsApp</button>
   </div>
 </footer>
 
@@ -314,6 +330,7 @@ body.bloqueado .top,body.bloqueado main,body.bloqueado .foot{visibility:hidden}
       <input type="password" id="newPass" autocomplete="new-password" minlength="8" required>
       <label for="newPass2">Repetir contraseña</label>
       <input type="password" id="newPass2" autocomplete="new-password" minlength="8" required>
+      <label class="verpass"><input type="checkbox" data-ver="newPass,newPass2"> Mostrar contraseña</label>
       <div class="err" id="passErr"></div>
       <div class="row">
         <button class="btn pri" type="submit" id="passSave">Guardar</button>
@@ -392,7 +409,7 @@ body.bloqueado .top,body.bloqueado main,body.bloqueado .foot{visibility:hidden}
     <p><b>¿Ya se ve?</b> Arriba dice <b>"Publicado: el catálogo está al día"</b> cuando tus clientes ya lo ven (tarda 1 o 2 minutos).</p>
     <p><b>Cambiar nombre o descripción:</b> tocá el texto debajo de la foto y escribí.</p>
     <p><b>Mover de sección:</b> en <b>Sección</b>, elegí la correcta.</p>
-    <p><b>Quitar una foto:</b> la <b>×</b> en la esquina de la foto.</p>
+    <p><b>Quitar una foto:</b> la <b>×</b> en la esquina de la foto. Si te equivocaste, tocá <b>Deshacer</b> enseguida, o después en Menú → <b>Fotos quitadas</b> → <b>Volver a poner</b>.</p>
     <p><b>Portadas:</b> la <b>★</b> de una foto la pone como portada de su sección o como foto principal del inicio.</p>
     <p><b>Contacto, horario, textos del inicio:</b> Menú → <b>Datos de la tienda</b>.</p>
     <p><b>Secciones:</b> Menú → <b>Secciones</b>. Ahí cambiás el orden, el nombre y la descripción, <b>agregás</b> una sección nueva o <b>quitás</b> una (sus fotos pasan a la sección que elijas).</p>
@@ -402,6 +419,17 @@ body.bloqueado .top,body.bloqueado main,body.bloqueado .foot{visibility:hidden}
     <div class="row"><button class="btn pri" id="ayudaOk" type="button">Entendido</button></div>
   </div>
 </div>
+
+<div class="ov" id="quitOv">
+  <div class="panel ancho">
+    <h3>Fotos quitadas</h3>
+    <p>Estas son las fotos que quitaste del catálogo. Tocá <b>Volver a poner</b> para que se vean otra vez.</p>
+    <div id="quitList"></div>
+    <div class="row"><button class="btn" id="quitClose" type="button">Cerrar</button></div>
+  </div>
+</div>
+
+<div class="deshacer" id="deshacer" role="status"><span id="deshTxt">Foto quitada</span><button type="button" id="deshBtn">Deshacer</button></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -425,7 +453,7 @@ function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","
 function b64enc(str){const b=new TextEncoder().encode(str);let s="";for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)}
 function b64dec(b64){const s=atob(b64.replace(/\n/g,""));const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return new TextDecoder().decode(b)}
 function bonito(f){return f.replace(/\.[^.]+$/,"").replace(/^\d{10,}[-_]?/,"").replace(/[-_]+/g," ").trim()||"Producto nuevo"}
-let tt; function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2800)}
+let tt; function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),5000)}
 
 /* ====== Estado ====== */
 let token = LS.get("rp_token","") || (()=>{try{return sessionStorage.getItem("rp_token_s")||""}catch(e){return ""}})();
@@ -441,7 +469,8 @@ let pubEsperado = LS.get("rp_pub","");  // fecha del último guardado que todav�
 let base = {};                          // clave -> producto del catálogo
 let remoto = {items:{}};                // lo guardado en precios/catalogo.json
 let ghFotos = {};                       // clave -> {img,src,sha,sec,name}
-let items = [];                         // lista que se pinta
+let items = [];
+let quitadas = [];                      // fotos que la tienda quitó (se pueden volver a poner)                         // lista que se pinta
 
 function hdr(){return token?{Authorization:"Bearer "+token}:{}}
 
@@ -487,6 +516,7 @@ function ordenarSecciones(){
 }
 async function leerFotos(){
   const res={};
+  if(!token) return res;
   await Promise.all(SECCIONES.map(async s=>{
     try{
       const r=await fetch(API+FOLDER+"/"+s.id+"?ref="+BRANCH+"&t="+Date.now(),{headers:hdr(),cache:"no-store"});
@@ -516,6 +546,8 @@ function armar(){
     if(vistos.has(g.key)) return;
     lista.push({...g, name:val(g.key,"name",g.name), desc:val(g.key,"desc",""), price:Number(val(g.key,"price",0))||0, sec:val(g.key,"sec",g.sec), hidden:val(g.key,"hidden",false)});
   });
+  lista.forEach(i=>{ i.quitada=val(i.key,"quitada",""); });
+  quitadas = lista.filter(i=>i.hidden && i.quitada).sort((a,b)=>String(b.quitada).localeCompare(String(a.quitada)));
   items = lista.filter(i=>!i.hidden && SECCIONES.some(s=>s.id===i.sec));
 }
 
@@ -580,6 +612,7 @@ function card(i){
       <button class="del" data-del aria-label="Quitar del catálogo" title="Quitar del catálogo">&times;</button>
       <button class="star" data-star aria-label="Usar como portada" title="Usar como portada">★</button></div>
     <div class="bd">
+      <p class="lbl">Nombre</p>
       <input class="name" value="${esc(i.name)}" data-f="name" aria-label="Nombre del producto" placeholder="Nombre del producto">
       <p class="lbl">Descripción</p>
       <textarea class="desc" data-f="desc" placeholder="Qué incluye, tamaño, colores…" aria-label="Descripción">${esc(i.desc)}</textarea>
@@ -618,7 +651,7 @@ async function guardar(){
       const body={message:"Organizador: actualizar catálogo",content:b64enc(JSON.stringify(datos,null,1)),branch:BRANCH};
       if(d.sha) body.sha=d.sha;
       const r=await fetch(API+DATA,{method:"PUT",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify(body)});
-      if(r.status===401||r.status===403){ toast("La clave ya no sirve. Conectá de nuevo."); break; }
+      if(r.status===401){ sesionVencida(); break; }
       if(!r.ok) throw new Error("put "+r.status);
       remoto.items=its; remoto.secciones=secs||null; remoto.tienda=tienda||null; ok=true;
     }catch(e){ await new Promise(r=>setTimeout(r,800*(n+1))); }
@@ -694,12 +727,46 @@ $("grid").addEventListener("click",async e=>{
   if(e.target.matches("[data-view]")){$("viewImg").src=it.src;$("viewer").classList.add("on")}
   if(e.target.closest("[data-del]")){
     if(!token){ pedirConexion(); return; }
-    if(!confirm("¿Quitar esta foto del catálogo?\nDejará de verse en el catálogo público.")) return;
-    cambiar(it.key,{hidden:true,sec:it.sec,...(it.origen==="gh"?{img:it.img}:{})});
-    items=items.filter(i=>i.key!==it.key); render(); toast("Quitado del catálogo");
+    if(!confirm("¿Quitar esta foto del catálogo?\nDejará de verse en el catálogo público.\n(Después la podés recuperar en Menú → Fotos quitadas.)")) return;
+    cambiar(it.key,{hidden:true,quitada:new Date().toISOString(),sec:it.sec,...(it.origen==="gh"?{img:it.img}:{})});
+    armar(); render(); ofrecerDeshacer(it);
   }
 });
 function pedirConexion(){ mostrarLogin("Entrá con tu contraseña para seguir."); }
+/* Deshacer: unos segundos para arrepentirse */
+let deshTimer=null, deshItem=null;
+function ofrecerDeshacer(it){
+  deshItem=it; $("deshTxt").textContent="Foto quitada"; $("deshacer").classList.add("on");
+  clearTimeout(deshTimer); deshTimer=setTimeout(()=>$("deshacer").classList.remove("on"),12000);
+}
+function volverAPoner(it){
+  const sec=SECCIONES.some(s=>s.id===it.sec)?it.sec:SECCIONES[0].id;
+  cambiar(it.key,{hidden:false,quitada:"",sec,...(it.origen==="gh"?{img:it.img,name:it.name}:{})});
+  armar(); render();
+}
+$("deshBtn").addEventListener("click",()=>{ $("deshacer").classList.remove("on"); if(deshItem){ volverAPoner(deshItem); toast("Listo, la foto volvió al catálogo"); deshItem=null; } });
+/* Fotos quitadas */
+function pintarQuitadas(){
+  $("quitList").innerHTML = quitadas.length ? quitadas.map(i=>`<div class="qrow" data-k="${esc(i.key)}"><img src="${esc(i.src)}" alt="" loading="lazy"><div>${esc(i.name)}<small>${esc((SECCIONES.find(s=>s.id===i.sec)||{}).name||"")}</small></div><button class="btn pri" type="button" data-poner>Volver a poner</button></div>`).join("")
+    : `<p>No hay fotos quitadas.</p>`;
+}
+$("quitBtn").addEventListener("click",()=>{ if(!token){ pedirConexion(); return; } pintarQuitadas(); $("quitOv").classList.add("on"); });
+$("quitClose").addEventListener("click",()=>$("quitOv").classList.remove("on"));
+$("quitList").addEventListener("click",e=>{
+  if(!e.target.closest("[data-poner]")) return;
+  const it=quitadas.find(i=>i.key===e.target.closest(".qrow").dataset.k); if(!it) return;
+  volverAPoner(it); pintarQuitadas(); toast(`"${it.name}" volvió al catálogo`);
+});
+/* Sesión vencida: directo a escribir la contraseña */
+function sesionVencida(){
+  token=""; LS.set("rp_token",""); try{sessionStorage.removeItem("rp_token_s")}catch(e){}
+  mostrarLogin("Tu sesión venció. Escribí tu contraseña otra vez. Tus cambios no se perdieron.");
+}
+/* Mostrar contraseña */
+document.addEventListener("change",e=>{
+  const v=e.target.dataset&&e.target.dataset.ver; if(!v) return;
+  v.split(",").forEach(id=>{ const el=$(id); if(el) el.type=e.target.checked?"text":"password"; });
+});
 $("viewer").addEventListener("click",()=>$("viewer").classList.remove("on"));
 
 /* ====== Fotos nuevas ====== */
@@ -745,7 +812,8 @@ $("nuevoForm").addEventListener("submit",async e=>{
     toast(`Listo: "${nom}" quedó en "${(SECCIONES.find(s=>s.id===dest)||{}).name||dest}".`);
     mostrarNueva(key);
   }catch(err){
-    $("nErr").textContent=err.fatal?"Tu sesión venció. Cerrá sesión y entrá de nuevo.":"No se pudo subir. Revisá la señal e intentá de nuevo.";
+    if(err.fatal){ $("nuevoOv").classList.remove("on"); sesionVencida(); }
+    else $("nErr").textContent="No se pudo subir. Revisá la señal e intentá de nuevo.";
   }finally{
     subiendo=false; pantallaEncendida(false); pintarEstado(); programarGuardado(400);
     $("nOk").disabled=false; $("nOk").textContent="Publicar arreglo";
@@ -774,7 +842,7 @@ async function gitApi(path,opt={}){
       if(r.status===403||r.status===429){
         const ra=Number(r.headers.get("retry-after"))||0, reset=Number(r.headers.get("x-ratelimit-reset"))||0;
         const ms=ra?ra*1000:(reset?Math.max(5000,reset*1000-Date.now()+1000):60000);
-        toast(`GitHub pidió una pausa. Sigue solo en ${Math.ceil(Math.min(ms,120000)/1000)} s… no cerrés la página`);
+        toast(`Un momento… sigue sola en ${Math.ceil(Math.min(ms,120000)/1000)} segundos. No cerrés la página.`);
         await espera(Math.min(ms,120000)); continue;
       }
     }catch(e){ if(e.fatal||e.code===422) throw e; ultimo=e.message; }
@@ -858,7 +926,7 @@ $("fileIn").addEventListener("change",async e=>{
     toast(fallas?`Se subieron ${subidas} de ${files.length}. Volvé a elegir las ${fallas} que faltan.`:`Listo: ${subidas} foto(s) en "${(SECCIONES.find(s=>s.id===dest)||{}).name||dest}". Escribí la descripción.`);
     if(primera) mostrarNueva(primera);
   }catch(err){
-    toast(err.fatal?"La clave ya no sirve. Conectá de nuevo.":`Se cortó la subida. Quedaron guardadas ${subidas} de ${files.length}.`);
+    if(err.fatal) sesionVencida(); else toast(`Se cortó la subida. Quedaron guardadas ${subidas} de ${files.length}.`);
   }finally{
     subiendo=false; pantallaEncendida(false); pintarEstado(); programarGuardado(400);
   }
@@ -917,7 +985,7 @@ $("carpetaBtn").addEventListener("click",async()=>{
     toast(fallas?`Se pasaron ${subidas} de ${lista.length}. Las ${fallas} que faltan siguen en la carpeta: tocá el botón otra vez.`:`Listo: ${subidas} foto(s) pasadas a "${sec}". La carpeta quedó vacía.`);
     if(primera) mostrarNueva(primera);
   }catch(err){
-    toast(err.fatal?"La clave ya no sirve. Conectá de nuevo.":`Se cortó. Se pasaron ${subidas}; las demás siguen en la carpeta.`);
+    if(err.fatal) sesionVencida(); else toast(`Se cortó. Se pasaron ${subidas}; las demás siguen en la carpeta.`);
   }finally{
     subiendo=false; pantallaEncendida(false); pintarEstado(); programarGuardado(400);
   }
@@ -1065,6 +1133,7 @@ $("loginForm").addEventListener("submit",async e=>{
     if(!pr.ok){ $("loginErr").textContent="La contraseña es correcta, pero el acceso al catálogo venció. Avisale a tu programador para renovarlo."; return; }
     entrar(v,$("recordar").checked); avisarVencimiento(pr.vence);
     toast("¡Bienvenida! Ya podés editar tu catálogo.");
+    if(!LS.get("rp_ayuda_vista",false)){ LS.set("rp_ayuda_vista",true); setTimeout(()=>$("ayudaOv").classList.add("on"),700); }
   }finally{ $("loginBtn").disabled=false; $("loginBtn").textContent="Entrar"; }
 });
 function mostrarRec(){

@@ -10,7 +10,7 @@ misma, desde cualquier teléfono, sin depender de nadie.
 
 - Abrí tu catálogo y, al final de la página, tocá **"Acceso para la tienda"**.
   (También podés ir directo a `https://josecaste251-commits.github.io/regalosplus/admin/`)
-- Escribí tu **contraseña** y tocá **Entrar**.
+- Escribí tu **contraseña** y tocá **Entrar**. Si querés ver lo que escribís, marcá **Mostrar contraseña**.
 - Si dejás marcado **"Recordar en este teléfono"**, la próxima vez entrás directo.
 
 > Consejo: guardá la contraseña en tu teléfono cuando te lo ofrezca.
@@ -49,6 +49,7 @@ Para revisarlo como lo ven tus clientes, tocá **Ver catálogo**.
   Las fotos sin descripción tienen la etiqueta **"Falta descripción"**.
 - **Pasar una foto a otra sección:** en **Sección**, elegí la correcta.
 - **Quitar una foto del catálogo:** tocá la **×** en la esquina de la foto y confirmá.
+  Si te equivocaste: tocá **Deshacer** enseguida, o más tarde **Menú → Fotos quitadas → Volver a poner**.
 - **Ver la foto grande:** tocá la foto.
 - **Secciones:** **Menú → Secciones**. Flechas ↑ ↓ para el orden, nombre y descripción,
   **+ Agregar sección** para crear una nueva, y **Quitar sección** para quitarla

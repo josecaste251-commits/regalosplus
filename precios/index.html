@@ -4,158 +4,220 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#fbe4e6">
-<title>Organizador | Regalos Plus Nic</title>
+<meta name="theme-color" content="#fff8f3">
+<title>Panel de la tienda | Regalos Plus Nic</title>
 <link rel="icon" href="../logo-192.webp">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500,100;9..144,600,100&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --rosa:#fbe4e6; --rosa2:#f8d7db; --rosa3:#f3dfe3; --crema:#fff8f3;
-  --salvia:#5e7e63; --salvia2:#dce9d8; --cobre:#c08470; --tinta:#3d3433; --gris:#8a7f7d;
-  --r:18px;
+  --rosa:#fbe4e6; --rosa2:#f3d5d9; --rosa3:#f7ecee; --crema:#fff8f3; --linea:#eeded9;
+  --salvia:#4f7356; --salvia2:#e3eee0; --cobre:#b8735c; --tinta:#3a2f2e; --gris:#857a78; --rojo:#b5523b;
+  --display:"Fraunces",Georgia,serif; --sans:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:16px; --sombra:0 1px 2px rgba(58,47,46,.05),0 8px 24px rgba(184,115,92,.08);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{font-family:Nunito,system-ui,sans-serif;background:var(--crema);color:var(--tinta);padding-bottom:110px}
+body{font-family:var(--sans);background:var(--crema);color:var(--tinta);padding-bottom:96px;-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--salvia);outline-offset:2px}
 
-.top{position:sticky;top:0;z-index:20;background:rgba(255,248,243,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--rosa2)}
-.top-in{max-width:1100px;margin:auto;padding:12px 16px 8px;display:flex;align-items:center;gap:12px}
-.top img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--rosa2)}
-.top h1{font-size:17px;margin:0;font-weight:800;line-height:1.15}
-.estado{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;margin-top:2px}
-.estado i{width:8px;height:8px;border-radius:50%;background:var(--gris)}
+/* Encabezado */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,248,243,.94);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--linea)}
+.top-in{max-width:1120px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.top-in>img{width:42px;height:42px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--rosa2)}
+.top h1{font:600 18px/1.15 var(--display);margin:0;letter-spacing:-.01em}
+.top h1 small{display:block;font:700 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--cobre);margin-bottom:1px}
+.estado{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;margin-top:3px;color:var(--gris)}
+.estado i{width:8px;height:8px;border-radius:50%;background:var(--gris);flex:none}
 .estado.ok{color:var(--salvia)} .estado.ok i{background:var(--salvia)}
 .estado.save{color:var(--cobre)} .estado.save i{background:var(--cobre);animation:lat 1s infinite}
-.estado.off{color:#b5523b} .estado.off i{background:#b5523b}
+.estado.off{color:var(--rojo)} .estado.off i{background:var(--rojo)}
 @keyframes lat{50%{opacity:.3}}
-.gear{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;color:var(--tinta);font-weight:800;font-size:13px;background:#fff;border:1.5px solid var(--rosa2)}
-.gear:hover{background:var(--rosa)}
-.aviso{max-width:1100px;margin:0 auto 8px;padding:0 16px;display:none}
-.aviso div{background:#fff1e8;border:1.5px solid #f0c6b0;color:#8a4a33;border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.menu-btn{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font-weight:800;font-size:13px;background:#fff;border:1px solid var(--linea);box-shadow:var(--sombra)}
+.menu-btn:hover{background:var(--rosa3)}
+.menu{position:absolute;right:16px;top:64px;z-index:30;background:#fff;border:1px solid var(--linea);border-radius:14px;box-shadow:0 18px 40px rgba(58,47,46,.16);padding:6px;min-width:250px;display:none}
+.menu.on{display:block}
+.menu a,.menu button{display:flex;width:100%;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;text-align:left}
+.menu a:hover,.menu button:hover{background:var(--rosa3)}
+.menu hr{border:0;border-top:1px solid var(--linea);margin:4px 6px}
+.menu .peq{font-size:12.5px;color:var(--gris);font-weight:700}
+.aviso{max-width:1120px;margin:0 auto 10px;padding:0 16px;display:none}
+.aviso div{background:#fff3ec;border:1px solid #f0cdb9;color:#8a4a33;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .aviso button{background:var(--cobre);color:#fff;padding:7px 12px;border-radius:999px;font-weight:800;font-size:13px}
-body.sinclave .aviso{display:block}
-.prog{max-width:1100px;margin:auto;padding:0 16px 10px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--salvia)}
-.bar{flex:1;height:8px;border-radius:9px;background:var(--salvia2);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--salvia);border-radius:9px;transition:width .35s ease}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 12px;max-width:1100px;margin:auto;scrollbar-width:none}
+body.aviso-on .aviso{display:block}
+.prog{display:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 12px;max-width:1120px;margin:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--rosa2);font-size:14px;font-weight:700;white-space:nowrap}
-.tab b{font-weight:800;color:var(--cobre);margin-left:4px}
-.tab.on{background:var(--salvia);border-color:var(--salvia);color:#fff}
-.tab.on b,.tab.on.done b{color:#fff}
-.tab.done b{color:var(--salvia)}
+.tab{flex:none;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--linea);font-size:13.5px;font-weight:700;white-space:nowrap;color:var(--tinta)}
+.tab b{font-weight:800;color:var(--gris);margin-left:6px;font-size:12px}
+.tab.on{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.tab.on b{color:#f3d5d9}
 
-main{max-width:1100px;margin:auto;padding:18px 16px}
-.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:6px 0 16px;flex-wrap:wrap}
-.sec-h h2{margin:0;font-size:24px;font-weight:800}
-.sec-h p{margin:2px 0 0;color:var(--gris);font-size:14px}
+/* Sección */
+main{max-width:1120px;margin:auto;padding:22px 16px}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 18px;flex-wrap:wrap}
+.sec-h h2{margin:0;font:600 clamp(24px,5vw,32px)/1.1 var(--display);letter-spacing:-.01em}
+.sec-h p{margin:6px 0 0;color:var(--gris);font-size:14px}
 .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pick{padding:9px 12px;border-radius:999px;border:1.5px solid var(--rosa2);background:#fff;font-weight:700;font-size:14px;display:none}
-body.inicio .pick{display:inline-block}
-.add{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--rosa);border:1.5px dashed var(--cobre);font-weight:800;font-size:14px;color:var(--cobre)}
-.add:hover{background:var(--rosa2)}
-.btns{display:flex;gap:8px;width:100%;align-items:stretch}
-.btns .add{flex:1;justify-content:center;text-align:center;line-height:1.2;padding:10px 12px}
-.btns .add svg{flex:none}
-.add.carp{background:#fff;border-style:solid}
-.carp-link{font-size:13px;font-weight:700;color:var(--cobre);text-decoration:underline;width:100%}
+.pick{display:none}
+.add{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;background:var(--salvia);color:#fff;font-weight:800;font-size:14.5px;box-shadow:0 8px 18px rgba(79,115,86,.25)}
+.add:hover{background:#43644a}
+.btns{display:flex;gap:8px}
+.add.carp,.carp-link{display:none}
+.ordsec{display:none}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
-.sec-lbl{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:14px 0 2px;font-size:16px;font-weight:800;color:var(--salvia)}
-.sec-lbl:first-child{margin-top:0}
-.sec-lbl small{font-weight:700;color:var(--gris);font-size:13px}
-.sec-lbl::after{content:"";flex:1;height:1px;background:var(--rosa2)}
-.card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 1px 2px rgba(61,52,51,.06),0 6px 18px rgba(192,132,112,.10);display:flex;flex-direction:column;position:relative}
-.ph{aspect-ratio:1/1;background:var(--rosa3);position:relative;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
-.badge{position:absolute;top:8px;left:8px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--cobre)}
-.badge.ok{background:var(--salvia);color:#fff}
-.del{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--gris);font-size:16px;line-height:28px;text-align:center}
-.bd{padding:10px 10px 12px;display:flex;flex-direction:column;gap:8px}
-.name{width:100%;border:0;border-bottom:1px dashed transparent;padding:2px 0;font-size:13px;font-weight:800;background:none}
-.name:focus{outline:none;border-bottom-color:var(--rosa2)}
-.price{display:flex;align-items:center;border:2px solid var(--rosa2);border-radius:12px;background:var(--crema)}
-.price span{padding:0 4px 0 12px;font-weight:800;color:var(--cobre)}
-.price input{flex:1;min-width:0;border:0;background:none;padding:10px 10px 10px 2px;font-size:18px;font-weight:800;outline:none}
-.price:focus-within{border-color:var(--cobre);background:#fff}
-.price.ok{border-color:var(--salvia);background:#f4f9f3}
-.price.ok span{color:var(--salvia)}
-.desc{width:100%;min-height:64px;resize:vertical;border:1.5px solid var(--rosa2);border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.4;background:#fff;outline:none}
-.desc:focus{border-color:var(--cobre)}
+/* Fichas */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--linea);box-shadow:var(--sombra);display:flex;flex-direction:column;position:relative}
+.ph{aspect-ratio:1/1;background:#fff;position:relative;overflow:hidden;border-bottom:1px solid var(--linea)}
+.ph img{width:100%;height:100%;object-fit:contain;padding:6%;display:block;cursor:zoom-in}
+.badge{position:absolute;top:10px;left:10px;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#fff3ec;color:var(--cobre);border:1px solid #f0cdb9}
+.badge:empty{display:none}
+.del{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.95);border:1px solid var(--linea);color:var(--gris);font-size:18px;line-height:30px;text-align:center}
+.del:hover{color:var(--rojo);border-color:var(--rojo)}
+.bd{padding:12px 12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.lbl{font-size:10.5px;font-weight:800;color:var(--gris);margin:4px 0 -4px;text-transform:uppercase;letter-spacing:.08em}
+.name{width:100%;border:1px solid transparent;border-radius:10px;padding:6px 8px;margin:-2px -8px 0;font-size:14.5px;font-weight:800;background:none;width:calc(100% + 16px)}
+.name:hover{border-color:var(--linea)}
+.name:focus{outline:none;border-color:var(--salvia);background:#fff}
+.desc{width:100%;min-height:78px;resize:vertical;border:1px solid var(--linea);border-radius:10px;padding:9px 10px;font-size:13.5px;line-height:1.45;background:#fffdfb;outline:none}
+.desc:focus{border-color:var(--salvia);background:#fff}
 .desc::placeholder{color:#b9aeab}
-.secsel{width:100%;border:1.5px solid var(--rosa2);border-radius:12px;padding:7px 8px;font-size:13px;font-weight:700;background:#fff;color:var(--salvia)}
-.lbl{font-size:11px;font-weight:800;color:var(--gris);margin:0 0 -4px;text-transform:uppercase;letter-spacing:.04em}
-body.sinclave .bd input,body.sinclave .bd textarea,body.sinclave .bd select{background:#f6f1ef;color:var(--gris)}
-.card.recien{outline:3px solid var(--cobre);outline-offset:2px}
-.ordsec{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:#fff;border:1.5px solid var(--rosa2);font-weight:800;font-size:13px;color:var(--salvia)}
-.srow{display:flex;gap:6px;align-items:center;margin-bottom:8px}
-.srow input{margin:0;flex:1;padding:9px 10px}
-.srow button{width:38px;height:38px;border-radius:10px;background:var(--rosa);font-weight:800;font-size:16px}
-.srow button:disabled{opacity:.35}
-.empty{grid-column:1/-1;text-align:center;padding:40px 16px;color:var(--gris);background:#fff;border-radius:var(--r);border:1.5px dashed var(--rosa2)}
+.secsel{width:100%;border:1px solid var(--linea);border-radius:10px;padding:8px 9px;font-size:13.5px;font-weight:700;background:#fff}
+.price{display:flex;align-items:center;border:1px solid var(--linea);border-radius:10px;background:#fff}
+.price span{padding:0 2px 0 10px;font-weight:800;color:var(--gris);font-size:13px}
+.price input{flex:1;min-width:0;border:0;background:none;padding:8px 10px 8px 4px;font-size:14px;font-weight:700;outline:none}
+.price:focus-within{border-color:var(--salvia)}
+.card.recien{outline:3px solid var(--salvia);outline-offset:2px}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--gris);background:#fff;border-radius:var(--r);border:1px dashed var(--rosa2)}
 .cargando{grid-column:1/-1;text-align:center;padding:50px 16px;color:var(--gris);font-weight:700}
 
-.foot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,248,243,.96);backdrop-filter:blur(10px);border-top:1px solid var(--rosa2);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
-.foot-in{max-width:1100px;margin:auto;display:flex;gap:10px;align-items:center}
-.foot small{color:var(--gris);font-size:12px;line-height:1.3;flex:1}
-.send{padding:13px 18px;border-radius:999px;background:var(--salvia);color:#fff;font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(94,126,99,.28)}
-.send.sec{background:#fff;color:var(--salvia);border:1.5px solid var(--salvia);box-shadow:none}
+/* Pie */
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,248,243,.95);backdrop-filter:blur(12px);border-top:1px solid var(--linea);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.foot-in{max-width:1120px;margin:auto;display:flex;gap:10px;align-items:center;justify-content:flex-end}
+.foot small{color:var(--gris);font-size:12.5px;line-height:1.3;flex:1}
+.send{padding:12px 18px;border-radius:999px;background:var(--salvia);color:#fff;font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.send.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
 .send:active{transform:scale(.97)}
+@media (max-width:520px){.foot small{display:none}.foot-in{justify-content:stretch}.send{flex:1;justify-content:center}}
 
-.ov{position:fixed;inset:0;z-index:50;background:rgba(40,30,30,.55);display:none;align-items:center;justify-content:center;padding:18px}
+/* Ventanas */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(40,30,30,.5);display:none;align-items:center;justify-content:center;padding:18px}
 .ov.on{display:flex}
-.ov>img{max-width:100%;max-height:86vh;border-radius:14px}
-.panel{background:#fff;border-radius:22px;max-width:460px;width:100%;padding:22px;max-height:90vh;overflow:auto}
-.panel h3{margin:0 0 6px;font-size:19px}
-.panel p,.panel li{margin:0 0 10px;font-size:14px;color:var(--gris);line-height:1.45}
+.ov>img{max-width:100%;max-height:86vh;border-radius:14px;background:#fff}
+.panel{background:#fff;border-radius:20px;max-width:440px;width:100%;padding:24px;max-height:90vh;overflow:auto;box-shadow:0 24px 60px rgba(40,30,30,.25)}
+.panel h3{margin:0 0 8px;font:600 22px/1.2 var(--display)}
+.panel p,.panel li{margin:0 0 10px;font-size:14px;color:var(--gris);line-height:1.5}
 .panel ol{padding-left:18px;margin:0 0 12px}
-.panel input{width:100%;padding:12px;border-radius:12px;border:2px solid var(--rosa2);margin-bottom:10px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.btn{padding:11px 16px;border-radius:999px;font-weight:800;font-size:14px;background:var(--rosa)}
+.panel label{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin:12px 0 6px}
+.panel input[type=password],.panel input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--linea);background:#fffdfb;font-size:15px}
+.panel input:focus{outline:none;border-color:var(--salvia);background:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.btn{padding:12px 18px;border-radius:999px;font-weight:800;font-size:14px;background:var(--rosa3)}
 .btn.pri{background:var(--salvia);color:#fff}
-.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--tinta);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;z-index:60;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90vw;text-align:center}
+.btn.full{width:100%}
+.err{color:var(--rojo);font-size:13px;font-weight:700;min-height:18px;margin-top:8px}
+.srow{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.srow input{margin:0;flex:1;padding:10px 12px!important}
+.srow button{width:40px;height:40px;border-radius:10px;background:var(--rosa3);font-weight:800;font-size:16px}
+.srow button:disabled{opacity:.35}
+
+/* Pantalla de entrada */
+.login{position:fixed;inset:0;z-index:70;background:var(--crema) url("../fondo-patchwork.svg") center/420px repeat;display:none;align-items:center;justify-content:center;padding:20px}
+body.bloqueado .login{display:flex}
+body.bloqueado .top,body.bloqueado main,body.bloqueado .foot{visibility:hidden}
+.login .panel{text-align:center;padding:30px 26px}
+.login .panel>img{width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--rosa2);margin-bottom:14px}
+.login .panel label,.login .panel input{text-align:left}
+.login .chk{display:flex;align-items:center;gap:8px;justify-content:flex-start;text-transform:none;letter-spacing:0;font-size:14px;font-weight:700;color:var(--tinta)}
+.login .links{margin-top:14px;font-size:13px}
+.login .links a{color:var(--gris)}
+.oculto{display:none!important}
+
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--tinta);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;z-index:80;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body>
+<body class="bloqueado">
+
+<!-- Pantalla de entrada -->
+<div class="login" id="login">
+  <div class="panel" id="loginBox">
+    <img src="../logo-192.webp" alt="Regalos Plus Nic">
+    <h3>Panel de la tienda</h3>
+    <p>Entrá con tu contraseña para editar el catálogo.</p>
+    <form id="loginForm" autocomplete="on">
+      <input type="text" name="username" value="regalosplusnic" autocomplete="username" hidden>
+      <label for="passIn">Contraseña</label>
+      <input type="password" id="passIn" autocomplete="current-password" required>
+      <label class="chk"><input type="checkbox" id="recordar" checked> Recordar en este teléfono</label>
+      <div class="err" id="loginErr"></div>
+      <button class="btn pri full" id="loginBtn" type="submit">Entrar</button>
+    </form>
+    <div class="links"><a href="../">← Volver al catálogo</a> · <a href="#" id="olvideBtn">Olvidé mi contraseña</a></div>
+  </div>
+  <div class="panel oculto" id="setupBox">
+    <img src="../logo-192.webp" alt="Regalos Plus Nic">
+    <h3>Configurar el acceso</h3>
+    <p id="setupTxt">Esto lo hace el programador <b>una sola vez</b>. Pegá la clave de GitHub y elegí la contraseña con la que la tienda va a entrar desde cualquier teléfono.</p>
+    <form id="setupForm">
+      <label for="setTok">Clave de GitHub</label>
+      <input type="password" id="setTok" autocomplete="off" required>
+      <label for="setPass">Contraseña nueva (mínimo 8 caracteres)</label>
+      <input type="password" id="setPass" autocomplete="new-password" minlength="8" required>
+      <label for="setPass2">Repetir contraseña</label>
+      <input type="password" id="setPass2" autocomplete="new-password" minlength="8" required>
+      <div class="err" id="setupErr"></div>
+      <button class="btn pri full" type="submit" id="setupBtn">Guardar acceso</button>
+    </form>
+    <div class="links"><a href="#" id="volverLogin">← Volver</a></div>
+  </div>
+</div>
 
 <header class="top">
   <div class="top-in">
     <img src="../logo-192.webp" alt="">
     <div>
-      <h1>Organizador del catálogo</h1>
+      <h1><small>Regalos Plus Nic</small>Panel de la tienda</h1>
       <div class="estado" id="estado"><i></i><span>Cargando…</span></div>
     </div>
-    <button class="gear" id="gearBtn">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
-      <span id="gearTxt">Conectar</span>
+    <button class="menu-btn" id="gearBtn" aria-haspopup="true" aria-expanded="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span id="gearTxt">Menú</span>
     </button>
+    <div class="menu" id="menu" role="menu">
+      <a href="../#catalogo" target="_blank" rel="noopener" role="menuitem">Ver mi catálogo</a>
+      <button id="ordBtn" role="menuitem">Ordenar secciones</button>
+      <button id="menuWa" role="menuitem">Enviar lista de precios por WhatsApp</button>
+      <hr>
+      <button id="passBtn" role="menuitem">Cambiar contraseña</button>
+      <button id="salirBtn" role="menuitem">Cerrar sesión</button>
+      <hr>
+      <button id="tecBtn" class="peq" role="menuitem">Configuración técnica</button>
+    </div>
   </div>
-  <div class="aviso"><div><span id="avisoTxt">Este teléfono no está conectado al catálogo: así no se puede editar ni subir fotos. Tocá Conectar.</span><button id="avisoBtn">Conectar</button></div></div>
-  <div class="prog"><div class="bar"><i id="barFill"></i></div><span id="progTxt">0 de 0</span></div>
-  <nav class="tabs" id="tabs"></nav>
+  <div class="aviso"><div><span id="avisoTxt"></span><button id="avisoBtn">Entrar</button></div></div>
+  <div class="prog"><div class="bar"><i id="barFill"></i></div><span id="progTxt"></span></div>
+  <nav class="tabs" id="tabs" aria-label="Secciones"></nav>
 </header>
 
 <main>
   <div class="sec-h">
-    <div><h2 id="secTitle">Todas las fotos</h2><p id="secDesc"></p></div>
+    <div><h2 id="secTitle">Cargando…</h2><p id="secDesc"></p></div>
     <div class="acts">
       <select class="pick" id="secPick" aria-label="Sección de las fotos nuevas"></select>
       <div class="btns">
       <button class="add" id="addBtn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         Agregar fotos
       </button>
-      <button class="add carp" id="carpetaBtn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5 12 16l2.5-2.5"/></svg>
-        Exportar de carpeta de fotos
-      </button>
+      <button class="add carp" id="carpetaBtn">Exportar de carpeta de fotos</button>
       </div>
-      <a class="carp-link" id="carpetaLink" target="_blank" rel="noopener">Abrir la carpeta para poner fotos</a>
-      <button class="ordsec" id="ordBtn">Ordenar secciones</button>
+      <a class="carp-link" id="carpetaLink" target="_blank" rel="noopener">Abrir la carpeta</a>
     </div>
   </div>
   <div class="grid" id="grid"><div class="cargando">Cargando el catálogo…</div></div>
@@ -164,7 +226,7 @@ body.sinclave .bd input,body.sinclave .bd textarea,body.sinclave .bd select{back
 
 <footer class="foot">
   <div class="foot-in">
-    <small id="footTxt">Lo que escribás aquí es lo que se ve en el catálogo.</small>
+    <small id="footTxt">Lo que escribás aquí es lo que ven tus clientes en el catálogo.</small>
     <a class="send sec" href="../#catalogo" target="_blank" rel="noopener">Ver catálogo</a>
     <button class="send" id="sendBtn">Enviar por WhatsApp</button>
   </div>
@@ -174,15 +236,35 @@ body.sinclave .bd input,body.sinclave .bd textarea,body.sinclave .bd select{back
 
 <div class="ov" id="adminOv">
   <div class="panel">
-    <h3>Conectar al catálogo</h3>
-    <p>Conectado, cada foto, descripción o cambio de sección que hagás aquí se guarda y aparece en el catálogo público en 1 o 2 minutos. Arriba vas a ver <b>"Publicado en el catálogo"</b> cuando ya se vea.</p>
-    <p>Se hace una sola vez en cada teléfono: abrí el <b>enlace de conexión</b> que te mandó tu programador, o pegá aquí la clave.</p>
-    <input type="password" id="tokIn" placeholder="Pegá la clave aquí" autocomplete="off">
+    <h3>Configuración técnica</h3>
+    <p>Solo para el programador: cambiar la clave de GitHub que usa el panel (por ejemplo, cuando vence). La tienda sigue entrando con la misma contraseña.</p>
+    <label for="tokIn">Clave de GitHub nueva</label>
+    <input type="password" id="tokIn" autocomplete="off">
+    <div class="err" id="tokErr"></div>
     <div class="row">
-      <button class="btn pri" id="tokSave">Conectar</button>
-      <button class="btn" id="tokOff">Desconectar este teléfono</button>
+      <button class="btn pri" id="tokSave">Guardar clave</button>
       <button class="btn" id="adminClose">Cerrar</button>
     </div>
+    <button class="btn oculto" id="tokOff">Desconectar</button>
+  </div>
+</div>
+
+<div class="ov" id="passOv">
+  <div class="panel">
+    <h3>Cambiar contraseña</h3>
+    <p>La contraseña nueva sirve en todos los teléfonos.</p>
+    <form id="passForm">
+      <input type="text" name="username" value="regalosplusnic" autocomplete="username" hidden>
+      <label for="newPass">Contraseña nueva (mínimo 8 caracteres)</label>
+      <input type="password" id="newPass" autocomplete="new-password" minlength="8" required>
+      <label for="newPass2">Repetir contraseña</label>
+      <input type="password" id="newPass2" autocomplete="new-password" minlength="8" required>
+      <div class="err" id="passErr"></div>
+      <div class="row">
+        <button class="btn pri" type="submit" id="passSave">Guardar</button>
+        <button class="btn" type="button" id="passClose">Cancelar</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -198,7 +280,7 @@ body.sinclave .bd input,body.sinclave .bd textarea,body.sinclave .bd select{back
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ====== Ajustes ====== */
@@ -224,12 +306,13 @@ function bonito(f){return f.replace(/\.[^.]+$/,"").replace(/^\d{10,}[-_]?/,"").r
 let tt; function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2800)}
 
 /* ====== Estado ====== */
-let token = LS.get("rp_token","");
+let token = LS.get("rp_token","") || (()=>{try{return sessionStorage.getItem("rp_token_s")||""}catch(e){return ""}})();
 let actual = LS.get("rp_sec","todas");
 let pend = LS.get("rp_pend",{});        // cambios sin subir: clave -> campos
 let SECCIONES = [];                     // del catálogo (ya ordenadas)
 let SEC_HTML = [];                      // secciones tal como vienen en index.html
 let secPend = LS.get("rp_secpend",null); // orden/nombres de secciones sin subir
+let avisoAcceso = "";                   // aviso cuando la clave de GitHub vence o deja de servir
 let pubEsperado = LS.get("rp_pub","");  // fecha del último guardado que todavía no se ve en el catálogo público
 let base = {};                          // clave -> producto del catálogo
 let remoto = {items:{}};                // lo guardado en precios/catalogo.json
@@ -337,8 +420,9 @@ function render(){
   document.body.classList.toggle("inicio",inicio);
   const s = inicio ? {name:"Todas las fotos",desc:"Poné el precio y la descripción debajo de cada foto. Se guarda solo."} : SECCIONES.find(x=>x.id===actual);
   const okT = items.filter(i=>i.price>0).length;
-  $("tabs").innerHTML = SECCIONES.map(x=>{const g=items.filter(i=>i.sec===x.id),k=g.filter(i=>i.price>0).length;return `<button class="tab ${x.id===actual?"on":""} ${g.length&&k===g.length?"done":""}" data-s="${x.id}">${esc(x.name)}<b>${k}/${g.length}</b></button>`}).join("");
-  $("secTitle").textContent=s.name; $("secDesc").textContent=s.desc||"";
+  $("tabs").innerHTML = SECCIONES.map(x=>{const n=items.filter(i=>i.sec===x.id).length;return `<button class="tab ${x.id===actual?"on":""}" data-s="${x.id}">${esc(x.name)}<b>${n}</b></button>`}).join("");
+  const nS=items.filter(i=>i.sec===actual).length;
+  $("secTitle").textContent=s.name; $("secDesc").textContent=`${nS} foto${nS===1?"":"s"} · ${s.desc||""}`.replace(/ · $/,"");
   if(inicio){
     $("grid").innerHTML = items.length ? SECCIONES.map(x=>{
       const g=items.filter(i=>i.sec===x.id); if(!g.length) return "";
@@ -357,24 +441,22 @@ function pintarProg(){
 }
 function contar(){
   pintarProg();
-  document.querySelectorAll(".tab").forEach(t=>{
-    const g=t.dataset.s==="todas"?items:items.filter(i=>i.sec===t.dataset.s),k=g.filter(i=>i.price>0).length;
-    t.querySelector("b").textContent=`${k}/${g.length}`; t.classList.toggle("done",g.length&&k===g.length);
-  });
   document.querySelectorAll(".sec-lbl").forEach(l=>{const g=items.filter(i=>i.sec===l.dataset.l);l.querySelector("small").textContent=`${g.filter(i=>i.price>0).length}/${g.length}`});
 }
 function card(i){
-  const p=i.price, ro=token?"":" readonly";
+  const p=i.price;
   return `<div class="card" data-k="${esc(i.key)}">
     <div class="ph"><img src="${esc(i.src)}" alt="${esc(i.name)}" loading="lazy" data-view>
-      <span class="badge ${p>0?"ok":""}">${p>0?"Listo":(i.origen==="gh"?"Nueva":"Sin precio")}</span>
-      <button class="del" data-del aria-label="Quitar del catálogo">&times;</button></div>
+      <span class="badge">${(i.desc||"").trim()?"":"Falta descripción"}</span>
+      <button class="del" data-del aria-label="Quitar del catálogo" title="Quitar del catálogo">&times;</button></div>
     <div class="bd">
-      <input class="name" value="${esc(i.name)}" data-f="name" aria-label="Nombre"${ro}>
-      <label class="price ${p>0?"ok":""}"><span>C$</span><input type="text" inputmode="decimal" placeholder="Precio" value="${p>0?p:""}" data-f="price" aria-label="Precio"${ro}></label>
-      <textarea class="desc" data-f="desc" placeholder="Descripción: qué incluye, tamaño, colores…" aria-label="Descripción"${ro}>${esc(i.desc)}</textarea>
+      <input class="name" value="${esc(i.name)}" data-f="name" aria-label="Nombre del producto" placeholder="Nombre del producto">
+      <p class="lbl">Descripción</p>
+      <textarea class="desc" data-f="desc" placeholder="Qué incluye, tamaño, colores…" aria-label="Descripción">${esc(i.desc)}</textarea>
       <p class="lbl">Sección</p>
-      <select class="secsel" data-f="sec" aria-label="Sección de esta foto"${token?"":" disabled"}>${SECCIONES.map(s=>`<option value="${s.id}"${s.id===i.sec?" selected":""}>${esc(s.name)}</option>`).join("")}</select>
+      <select class="secsel" data-f="sec" aria-label="Sección de esta foto">${SECCIONES.map(s=>`<option value="${s.id}"${s.id===i.sec?" selected":""}>${esc(s.name)}</option>`).join("")}</select>
+      <p class="lbl">Precio <span style="text-transform:none;letter-spacing:0;font-weight:700">(opcional, no se publica)</span></p>
+      <label class="price"><span>C$</span><input type="text" inputmode="decimal" placeholder="—" value="${p>0?p:""}" data-f="price" aria-label="Precio"></label>
     </div></div>`;
 }
 
@@ -438,13 +520,11 @@ async function verificarPublicado(){
 }
 function pintarEstado(){
   const e=$("estado"), n=Object.keys(pend).length+(secPend?1:0);
-  document.body.classList.toggle("sinclave",!token);
-  $("gearTxt").textContent=token?"Conectado":"Conectar";
-  $("avisoTxt").textContent = n
-    ? `Este teléfono no está conectado: ${n} cambio(s) quedaron solo aquí y NO están en el catálogo. Tocá Conectar para pasarlos.`
-    : "Este teléfono no está conectado al catálogo: así no se puede editar ni subir fotos. Tocá Conectar.";
+  document.body.classList.toggle("bloqueado",!token);
+  document.body.classList.toggle("aviso-on",!!avisoAcceso);
+  $("avisoTxt").textContent=avisoAcceso;
   let cls="ok",txt="Publicado: el catálogo está al día";
-  if(!token){cls="off";txt=n?`${n} cambio(s) NO publicados`:"Sin conectar: solo para ver"}
+  if(!token){cls="off";txt=n?`${n} cambio(s) sin publicar`:"Sin entrar"}
   else if(guardando||subiendo){cls="save";txt="Guardando…"}
   else if(errGuardar){cls="off";txt="No se pudo guardar. Reintentando…"}
   else if(n){cls="save";txt="Cambios por guardar…"}
@@ -467,10 +547,10 @@ $("grid").addEventListener("input",e=>{
   if(f==="price"){
     const v=parseFloat(e.target.value.replace(/[^\d.,]/g,"").replace(",","."))||0;
     it.price=v; e.target.parentElement.classList.toggle("ok",v>0);
-    const bd=c.querySelector(".badge"); bd.classList.toggle("ok",v>0); bd.textContent=v>0?"Listo":(it.origen==="gh"?"Nueva":"Sin precio");
     cambiar(k,{price:v,sec:it.sec,...(it.origen==="gh"?{img:it.img,name:it.name}:{})}); contar();
   } else {
     it[f]=e.target.value; cambiar(k,{[f]:e.target.value,sec:it.sec,...(it.origen==="gh"?{img:it.img}:{})});
+    if(f==="desc") c.querySelector(".badge").textContent=e.target.value.trim()?"":"Falta descripción";
   }
 });
 $("grid").addEventListener("keydown",e=>{
@@ -487,8 +567,7 @@ $("grid").addEventListener("click",async e=>{
     items=items.filter(i=>i.key!==it.key); render(); toast("Quitado del catálogo");
   }
 });
-$("grid").addEventListener("focusin",e=>{ if(!token&&e.target.matches("[data-f]")){ e.target.blur(); pedirConexion(); } });
-function pedirConexion(){ toast("Primero conectá este teléfono al catálogo"); abrirPanel(); }
+function pedirConexion(){ mostrarLogin("Entrá con tu contraseña para seguir."); }
 $("viewer").addEventListener("click",()=>$("viewer").classList.remove("on"));
 
 /* ====== Fotos nuevas ====== */
@@ -668,9 +747,24 @@ $("carpetaBtn").addEventListener("click",async()=>{
   }
 });
 
+/* Achica la foto y le quita el borde blanco sobrante, para que todas se vean del mismo tamaño en el catálogo */
+function bordeBlanco(ctx,w,h){
+  const d=ctx.getImageData(0,0,w,h).data; let x0=w,y0=h,x1=-1,y1=-1;
+  for(let y=0;y<h;y+=2) for(let x=0;x<w;x+=2){const i=(y*w+x)*4; if(255-d[i]>18||255-d[i+1]>18||255-d[i+2]>18){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+  if(x1<0) return null;
+  const pad=Math.round(.03*Math.max(x1-x0,y1-y0));
+  x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(w,x1+pad+2);y1=Math.min(h,y1+pad+2);
+  if((x1-x0)*(y1-y0)>.92*w*h) return null;
+  return [x0,y0,x1-x0,y1-y0];
+}
 function achicar(file,max=1400){
   return new Promise(res=>{const img=new Image(),u=URL.createObjectURL(file);
-    img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(u);res(b||file)},"image/jpeg",.82)};
+    img.onload=()=>{
+      const k=Math.min(1,max/Math.max(img.width,img.height));
+      let c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      const ctx=c.getContext("2d");ctx.drawImage(img,0,0,c.width,c.height);
+      try{const bb=bordeBlanco(ctx,c.width,c.height); if(bb){const c2=document.createElement("canvas");c2.width=bb[2];c2.height=bb[3];c2.getContext("2d").drawImage(c,bb[0],bb[1],bb[2],bb[3],0,0,bb[2],bb[3]);c=c2}}catch(e){}
+      c.toBlob(b=>{URL.revokeObjectURL(u);res(b||file)},"image/jpeg",.85)};
     img.onerror=()=>res(file); img.src=u;});
 }
 function aBase64(blob){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(",")[1]);fr.readAsDataURL(blob)})}
@@ -685,35 +779,182 @@ $("sendBtn").addEventListener("click",()=>{
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`,"_blank");
 });
 
-/* ====== Conectar ====== */
-function abrirPanel(){ $("tokIn").value=""; $("tokIn").placeholder=token?"Ya está conectado (pegá otra clave para cambiarla)":"Pegá la clave aquí"; $("adminOv").classList.add("on"); }
-$("gearBtn").addEventListener("click",abrirPanel);
-$("avisoBtn").addEventListener("click",abrirPanel);
+/* ====== Acceso con contraseña ======
+   La clave de GitHub (la que permite guardar en el catálogo) se guarda CIFRADA en precios/acceso.json.
+   Solo se puede abrir con la contraseña de la tienda (PBKDF2 + AES-GCM, en el propio teléfono).
+   Así la dueña entra desde cualquier teléfono con su contraseña, sin depender de nadie. */
+const ACCESO="precios/acceso.json", ITER=310000;
+const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const b64u=a=>btoa(String.fromCharCode(...a));
+async function llave(pass,salt,iter){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+async function cifrar(tok,pass){
+  const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},await llave(pass,salt,ITER),new TextEncoder().encode(tok));
+  return {v:1,metodo:"PBKDF2-SHA256 + AES-GCM",iter:ITER,salt:b64u(salt),iv:b64u(iv),dato:b64u(new Uint8Array(ct))};
+}
+async function descifrar(acc,pass){
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:u8(acc.iv)},await llave(pass,u8(acc.salt),acc.iter),u8(acc.dato));
+  return new TextDecoder().decode(pt);
+}
+/* Lee el acceso cifrado: de GitHub directo (siempre al día); si no responde, del sitio publicado. */
+async function leerAccesos(){
+  const res=[];
+  try{
+    const r=await fetch(API+ACCESO+"?ref="+BRANCH+"&t="+Date.now(),{cache:"no-store"});
+    if(r.ok) return [JSON.parse(b64dec((await r.json()).content))];   // GitHub respondió: solo vale la versión actual
+    if(r.status===404) return [];
+  }catch(e){}
+  // GitHub no respondió (sin señal o límite de consultas): se usa la copia del sitio publicado
+  for(const url of ["acceso.json?t="+Date.now(), RAW+ACCESO+"?t="+Date.now()]){
+    try{const r=await fetch(url,{cache:"no-store"}); if(r.ok){const j=await r.json(); if(!res.some(x=>x.dato===j.dato)) res.push(j);}}catch(e){}
+  }
+  return res;
+}
+async function leerAcceso(){ return (await leerAccesos())[0]||null; }
+async function guardarAcceso(tok,pass){
+  const datos=JSON.stringify(await cifrar(tok,pass),null,1);
+  const h2={Authorization:"Bearer "+tok,"Content-Type":"application/json"};
+  for(let n=0;n<3;n++){
+    const g=await fetch(API+ACCESO+"?ref="+BRANCH+"&t="+Date.now(),{headers:h2,cache:"no-store"});
+    const sha=g.ok?(await g.json()).sha:undefined;
+    const r=await fetch(API+ACCESO,{method:"PUT",headers:h2,body:JSON.stringify({message:"Panel: actualizar acceso",content:b64enc(datos),branch:BRANCH,...(sha?{sha}:{})})});
+    if(r.ok) return true;
+    if(r.status===401||r.status===403) return false;
+    await espera(800*(n+1));
+  }
+  return false;
+}
+/* Comprueba que la clave de GitHub sirve para guardar; avisa si está por vencer */
+async function probarClave(v){
+  try{
+    const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}`,{headers:{Authorization:"Bearer "+v},cache:"no-store"});
+    if(!r.ok) return {ok:false};
+    const j=await r.json(); if(!(j.permissions&&j.permissions.push)) return {ok:false};
+    const vence=r.headers.get("github-authentication-token-expiration");
+    return {ok:true, vence: vence?new Date(vence.replace(" UTC","Z").replace(" ","T")):null};
+  }catch(e){ return {ok:false}; }
+}
+function avisarVencimiento(vence){
+  if(!vence||isNaN(vence)) return;
+  const dias=Math.floor((vence-Date.now())/864e5);
+  if(dias<=30){ avisoAcceso=`El acceso al catálogo vence en ${Math.max(dias,0)} día(s). Avisale a tu programador para renovarlo (Menú → Configuración técnica).`; pintarEstado(); }
+}
+function entrar(v,recordar){
+  token=v; avisoAcceso="";
+  if(recordar){ LS.set("rp_token",v); try{sessionStorage.removeItem("rp_token_s")}catch(e){} }
+  else { LS.set("rp_token",""); try{sessionStorage.setItem("rp_token_s",v)}catch(e){} }
+  document.body.classList.remove("bloqueado");
+  pintarEstado(); if(items.length) render(); programarGuardado(200);
+}
+function salir(){
+  token=""; LS.set("rp_token",""); try{sessionStorage.removeItem("rp_token_s")}catch(e){}
+  mostrarLogin(""); pintarEstado();
+}
+function mostrarLogin(msg){
+  document.body.classList.add("bloqueado");
+  $("loginBox").classList.remove("oculto"); $("setupBox").classList.add("oculto");
+  $("loginErr").textContent=msg||""; $("passIn").value=""; setTimeout(()=>$("passIn").focus(),50);
+}
+function mostrarSetup(texto){
+  document.body.classList.add("bloqueado");
+  $("loginBox").classList.add("oculto"); $("setupBox").classList.remove("oculto");
+  if(texto) $("setupTxt").innerHTML=texto;
+  $("setupErr").textContent=""; setTimeout(()=>$("setTok").focus(),50);
+}
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const pass=$("passIn").value; if(!pass) return;
+  $("loginBtn").disabled=true; $("loginBtn").textContent="Entrando…"; $("loginErr").textContent="";
+  try{
+    const accs=await leerAccesos();
+    if(!accs.length){ mostrarSetup(); return; }
+    let v=null; for(const acc of accs){ try{ v=await descifrar(acc,pass); break; }catch(_){} }
+    if(!v){ $("loginErr").textContent="Contraseña incorrecta."; return; }
+    const pr=await probarClave(v);
+    if(!pr.ok){ $("loginErr").textContent="La contraseña es correcta, pero el acceso al catálogo venció. Avisale a tu programador para renovarlo."; return; }
+    entrar(v,$("recordar").checked); avisarVencimiento(pr.vence);
+    toast("¡Bienvenida! Ya podés editar tu catálogo.");
+  }finally{ $("loginBtn").disabled=false; $("loginBtn").textContent="Entrar"; }
+});
+$("olvideBtn").addEventListener("click",e=>{e.preventDefault();
+  mostrarSetup("Para crear una contraseña nueva se necesita la <b>clave de GitHub</b> del catálogo. Si no la tenés, pedile a tu programador que haga este paso.");
+});
+$("volverLogin").addEventListener("click",e=>{e.preventDefault(); mostrarLogin("");});
+$("setupForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const v=$("setTok").value.trim(), p1=$("setPass").value, p2=$("setPass2").value;
+  if(p1.length<8){ $("setupErr").textContent="La contraseña debe tener al menos 8 caracteres."; return; }
+  if(p1!==p2){ $("setupErr").textContent="Las dos contraseñas no son iguales."; return; }
+  $("setupBtn").disabled=true; $("setupBtn").textContent="Guardando…"; $("setupErr").textContent="";
+  try{
+    const pr=await probarClave(v);
+    if(!pr.ok){ $("setupErr").textContent="Esa clave de GitHub no sirve para guardar en el catálogo."; return; }
+    if(!(await guardarAcceso(v,p1))){ $("setupErr").textContent="No se pudo guardar. Revisá la conexión e intentá de nuevo."; return; }
+    $("setTok").value=$("setPass").value=$("setPass2").value="";
+    entrar(v,true); avisarVencimiento(pr.vence);
+    toast("Acceso listo: desde ahora se entra con la contraseña.");
+  }finally{ $("setupBtn").disabled=false; $("setupBtn").textContent="Guardar acceso"; }
+});
+/* Menú */
+function cerrarMenu(){ $("menu").classList.remove("on"); $("gearBtn").setAttribute("aria-expanded","false"); }
+$("gearBtn").addEventListener("click",e=>{ e.stopPropagation(); const on=$("menu").classList.toggle("on"); $("gearBtn").setAttribute("aria-expanded",String(on)); });
+document.addEventListener("click",e=>{ if(!e.target.closest("#menu")) cerrarMenu(); });
+$("menu").addEventListener("click",e=>{ if(e.target.closest("a,button")) setTimeout(cerrarMenu,0); });
+$("avisoBtn").addEventListener("click",()=>{ token?$("adminOv").classList.add("on"):mostrarLogin(""); });
+$("salirBtn").addEventListener("click",()=>{
+  if((Object.keys(pend).length||secPend||guardando||subiendo)&&!confirm("Hay cambios guardándose. ¿Cerrar sesión igual?")) return;
+  salir(); toast("Sesión cerrada");
+});
+$("menuWa").addEventListener("click",()=>$("sendBtn").click());
+$("passBtn").addEventListener("click",()=>{ $("passErr").textContent=""; $("newPass").value=$("newPass2").value=""; $("passOv").classList.add("on"); setTimeout(()=>$("newPass").focus(),50); });
+$("passClose").addEventListener("click",()=>$("passOv").classList.remove("on"));
+$("passForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const p1=$("newPass").value, p2=$("newPass2").value;
+  if(p1.length<8){ $("passErr").textContent="La contraseña debe tener al menos 8 caracteres."; return; }
+  if(p1!==p2){ $("passErr").textContent="Las dos contraseñas no son iguales."; return; }
+  $("passSave").disabled=true;
+  try{
+    if(!(await guardarAcceso(token,p1))){ $("passErr").textContent="No se pudo guardar. Revisá la conexión e intentá de nuevo."; return; }
+    $("passOv").classList.remove("on"); toast("Contraseña cambiada. Usala la próxima vez que entrés.");
+  }finally{ $("passSave").disabled=false; }
+});
+/* Configuración técnica: cambiar la clave de GitHub conservando la contraseña de la tienda */
+$("tecBtn").addEventListener("click",()=>{ $("tokIn").value=""; $("tokErr").textContent=""; $("adminOv").classList.add("on"); });
 $("adminClose").addEventListener("click",()=>$("adminOv").classList.remove("on"));
 $("adminOv").addEventListener("click",e=>{if(e.target.id==="adminOv")$("adminOv").classList.remove("on")});
-async function conectar(v){
-  try{
-    const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}`,{headers:{Authorization:"Bearer "+v}});
-    const j=await r.json();
-    if(!r.ok||!(j.permissions&&j.permissions.push)) throw 0;
-    token=v; LS.set("rp_token",token); $("adminOv").classList.remove("on");
-    toast("Conectado: lo que cambiés aquí pasa al catálogo"); pintarEstado(); if(items.length) render(); programarGuardado(200);
-    return true;
-  }catch(e){ toast("Esa clave no sirve para guardar. Pedí un enlace nuevo."); return false; }
-}
-$("tokSave").addEventListener("click",()=>{
-  const v=$("tokIn").value.trim(); if(!v){$("adminOv").classList.remove("on");return}
-  conectar(v);
+$("tokSave").addEventListener("click",async()=>{
+  const v=$("tokIn").value.trim(); if(!v) return;
+  const pr=await probarClave(v);
+  if(!pr.ok){ $("tokErr").textContent="Esa clave no sirve para guardar en el catálogo."; return; }
+  const pass=prompt("Para guardarla, escribí la contraseña de la tienda (o una nueva, de 8 caracteres o más):");
+  if(!pass||pass.length<8){ $("tokErr").textContent="Se necesita una contraseña de al menos 8 caracteres."; return; }
+  if(!(await guardarAcceso(v,pass))){ $("tokErr").textContent="No se pudo guardar. Intentá de nuevo."; return; }
+  entrar(v,true); $("adminOv").classList.remove("on"); avisarVencimiento(pr.vence); toast("Clave actualizada");
 });
-$("tokOff").addEventListener("click",()=>{token="";LS.set("rp_token","");pintarEstado();render();$("adminOv").classList.remove("on");toast("Teléfono desconectado")});
-/* Enlace de conexión: .../precios/#clave=XXXX  (se abre una sola vez en el teléfono; la clave no queda en la dirección) */
-function claveDelEnlace(){
+/* Compatibilidad: enlace .../precios/#clave=XXXX (conecta este teléfono sin contraseña) */
+async function claveDelEnlace(){
   const m=location.hash.match(/clave=([^&]+)/);
   if(!m) return;
   history.replaceState(null,"",location.pathname+location.search);
-  conectar(decodeURIComponent(m[1]));
+  const v=decodeURIComponent(m[1]), pr=await probarClave(v);
+  if(pr.ok){ entrar(v,true); avisarVencimiento(pr.vence); toast("Teléfono conectado"); } else mostrarLogin("Ese enlace ya no sirve. Entrá con tu contraseña.");
 }
 claveDelEnlace(); window.addEventListener("hashchange",claveDelEnlace);
+/* Al abrir: si este teléfono ya entró, se comprueba la clave; si no, se pide la contraseña */
+(async()=>{
+  if(location.hash.includes("clave=")) return;
+  if(!token){ const acc=await leerAcceso(); if(!acc) mostrarSetup(); else mostrarLogin(""); return; }
+  document.body.classList.remove("bloqueado");
+  const pr=await probarClave(token);
+  if(!pr.ok && navigator.onLine!==false){
+    const acc=await leerAcceso(); token=""; LS.set("rp_token",""); try{sessionStorage.removeItem("rp_token_s")}catch(e){}
+    acc?mostrarLogin("Tu sesión venció. Entrá de nuevo con tu contraseña."):mostrarSetup();
+  } else avisarVencimiento(pr.vence);
+})();
 
 /* ====== Ordenar secciones ====== */
 let borrador=[];

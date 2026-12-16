@@ -1,0 +1,16 @@
+{
+ "v": 2,
+ "metodo": "PBKDF2-SHA256 + AES-GCM",
+ "iter": 310000,
+ "salt": "YjbK0NfXUD7wwiM6AYZ7ng==",
+ "iv": "zeFOjokbTZahRHD5",
+ "dato": "u1vuDKdob4zKXysyEt5jBS2UdULm1MRT3+iCoeAKSBZH9HYSLAtdzadlrBc2rldRikoiKAjmLVFNGUTAsQzMZEcnxKpBKeRy/5ddhRXMlP3pQH75UJE8i3sgXlo0jViMs2wTu2SbCf32W6IBKQ==",
+ "rec": {
+  "v": 1,
+  "metodo": "PBKDF2-SHA256 + AES-GCM",
+  "iter": 310000,
+  "salt": "opwMSPIGEoOZZ2VdPJnCtw==",
+  "iv": "G1UlTpGHLMr+ZUnl",
+  "dato": "Lm9aEBasF0tv+PRYW01jw4J53YEEszQoKO3jC0xTMOZZvHSvGdfeAVNbR+nj5cmDd2dpZ4RFkWVfvvQpvFAX6GOT17o0sruaGjxh1feijxO/9e6hlIIfZLZuvZ+Aq9dwXuBZ/z+cCr9U3zOByQ=="
+ }
+}

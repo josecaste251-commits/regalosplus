@@ -78,6 +78,17 @@ main{max-width:1120px;margin:auto;padding:22px 16px}
 .badge:empty{display:none}
 .del{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.95);border:1px solid var(--linea);color:var(--gris);font-size:18px;line-height:30px;text-align:center}
 .del:hover{color:var(--rojo);border-color:var(--rojo)}
+.star{position:absolute;top:46px;right:8px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.95);border:1px solid var(--linea);color:var(--cobre);font-size:15px;line-height:30px;text-align:center}
+.star:hover{border-color:var(--cobre)}
+.pill{position:absolute;bottom:8px;left:8px;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--tinta);color:#fff}
+.panel textarea{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--linea);background:#fffdfb;font-size:15px;min-height:84px;resize:vertical}
+.panel textarea:focus{outline:none;border-color:var(--salvia)}
+.panel .ayuda{font-size:12.5px;color:var(--gris);margin:4px 0 0}
+.panel.ancho{max-width:560px}
+.srow-wrap{border:1px solid var(--linea);border-radius:14px;padding:10px;margin-bottom:10px;background:#fffdfb}
+.srow-wrap textarea{min-height:56px;margin-top:6px;font-size:14px}
+.opc{display:grid;gap:8px;margin-top:8px}
+.opc .btn{text-align:left}
 .bd{padding:12px 12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
 .lbl{font-size:10.5px;font-weight:800;color:var(--gris);margin:4px 0 -4px;text-transform:uppercase;letter-spacing:.08em}
 .name{width:100%;border:1px solid transparent;border-radius:10px;padding:6px 8px;margin:-2px -8px 0;font-size:14.5px;font-weight:800;background:none;width:calc(100% + 16px)}
@@ -113,7 +124,7 @@ main{max-width:1120px;margin:auto;padding:22px 16px}
 .panel p,.panel li{margin:0 0 10px;font-size:14px;color:var(--gris);line-height:1.5}
 .panel ol{padding-left:18px;margin:0 0 12px}
 .panel label{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin:12px 0 6px}
-.panel input[type=password],.panel input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--linea);background:#fffdfb;font-size:15px}
+.panel input[type=password],.panel input[type=text],.panel input[type=tel]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--linea);background:#fffdfb;font-size:15px}
 .panel input:focus{outline:none;border-color:var(--salvia);background:#fff}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .btn{padding:12px 18px;border-radius:999px;font-weight:800;font-size:14px;background:var(--rosa3)}
@@ -160,12 +171,32 @@ body.bloqueado .top,body.bloqueado main,body.bloqueado .foot{visibility:hidden}
     </form>
     <div class="links"><a href="../">← Volver al catálogo</a> · <a href="#" id="olvideBtn">Olvidé mi contraseña</a></div>
   </div>
+  <div class="panel oculto" id="recBox">
+    <img src="../logo-192.webp" alt="Regalos Plus Nic">
+    <h3>Crear una contraseña nueva</h3>
+    <p>Escribí tu <b>código de recuperación</b> (el que guardaste en una foto o en papel) y elegí una contraseña nueva.</p>
+    <form id="recForm">
+      <input type="text" name="username" value="regalosplusnic" autocomplete="username" hidden>
+      <label for="recCod">Código de recuperación</label>
+      <input type="text" id="recCod" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" required>
+      <label for="recPass">Contraseña nueva (mínimo 8 caracteres)</label>
+      <input type="password" id="recPass" autocomplete="new-password" minlength="8" required>
+      <label for="recPass2">Repetir contraseña</label>
+      <input type="password" id="recPass2" autocomplete="new-password" minlength="8" required>
+      <div class="err" id="recErr"></div>
+      <button class="btn pri full" type="submit" id="recBtn">Guardar contraseña nueva</button>
+    </form>
+    <div class="links"><a href="#" id="recVolver">← Volver</a> · <a href="#" id="recTec">No tengo el código</a></div>
+  </div>
   <div class="panel oculto" id="setupBox">
     <img src="../logo-192.webp" alt="Regalos Plus Nic">
     <h3>Configurar el acceso</h3>
     <p id="setupTxt">Esto lo hace el programador <b>una sola vez</b>. Pegá la clave de GitHub y elegí la contraseña con la que la tienda va a entrar desde cualquier teléfono.</p>
+    <a class="btn full" style="display:block;text-decoration:none;margin-top:6px;background:#fff;border:1px solid var(--linea)" target="_blank" rel="noopener"
+       href="https://github.com/settings/personal-access-tokens/new?name=Panel%20Regalos%20Plus%20Nic&amp;description=Guardar%20cambios%20del%20catalogo&amp;target_name=josecaste251-commits&amp;expires_in=none&amp;contents=write">1. Crear la clave en GitHub ↗</a>
+    <p class="ayuda" style="text-align:left;margin-top:8px">En GitHub: elegí solo el repositorio <b>regalosplus</b>, permiso <b>Contents: Read and write</b> y el vencimiento más largo (o "No expiration"). Copiá la clave y pegala aquí.</p>
     <form id="setupForm">
-      <label for="setTok">Clave de GitHub</label>
+      <label for="setTok">2. Clave de GitHub</label>
       <input type="password" id="setTok" autocomplete="off" required>
       <label for="setPass">Contraseña nueva (mínimo 8 caracteres)</label>
       <input type="password" id="setPass" autocomplete="new-password" minlength="8" required>
@@ -191,12 +222,15 @@ body.bloqueado .top,body.bloqueado main,body.bloqueado .foot{visibility:hidden}
     </button>
     <div class="menu" id="menu" role="menu">
       <a href="../#catalogo" target="_blank" rel="noopener" role="menuitem">Ver mi catálogo</a>
-      <button id="ordBtn" role="menuitem">Ordenar secciones</button>
-      <button id="menuWa" role="menuitem">Enviar lista de precios por WhatsApp</button>
+      <button id="tiendaBtn" role="menuitem">Datos de la tienda</button>
+      <button id="ordBtn" role="menuitem">Secciones: orden, nombres y descripciones</button>
+      <button id="menuWa" role="menuitem">Compartir lista de precios por WhatsApp</button>
       <hr>
       <button id="passBtn" role="menuitem">Cambiar contraseña</button>
+      <button id="codBtn" role="menuitem">Crear código de recuperación nuevo</button>
       <button id="salirBtn" role="menuitem">Cerrar sesión</button>
       <hr>
+      <button id="ayudaBtn" role="menuitem">Ayuda: cómo usar el panel</button>
       <button id="tecBtn" class="peq" role="menuitem">Configuración técnica</button>
     </div>
   </div>
@@ -249,6 +283,18 @@ body.bloqueado .top,body.bloqueado main,body.bloqueado .foot{visibility:hidden}
   </div>
 </div>
 
+<div class="ov" id="codOv">
+  <div class="panel" style="text-align:center">
+    <h3>Tu código de recuperación</h3>
+    <p>Si algún día olvidás la contraseña, con este código creás una nueva vos misma. <b>Sacale una foto o anotalo</b> y guardalo en un lugar seguro. No se vuelve a mostrar.</p>
+    <div id="codTxt" style="font:800 26px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;background:var(--rosa3);border:1px dashed var(--cobre);border-radius:14px;padding:16px 10px;margin:14px 0;color:var(--tinta);user-select:all"></div>
+    <div class="row" style="justify-content:center">
+      <button class="btn" id="codCopy" type="button">Copiar</button>
+      <button class="btn pri" id="codOk" type="button">Ya lo guardé</button>
+    </div>
+  </div>
+</div>
+
 <div class="ov" id="passOv">
   <div class="panel">
     <h3>Cambiar contraseña</h3>
@@ -269,14 +315,56 @@ body.bloqueado .top,body.bloqueado main,body.bloqueado .foot{visibility:hidden}
 </div>
 
 <div class="ov" id="secOv">
-  <div class="panel">
-    <h3>Ordenar secciones</h3>
-    <p>Con las flechas cambiás el orden en que aparecen las secciones en el catálogo. También podés corregir el nombre.</p>
+  <div class="panel ancho">
+    <h3>Secciones</h3>
+    <p>Con las flechas cambiás el orden en que aparecen en el catálogo. También podés cambiar el nombre y la descripción. La foto de portada se elige con la ★ de cada foto.</p>
     <div id="secList"></div>
     <div class="row">
       <button class="btn pri" id="secSave">Guardar orden</button>
       <button class="btn" id="secClose">Cancelar</button>
     </div>
+  </div>
+</div>
+
+<div class="ov" id="fotoOv">
+  <div class="panel">
+    <h3>Usar esta foto como portada</h3>
+    <p id="fotoTxt"></p>
+    <div class="opc">
+      <button class="btn" id="fotoSec">Portada de la sección</button>
+      <button class="btn" id="fotoInicio">Foto principal del inicio</button>
+      <button class="btn" id="fotoNo" style="background:#fff;border:1px solid var(--linea)">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="tiendaOv">
+  <div class="panel ancho">
+    <h3>Datos de la tienda</h3>
+    <p>Lo que cambiés aquí se ve en el catálogo (portada, contacto y pie de página). La foto principal del inicio se elige con la ★ de cualquier foto.</p>
+    <form id="tiendaForm"></form>
+    <div class="err" id="tiendaErr"></div>
+    <div class="row">
+      <button class="btn pri" id="tiendaSave" type="button">Guardar</button>
+      <button class="btn" id="tiendaClose" type="button">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="ayudaOv">
+  <div class="panel ancho">
+    <h3>Cómo usar tu panel</h3>
+    <p><b>Agregar una foto:</b> elegí la sección arriba → <b>+ Agregar fotos</b> → elegí la foto → escribí la <b>descripción</b>. Se guarda sola.</p>
+    <p><b>¿Ya se ve?</b> Arriba dice <b>"Publicado: el catálogo está al día"</b> cuando tus clientes ya lo ven (tarda 1 o 2 minutos).</p>
+    <p><b>Cambiar nombre o descripción:</b> tocá el texto debajo de la foto y escribí.</p>
+    <p><b>Mover de sección:</b> en <b>Sección</b>, elegí la correcta.</p>
+    <p><b>Quitar una foto:</b> la <b>×</b> en la esquina de la foto.</p>
+    <p><b>Portadas:</b> la <b>★</b> de una foto la pone como portada de su sección o como foto principal del inicio.</p>
+    <p><b>Contacto, horario, textos del inicio:</b> Menú → <b>Datos de la tienda</b>.</p>
+    <p><b>Orden, nombres y descripciones de las secciones:</b> Menú → <b>Secciones</b>.</p>
+    <p><b>Contraseña:</b> Menú → <b>Cambiar contraseña</b>. Si la olvidás: en la entrada, <b>"Olvidé mi contraseña"</b> y tu <b>código de recuperación</b>.</p>
+    <p>Tus clientes solo pueden <b>ver</b> el catálogo. Editar únicamente se puede desde aquí, con tu contraseña.</p>
+    <div class="row"><button class="btn pri" id="ayudaOk" type="button">Entendido</button></div>
   </div>
 </div>
 
@@ -289,7 +377,6 @@ const REPO = "regalosplus";
 const BRANCH = "main";
 const FOLDER = "precios/fotos";
 const DATA = "precios/catalogo.json";
-const WHATSAPP = "50557897078";
 const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
 const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
 
@@ -311,7 +398,9 @@ let actual = LS.get("rp_sec","todas");
 let pend = LS.get("rp_pend",{});        // cambios sin subir: clave -> campos
 let SECCIONES = [];                     // del catálogo (ya ordenadas)
 let SEC_HTML = [];                      // secciones tal como vienen en index.html
-let secPend = LS.get("rp_secpend",null); // orden/nombres de secciones sin subir
+let secPend = LS.get("rp_secpend",null); // orden, nombres, descripciones y portadas de secciones sin subir
+let tiendaPend = LS.get("rp_tiendapend",null); // datos de la tienda sin subir
+let TIENDA_HTML = {};                   // datos de la tienda tal como vienen en index.html
 let avisoAcceso = "";                   // aviso cuando la clave de GitHub vence o deja de servir
 let pubEsperado = LS.get("rp_pub","");  // fecha del último guardado que todavía no se ve en el catálogo público
 let base = {};                          // clave -> producto del catálogo
@@ -327,7 +416,8 @@ async function cargarCatalogo(){
   const html = await r.text();
   const m = html.match(/<script type="application\/json" id="store-data">([\s\S]*?)<\/script>/);
   const S = JSON.parse(m[1]);
-  SEC_HTML = S.categories.filter(c=>c.visible!==false).map(c=>({id:c.id,name:c.name,desc:c.desc||""}));
+  SEC_HTML = S.categories.filter(c=>c.visible!==false).map(c=>({id:c.id,name:c.name,desc:c.desc||"",img:(c.img&&c.img.src)||""}));
+  TIENDA_HTML = {...S.settings, heroImg:(S.settings.heroImg&&S.settings.heroImg.src)||""};
   SECCIONES = SEC_HTML.slice();
   base = {};
   S.products.forEach(p=>{
@@ -342,10 +432,10 @@ async function leerDatos(ref=BRANCH){
     if(!r.ok) throw new Error("api");
     const j = await r.json();
     const d = JSON.parse(b64dec(j.content));
-    return {items:d.items||{}, secciones:d.secciones||null, sha:j.sha};
+    return {items:d.items||{}, secciones:d.secciones||null, tienda:d.tienda||null, sha:j.sha};
   }catch(e){
     if(ref!==BRANCH) throw e;
-    try{ const r=await fetch(RAW+DATA+"?t="+Date.now(),{cache:"no-store"}); if(r.ok){const d=await r.json();return {items:d.items||{},secciones:d.secciones||null,sha:undefined}} }catch(_){}
+    try{ const r=await fetch(RAW+DATA+"?t="+Date.now(),{cache:"no-store"}); if(r.ok){const d=await r.json();return {items:d.items||{},secciones:d.secciones||null,tienda:d.tienda||null,sha:undefined}} }catch(_){}
     return {items:{},secciones:null,sha:undefined};
   }
 }
@@ -354,7 +444,7 @@ function ordenarSecciones(){
   const orden = secPend || remoto.secciones;
   if(!Array.isArray(orden)){ SECCIONES = SEC_HTML.slice(); return; }
   const pos = {}; orden.forEach((s,i)=>pos[s.id]=i);
-  SECCIONES = SEC_HTML.map(s=>{const o=orden.find(x=>x.id===s.id);return {...s, name:(o&&o.name)||s.name}})
+  SECCIONES = SEC_HTML.map(s=>{const o=orden.find(x=>x.id===s.id)||{};return {...s, name:o.name||s.name, desc:typeof o.desc==="string"?o.desc:s.desc, img:o.img||s.img}})
     .sort((a,b)=>((a.id in pos)?pos[a.id]:999)-((b.id in pos)?pos[b.id]:999));
 }
 async function leerFotos(){
@@ -405,7 +495,7 @@ async function cargarTodo(){
   LS.set("rp_pend",pend);
   ordenarSecciones(); pintarPick();
   armar(); render(); pintarEstado();
-  if(Object.keys(pend).length||secPend) programarGuardado(500);
+  if(Object.keys(pend).length||secPend||tiendaPend) programarGuardado(500);
   if(pubEsperado) verificarPublicado();
 }
 function pintarPick(){
@@ -448,7 +538,9 @@ function card(i){
   return `<div class="card" data-k="${esc(i.key)}">
     <div class="ph"><img src="${esc(i.src)}" alt="${esc(i.name)}" loading="lazy" data-view>
       <span class="badge">${(i.desc||"").trim()?"":"Falta descripción"}</span>
-      <button class="del" data-del aria-label="Quitar del catálogo" title="Quitar del catálogo">&times;</button></div>
+      ${(()=>{const r=i.origen==="gh"?i.img:i.key.slice(5),s=SECCIONES.find(x=>x.id===i.sec),t=[];if(s&&s.img===r)t.push("Portada de la sección");if(tiendaActual().heroImg===r)t.push("Foto principal");return t.length?`<span class="pill">${t.join(" · ")}</span>`:""})()}
+      <button class="del" data-del aria-label="Quitar del catálogo" title="Quitar del catálogo">&times;</button>
+      <button class="star" data-star aria-label="Usar como portada" title="Usar como portada">★</button></div>
     <div class="bd">
       <input class="name" value="${esc(i.name)}" data-f="name" aria-label="Nombre del producto" placeholder="Nombre del producto">
       <p class="lbl">Descripción</p>
@@ -469,11 +561,12 @@ function cambiar(k,campos){
 function programarGuardado(ms=1500){ if(!token||subiendo) return; clearTimeout(timer); timer=setTimeout(guardar,ms); }
 let errGuardar=false;
 async function guardar(){
-  if(!token||(!Object.keys(pend).length&&!secPend)) return pintarEstado();
+  if(!token||(!Object.keys(pend).length&&!secPend&&!tiendaPend)) return pintarEstado();
   if(guardando){otraVez=true;return}
   guardando=true; errGuardar=false; pintarEstado();
   const enviando=JSON.parse(JSON.stringify(pend));
   const secEnv=secPend?JSON.parse(JSON.stringify(secPend)):null;
+  const tiendaEnv=tiendaPend?JSON.parse(JSON.stringify(tiendaPend)):null;
   let ok=false, act="";
   for(let n=0;n<3&&!ok;n++){
     try{
@@ -482,14 +575,14 @@ async function guardar(){
       const its={...d.items};
       Object.entries(enviando).forEach(([k,v])=>{const c={...v};delete c.localSrc;its[k]={...(its[k]||{}),...c}});
       act=new Date().toISOString();
-      const secs=secEnv||d.secciones;
-      const datos={v:1,actualizado:act,...(secs?{secciones:secs}:{}),items:its};
+      const secs=secEnv||d.secciones, tienda=tiendaEnv?{...(d.tienda||{}),...tiendaEnv}:d.tienda;
+      const datos={v:1,actualizado:act,...(tienda?{tienda}:{}),...(secs?{secciones:secs}:{}),items:its};
       const body={message:"Organizador: actualizar catálogo",content:b64enc(JSON.stringify(datos,null,1)),branch:BRANCH};
       if(d.sha) body.sha=d.sha;
       const r=await fetch(API+DATA,{method:"PUT",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify(body)});
       if(r.status===401||r.status===403){ toast("La clave ya no sirve. Conectá de nuevo."); break; }
       if(!r.ok) throw new Error("put "+r.status);
-      remoto.items=its; remoto.secciones=secs||null; ok=true;
+      remoto.items=its; remoto.secciones=secs||null; remoto.tienda=tienda||null; ok=true;
     }catch(e){ await new Promise(r=>setTimeout(r,800*(n+1))); }
   }
   if(ok){
@@ -497,11 +590,12 @@ async function guardar(){
     Object.keys(enviando).forEach(k=>{ if(JSON.stringify(pend[k])===JSON.stringify(enviando[k])) delete pend[k]; });
     LS.set("rp_pend",pend);
     if(secEnv&&JSON.stringify(secPend)===JSON.stringify(secEnv)){secPend=null;LS.set("rp_secpend",null)}
+    if(tiendaEnv&&JSON.stringify(tiendaPend)===JSON.stringify(tiendaEnv)){tiendaPend=null;LS.set("rp_tiendapend",null)}
     esperarPublicacion(act);
   }
   guardando=false; errGuardar=!ok; pintarEstado();
   if(otraVez){otraVez=false;programarGuardado(300)}
-  else if((Object.keys(pend).length||secPend)&&ok) programarGuardado(300);
+  else if((Object.keys(pend).length||secPend||tiendaPend)&&ok) programarGuardado(300);
   else if(!ok) setTimeout(()=>programarGuardado(0),15000); // reintenta solo
 }
 /* Comprobación real: lee el catálogo PÚBLICO (el que ven los clientes) hasta que muestre el último guardado */
@@ -519,7 +613,7 @@ async function verificarPublicado(){
   pubTimer=setTimeout(verificarPublicado,10000);
 }
 function pintarEstado(){
-  const e=$("estado"), n=Object.keys(pend).length+(secPend?1:0);
+  const e=$("estado"), n=Object.keys(pend).length+(secPend?1:0)+(tiendaPend?1:0);
   document.body.classList.toggle("bloqueado",!token);
   document.body.classList.toggle("aviso-on",!!avisoAcceso);
   $("avisoTxt").textContent=avisoAcceso;
@@ -531,7 +625,7 @@ function pintarEstado(){
   else if(pubEsperado){cls="save";txt=(Date.now()-pubDesde>6*60000)?"Guardado. El catálogo está tardando en actualizarse…":"Guardado. Apareciendo en el catálogo (1–2 min)…"}
   e.className="estado "+cls; e.querySelector("span").textContent=txt;
 }
-window.addEventListener("beforeunload",e=>{ if(token&&(Object.keys(pend).length||secPend||guardando)){e.preventDefault();e.returnValue=""} });
+window.addEventListener("beforeunload",e=>{ if(token&&(Object.keys(pend).length||secPend||tiendaPend||guardando)){e.preventDefault();e.returnValue=""} });
 
 /* ====== Eventos ====== */
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;actual=b.dataset.s;LS.set("rp_sec",actual);render();window.scrollTo({top:0,behavior:"smooth"})});
@@ -618,13 +712,13 @@ async function guardarTanda(lista,dest,borrar=[]){
       const its={...d.items};
       lista.forEach(x=>{ its["gh:"+x.path]={img:x.path,sec:dest,name:x.name,price:0,desc:""}; });
       const act=new Date().toISOString();
-      const datos=JSON.stringify({v:1,actualizado:act,...(d.secciones?{secciones:d.secciones}:{}),items:its},null,1);
+      const datos=JSON.stringify({v:1,actualizado:act,...(d.tienda?{tienda:d.tienda}:{}),...(d.secciones?{secciones:d.secciones}:{}),items:its},null,1);
       const arbol=await gitApi("trees",{method:"POST",body:JSON.stringify({base_tree:com.tree.sha,tree:lista.map(x=>({path:x.path,mode:"100644",type:"blob",sha:x.sha}))
         .concat(borrar.map(path=>({path,mode:"100644",type:"blob",sha:null})))
         .concat([{path:DATA,mode:"100644",type:"blob",content:datos}])})});
       const nuevo=await gitApi("commits",{method:"POST",body:JSON.stringify({message:`Organizador: ${lista.length} foto(s) nuevas en ${dest}`,tree:arbol.sha,parents:[padre]})});
       await gitApi("refs/heads/"+BRANCH,{method:"PATCH",sinReintento:true,body:JSON.stringify({sha:nuevo.sha})});
-      remoto.items={...remoto.items,...its}; if(d.secciones) remoto.secciones=d.secciones;
+      remoto.items={...remoto.items,...its}; if(d.secciones) remoto.secciones=d.secciones; if(d.tienda) remoto.tienda=d.tienda;
       esperarPublicacion(act);
       return true;
     }catch(err){ if(err.fatal) throw err; await espera(1500*(n+1)); }
@@ -776,7 +870,7 @@ $("sendBtn").addEventListener("click",()=>{
   let txt="*Precios Regalos Plus Nic*\n";
   SECCIONES.forEach(s=>{const g=ok.filter(i=>i.sec===s.id);if(!g.length)return;txt+=`\n*${s.name}*\n`+g.map(i=>`• ${i.name}: C$${i.price}`).join("\n")+"\n"});
   const falta=items.length-ok.length; if(falta) txt+=`\n(Faltan ${falta} sin precio)`;
-  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`,"_blank");
+  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`,"_blank"); // WhatsApp pregunta a quién enviarlo
 });
 
 /* ====== Acceso con contraseña ======
@@ -814,19 +908,31 @@ async function leerAccesos(){
   return res;
 }
 async function leerAcceso(){ return (await leerAccesos())[0]||null; }
-async function guardarAcceso(tok,pass){
-  const datos=JSON.stringify(await cifrar(tok,pass),null,1);
+/* Código de recuperación: 12 letras/números fáciles de leer (sin O/0, I/1) */
+function nuevoCodigo(){ const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r=crypto.getRandomValues(new Uint8Array(12)); let s=""; r.forEach((v,i)=>{ s+=A[v%A.length]; if(i===3||i===7) s+="-"; }); return s; }
+const normCodigo=c=>String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+/* Guarda el acceso cifrado. pass: cambia la contraseña. codigo: cambia el código de recuperación.
+   Lo que no se cambia se conserva. Devuelve true si quedó guardado. */
+async function guardarAcceso(tok,{pass,codigo}={}){
   const h2={Authorization:"Bearer "+tok,"Content-Type":"application/json"};
   for(let n=0;n<3;n++){
     const g=await fetch(API+ACCESO+"?ref="+BRANCH+"&t="+Date.now(),{headers:h2,cache:"no-store"});
-    const sha=g.ok?(await g.json()).sha:undefined;
-    const r=await fetch(API+ACCESO,{method:"PUT",headers:h2,body:JSON.stringify({message:"Panel: actualizar acceso",content:b64enc(datos),branch:BRANCH,...(sha?{sha}:{})})});
+    let sha, obj={};
+    if(g.ok){ const j=await g.json(); sha=j.sha; try{obj=JSON.parse(b64dec(j.content))}catch(e){obj={}} }
+    else if(g.status===401||g.status===403) return false;
+    if(pass) obj={...obj,...(await cifrar(tok,pass))};
+    if(codigo) obj.rec=await cifrar(tok,normCodigo(codigo));
+    obj.v=2;
+    const r=await fetch(API+ACCESO,{method:"PUT",headers:h2,body:JSON.stringify({message:"Panel: actualizar acceso",content:b64enc(JSON.stringify(obj,null,1)),branch:BRANCH,...(sha?{sha}:{})})});
     if(r.ok) return true;
     if(r.status===401||r.status===403) return false;
     await espera(800*(n+1));
   }
   return false;
 }
+function mostrarCodigo(c){ $("codTxt").textContent=c; $("codOv").classList.add("on"); }
+$("codCopy").addEventListener("click",async()=>{ try{await navigator.clipboard.writeText($("codTxt").textContent);toast("Código copiado")}catch(e){toast("Sacale una foto a la pantalla")} });
+$("codOk").addEventListener("click",()=>{ if(confirm("¿Seguro que ya guardaste el código? No se vuelve a mostrar.")) $("codOv").classList.remove("on"); });
 /* Comprueba que la clave de GitHub sirve para guardar; avisa si está por vencer */
 async function probarClave(v){
   try{
@@ -855,12 +961,12 @@ function salir(){
 }
 function mostrarLogin(msg){
   document.body.classList.add("bloqueado");
-  $("loginBox").classList.remove("oculto"); $("setupBox").classList.add("oculto");
+  $("loginBox").classList.remove("oculto"); $("setupBox").classList.add("oculto"); $("recBox").classList.add("oculto");
   $("loginErr").textContent=msg||""; $("passIn").value=""; setTimeout(()=>$("passIn").focus(),50);
 }
 function mostrarSetup(texto){
   document.body.classList.add("bloqueado");
-  $("loginBox").classList.add("oculto"); $("setupBox").classList.remove("oculto");
+  $("loginBox").classList.add("oculto"); $("recBox").classList.add("oculto"); $("setupBox").classList.remove("oculto");
   if(texto) $("setupTxt").innerHTML=texto;
   $("setupErr").textContent=""; setTimeout(()=>$("setTok").focus(),50);
 }
@@ -879,8 +985,38 @@ $("loginForm").addEventListener("submit",async e=>{
     toast("¡Bienvenida! Ya podés editar tu catálogo.");
   }finally{ $("loginBtn").disabled=false; $("loginBtn").textContent="Entrar"; }
 });
-$("olvideBtn").addEventListener("click",e=>{e.preventDefault();
-  mostrarSetup("Para crear una contraseña nueva se necesita la <b>clave de GitHub</b> del catálogo. Si no la tenés, pedile a tu programador que haga este paso.");
+function mostrarRec(){
+  document.body.classList.add("bloqueado");
+  $("loginBox").classList.add("oculto"); $("setupBox").classList.add("oculto"); $("recBox").classList.remove("oculto");
+  $("recErr").textContent=""; setTimeout(()=>$("recCod").focus(),50);
+}
+$("olvideBtn").addEventListener("click",e=>{e.preventDefault(); mostrarRec();});
+$("recVolver").addEventListener("click",e=>{e.preventDefault(); $("recBox").classList.add("oculto"); mostrarLogin("");});
+$("recTec").addEventListener("click",e=>{e.preventDefault(); $("recBox").classList.add("oculto");
+  mostrarSetup("Sin el código de recuperación, la contraseña nueva se crea con la <b>clave de GitHub</b> del catálogo (la tiene quien configuró la página).");
+});
+$("recForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const c=$("recCod").value, p1=$("recPass").value, p2=$("recPass2").value;
+  if(p1.length<8){ $("recErr").textContent="La contraseña debe tener al menos 8 caracteres."; return; }
+  if(p1!==p2){ $("recErr").textContent="Las dos contraseñas no son iguales."; return; }
+  $("recBtn").disabled=true; $("recErr").textContent="";
+  try{
+    const acc=await leerAcceso();
+    if(!acc||!acc.rec){ $("recErr").textContent="Esta tienda todavía no tiene código de recuperación."; return; }
+    let v; try{ v=await descifrar(acc.rec,normCodigo(c)); }catch(_){ $("recErr").textContent="Ese código no es correcto. Revisalo letra por letra."; return; }
+    const pr=await probarClave(v);
+    if(!pr.ok){ $("recErr").textContent="El código es correcto, pero el acceso al catálogo venció. Hay que renovarlo con la clave de GitHub."; return; }
+    if(!(await guardarAcceso(v,{pass:p1}))){ $("recErr").textContent="No se pudo guardar. Revisá la conexión e intentá de nuevo."; return; }
+    $("recCod").value=$("recPass").value=$("recPass2").value="";
+    $("recBox").classList.add("oculto"); entrar(v,true); avisarVencimiento(pr.vence);
+    toast("Listo: ya tenés contraseña nueva.");
+  }finally{ $("recBtn").disabled=false; }
+});
+$("codBtn").addEventListener("click",async()=>{
+  if(!confirm("Se va a crear un código de recuperación nuevo y el anterior deja de servir. ¿Seguir?")) return;
+  const cod=nuevoCodigo();
+  if(await guardarAcceso(token,{codigo:cod})) mostrarCodigo(cod); else toast("No se pudo guardar. Intentá de nuevo.");
 });
 $("volverLogin").addEventListener("click",e=>{e.preventDefault(); mostrarLogin("");});
 $("setupForm").addEventListener("submit",async e=>{
@@ -892,10 +1028,11 @@ $("setupForm").addEventListener("submit",async e=>{
   try{
     const pr=await probarClave(v);
     if(!pr.ok){ $("setupErr").textContent="Esa clave de GitHub no sirve para guardar en el catálogo."; return; }
-    if(!(await guardarAcceso(v,p1))){ $("setupErr").textContent="No se pudo guardar. Revisá la conexión e intentá de nuevo."; return; }
+    const cod=nuevoCodigo();
+    if(!(await guardarAcceso(v,{pass:p1,codigo:cod}))){ $("setupErr").textContent="No se pudo guardar. Revisá la conexión e intentá de nuevo."; return; }
     $("setTok").value=$("setPass").value=$("setPass2").value="";
     entrar(v,true); avisarVencimiento(pr.vence);
-    toast("Acceso listo: desde ahora se entra con la contraseña.");
+    toast("Acceso listo: desde ahora se entra con la contraseña."); mostrarCodigo(cod);
   }finally{ $("setupBtn").disabled=false; $("setupBtn").textContent="Guardar acceso"; }
 });
 /* Menú */
@@ -905,7 +1042,7 @@ document.addEventListener("click",e=>{ if(!e.target.closest("#menu")) cerrarMenu
 $("menu").addEventListener("click",e=>{ if(e.target.closest("a,button")) setTimeout(cerrarMenu,0); });
 $("avisoBtn").addEventListener("click",()=>{ token?$("adminOv").classList.add("on"):mostrarLogin(""); });
 $("salirBtn").addEventListener("click",()=>{
-  if((Object.keys(pend).length||secPend||guardando||subiendo)&&!confirm("Hay cambios guardándose. ¿Cerrar sesión igual?")) return;
+  if((Object.keys(pend).length||secPend||tiendaPend||guardando||subiendo)&&!confirm("Hay cambios guardándose. ¿Cerrar sesión igual?")) return;
   salir(); toast("Sesión cerrada");
 });
 $("menuWa").addEventListener("click",()=>$("sendBtn").click());
@@ -918,8 +1055,10 @@ $("passForm").addEventListener("submit",async e=>{
   if(p1!==p2){ $("passErr").textContent="Las dos contraseñas no son iguales."; return; }
   $("passSave").disabled=true;
   try{
-    if(!(await guardarAcceso(token,p1))){ $("passErr").textContent="No se pudo guardar. Revisá la conexión e intentá de nuevo."; return; }
+    const acc=await leerAcceso(), cod=(acc&&acc.rec)?null:nuevoCodigo();
+    if(!(await guardarAcceso(token,{pass:p1,...(cod?{codigo:cod}:{})}))){ $("passErr").textContent="No se pudo guardar. Revisá la conexión e intentá de nuevo."; return; }
     $("passOv").classList.remove("on"); toast("Contraseña cambiada. Usala la próxima vez que entrés.");
+    if(cod) mostrarCodigo(cod);
   }finally{ $("passSave").disabled=false; }
 });
 /* Configuración técnica: cambiar la clave de GitHub conservando la contraseña de la tienda */
@@ -932,8 +1071,9 @@ $("tokSave").addEventListener("click",async()=>{
   if(!pr.ok){ $("tokErr").textContent="Esa clave no sirve para guardar en el catálogo."; return; }
   const pass=prompt("Para guardarla, escribí la contraseña de la tienda (o una nueva, de 8 caracteres o más):");
   if(!pass||pass.length<8){ $("tokErr").textContent="Se necesita una contraseña de al menos 8 caracteres."; return; }
-  if(!(await guardarAcceso(v,pass))){ $("tokErr").textContent="No se pudo guardar. Intentá de nuevo."; return; }
-  entrar(v,true); $("adminOv").classList.remove("on"); avisarVencimiento(pr.vence); toast("Clave actualizada");
+  const cod=nuevoCodigo();
+  if(!(await guardarAcceso(v,{pass,codigo:cod}))){ $("tokErr").textContent="No se pudo guardar. Intentá de nuevo."; return; }
+  entrar(v,true); $("adminOv").classList.remove("on"); avisarVencimiento(pr.vence); toast("Clave actualizada"); mostrarCodigo(cod);
 });
 /* Compatibilidad: enlace .../precios/#clave=XXXX (conecta este teléfono sin contraseña) */
 async function claveDelEnlace(){
@@ -956,29 +1096,100 @@ claveDelEnlace(); window.addEventListener("hashchange",claveDelEnlace);
   } else avisarVencimiento(pr.vence);
 })();
 
-/* ====== Ordenar secciones ====== */
+/* ====== Secciones: orden, nombre, descripción, portada ====== */
 let borrador=[];
+function secActual(){ return SECCIONES.map(s=>({id:s.id,name:s.name,desc:s.desc||"",img:s.img||""})); }
+function guardarSecciones(lista,msg){
+  secPend=lista.map(s=>({id:s.id,name:(s.name||"").trim()||(SEC_HTML.find(x=>x.id===s.id)||{}).name,desc:(s.desc||"").trim(),...(s.img?{img:s.img}:{})}));
+  LS.set("rp_secpend",secPend); ordenarSecciones(); pintarPick(); render(); pintarEstado();
+  toast(msg); programarGuardado(200);
+}
 function pintarSecList(){
-  $("secList").innerHTML=borrador.map((s,i)=>`<div class="srow" data-i="${i}">
-    <button data-mv="-1" aria-label="Subir" ${i===0?"disabled":""}>↑</button>
-    <button data-mv="1" aria-label="Bajar" ${i===borrador.length-1?"disabled":""}>↓</button>
-    <input value="${esc(s.name)}" aria-label="Nombre de la sección"></div>`).join("");
+  $("secList").innerHTML=borrador.map((s,i)=>`<div class="srow-wrap" data-i="${i}"><div class="srow">
+    <button type="button" data-mv="-1" aria-label="Subir" ${i===0?"disabled":""}>↑</button>
+    <button type="button" data-mv="1" aria-label="Bajar" ${i===borrador.length-1?"disabled":""}>↓</button>
+    <input type="text" data-c="name" value="${esc(s.name)}" aria-label="Nombre de la sección"></div>
+    <textarea data-c="desc" aria-label="Descripción de la sección" placeholder="Descripción corta (se ve debajo del nombre)">${esc(s.desc)}</textarea></div>`).join("");
 }
 $("ordBtn").addEventListener("click",()=>{
   if(!token){ pedirConexion(); return; }
-  borrador=SECCIONES.map(s=>({id:s.id,name:s.name})); pintarSecList(); $("secOv").classList.add("on");
+  borrador=secActual(); pintarSecList(); $("secOv").classList.add("on");
 });
-$("secList").addEventListener("input",e=>{const r=e.target.closest(".srow");if(r&&e.target.tagName==="INPUT")borrador[+r.dataset.i].name=e.target.value});
+$("secList").addEventListener("input",e=>{const r=e.target.closest(".srow-wrap");if(r&&e.target.dataset.c)borrador[+r.dataset.i][e.target.dataset.c]=e.target.value});
 $("secList").addEventListener("click",e=>{
   const b=e.target.closest("[data-mv]"); if(!b) return;
-  const i=+b.closest(".srow").dataset.i, j=i+(+b.dataset.mv); if(j<0||j>=borrador.length) return;
+  const i=+b.closest(".srow-wrap").dataset.i, j=i+(+b.dataset.mv); if(j<0||j>=borrador.length) return;
   [borrador[i],borrador[j]]=[borrador[j],borrador[i]]; pintarSecList();
 });
 $("secClose").addEventListener("click",()=>$("secOv").classList.remove("on"));
-$("secSave").addEventListener("click",()=>{
-  secPend=borrador.map(s=>({id:s.id,name:(s.name||"").trim()||(SEC_HTML.find(x=>x.id===s.id)||{}).name}));
-  LS.set("rp_secpend",secPend); ordenarSecciones(); pintarPick(); render(); pintarEstado();
-  $("secOv").classList.remove("on"); toast("Orden de secciones guardándose…"); programarGuardado(200);
+$("secSave").addEventListener("click",()=>{ $("secOv").classList.remove("on"); guardarSecciones(borrador,"Secciones guardándose…"); });
+
+/* ====== Portadas: la ★ de cada foto ====== */
+let fotoSel=null;
+const rutaSitio=it=>it.origen==="gh"?it.img:it.key.slice(5);
+$("grid").addEventListener("click",e=>{
+  if(!e.target.closest("[data-star]")) return;
+  if(!token){ pedirConexion(); return; }
+  fotoSel=items.find(i=>i.key===e.target.closest(".card").dataset.k); if(!fotoSel) return;
+  const s=SECCIONES.find(x=>x.id===fotoSel.sec)||{};
+  $("fotoTxt").textContent=`"${fotoSel.name}"`; $("fotoSec").textContent=`Portada de la sección "${s.name||""}"`;
+  $("fotoOv").classList.add("on");
+});
+$("fotoNo").addEventListener("click",()=>$("fotoOv").classList.remove("on"));
+$("fotoSec").addEventListener("click",()=>{
+  $("fotoOv").classList.remove("on"); if(!fotoSel) return;
+  const l=secActual(), s=l.find(x=>x.id===fotoSel.sec); if(!s) return;
+  s.img=rutaSitio(fotoSel); guardarSecciones(l,"Portada de la sección cambiada");
+});
+$("fotoInicio").addEventListener("click",()=>{
+  $("fotoOv").classList.remove("on"); if(!fotoSel) return;
+  guardarTienda({heroImg:rutaSitio(fotoSel)},"Foto principal del inicio cambiada");
+});
+
+$("ayudaBtn").addEventListener("click",()=>$("ayudaOv").classList.add("on"));
+$("ayudaOk").addEventListener("click",()=>$("ayudaOv").classList.remove("on"));
+
+/* ====== Datos de la tienda ====== */
+const CAMPOS=[
+  ["heroTitle","Título grande del inicio","text"],
+  ["heroText","Texto del inicio (también sale al pie de página)","area"],
+  ["eyebrow","Frase pequeña sobre el título","text"],
+  ["whatsapp","Número de WhatsApp para pedidos","tel","Solo números. Ejemplo: 58304221 (se agrega 505 solo)."],
+  ["phone","Teléfono como se muestra","text","Ejemplo: +505 5830 4221"],
+  ["hours","Horario","text"],
+  ["address","Dirección","text"],
+  ["waze","Enlace de Waze","text"],
+  ["pickup","Entregas y retiros","text"],
+  ["instagram","Instagram (sin @)","text"],
+  ["facebook","Facebook (nombre de la página)","text"],
+  ["email","Correo","text"]
+];
+function tiendaActual(){ return {...TIENDA_HTML,...(remoto.tienda||{}),...(tiendaPend||{})}; }
+function guardarTienda(cambios,msg){
+  tiendaPend={...(tiendaPend||{}),...cambios}; LS.set("rp_tiendapend",tiendaPend);
+  pintarEstado(); toast(msg); programarGuardado(200);
+}
+$("tiendaBtn").addEventListener("click",()=>{
+  if(!token){ pedirConexion(); return; }
+  const t=tiendaActual();
+  $("tiendaForm").innerHTML=CAMPOS.map(([k,l,tipo,ay])=>`<label for="t_${k}">${esc(l)}</label>`+
+    (tipo==="area"?`<textarea id="t_${k}" data-k="${k}">${esc(t[k]||"")}</textarea>`:`<input type="${tipo==="tel"?"tel":"text"}" id="t_${k}" data-k="${k}" value="${esc(t[k]||"")}">`)+
+    (ay?`<p class="ayuda">${esc(ay)}</p>`:"")).join("");
+  $("tiendaErr").textContent=""; $("tiendaOv").classList.add("on");
+});
+$("tiendaClose").addEventListener("click",()=>$("tiendaOv").classList.remove("on"));
+$("tiendaSave").addEventListener("click",()=>{
+  const t=tiendaActual(), cambios={};
+  $("tiendaForm").querySelectorAll("[data-k]").forEach(el=>{ const v=el.value.trim(); if(v!==(t[el.dataset.k]||"")) cambios[el.dataset.k]=v; });
+  if("whatsapp" in cambios){
+    let n=cambios.whatsapp.replace(/\D/g,""); if(n.length===8) n="505"+n;
+    if(n.length<11){ $("tiendaErr").textContent="El número de WhatsApp no parece completo (8 números, o con 505 adelante)."; return; }
+    cambios.whatsapp=n;
+  }
+  if(["heroTitle","heroText"].some(k=>k in cambios&&!cambios[k])){ $("tiendaErr").textContent="El título y el texto del inicio no pueden quedar vacíos."; return; }
+  $("tiendaOv").classList.remove("on");
+  if(!Object.keys(cambios).length){ toast("No hubo cambios"); return; }
+  guardarTienda(cambios,"Datos de la tienda guardándose…");
 });
 
 cargarTodo();

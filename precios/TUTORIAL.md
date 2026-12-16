@@ -1,5 +1,8 @@
 # Panel de la tienda: cómo editar tu catálogo
 
+> Tus clientes solo pueden **ver** el catálogo. Editar únicamente se puede desde el panel, con tu contraseña.
+> Estas mismas instrucciones están en el panel: **Menú → Ayuda**.
+
 Tu catálogo tiene su propio **panel de administración**. Desde ahí cambiás todo tú
 misma, desde cualquier teléfono, sin depender de nadie.
 
@@ -49,8 +52,14 @@ Para revisarlo como lo ven tus clientes, tocá **Ver catálogo**.
 - **Pasar una foto a otra sección:** en **Sección**, elegí la correcta.
 - **Quitar una foto del catálogo:** tocá la **×** en la esquina de la foto y confirmá.
 - **Ver la foto grande:** tocá la foto.
-- **Ordenar o renombrar secciones:** **Menú → Ordenar secciones**, flechas ↑ ↓ y **Guardar orden**.
+- **Ordenar o renombrar secciones:** **Menú → Secciones**, flechas ↑ ↓ y **Guardar orden**.
+- **Portadas:** la **★** de una foto la pone como portada de su sección o como foto principal del inicio.
+- **Contacto, horario, dirección, redes y textos del inicio:** **Menú → Datos de la tienda**.
+- **Descripción de una sección:** **Menú → Secciones**.
 - **Cambiar tu contraseña:** **Menú → Cambiar contraseña**. Sirve al instante en todos los teléfonos.
+- **Si olvidás la contraseña:** en la entrada, **"Olvidé mi contraseña"**, escribí tu **código de recuperación** y elegí una nueva.
+  (El código te lo muestra el panel una sola vez: guardalo en una foto o en papel.
+  Si lo perdés, **Menú → Crear código de recuperación nuevo**.)
 - **Salir:** **Menú → Cerrar sesión** (por ejemplo, si usaste un teléfono prestado).
 
 ---
@@ -65,9 +74,14 @@ con la contraseña de la tienda en `precios/acceso.json`; sin la contraseña no 
 3. Permissions → Repository permissions → **Contents: Read and write**.
 4. Expiration: la más larga que permita GitHub.
 5. Abrí `https://josecaste251-commits.github.io/regalosplus/admin/`. Como todavía no hay
-   acceso, aparece **"Configurar el acceso"**: pegá la clave, elegí la contraseña de la
-   tienda (8 caracteres o más) y tocá **Guardar acceso**.
-6. Pasale la contraseña a la dueña. Listo: desde ahí ella es autónoma.
+   acceso, aparece **"Configurar el acceso"** (tiene un botón que abre GitHub en la página
+   de crear la clave): pegá la clave, elegí la contraseña de la tienda (8 caracteres o más)
+   y tocá **Guardar acceso**.
+6. El panel muestra el **código de recuperación**. Pasale a la dueña la contraseña y ese
+   código (que le saque foto). Listo: desde ahí ella es autónoma, incluso si olvida la contraseña.
+
+**Importante:** el sitio vive en la cuenta de GitHub `josecaste251-commits`. Si esa cuenta
+se borra o el repositorio se hace privado sin GitHub Pages, el catálogo deja de verse.
 
 **Si la clave de GitHub vence:** el panel le avisa a la dueña 30 días antes (cuando GitHub
 informa la fecha). Para renovarla: crear una clave nueva y en el panel ir a

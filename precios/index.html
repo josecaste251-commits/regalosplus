@@ -89,6 +89,15 @@ main{max-width:1120px;margin:auto;padding:22px 16px}
 .srow-wrap textarea{min-height:56px;margin-top:6px;font-size:14px}
 .opc{display:grid;gap:8px;margin-top:8px}
 .opc .btn{text-align:left}
+.squit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:13px;font-weight:700;color:var(--gris)}
+.squit select{border:1px solid var(--linea);border-radius:8px;padding:5px 6px;font-size:13px;max-width:100%}
+.lnk{font-weight:800;font-size:13px;color:var(--salvia);text-decoration:underline;text-underline-offset:3px;padding:2px 0}
+.lnk.rojo{color:var(--rojo)} .lnk:disabled{opacity:.4}
+.peqtxt{color:var(--gris)}
+.srow-wrap.quitada{background:#fff3ec;border-color:#f0cdb9;font-size:13.5px;color:#8a4a33}
+.foto-pick{display:flex!important;align-items:center;justify-content:center;aspect-ratio:4/3;border:2px dashed var(--rosa2);border-radius:14px;background:#fffdfb;cursor:pointer;overflow:hidden;text-transform:none!important;letter-spacing:0!important;font-size:15px!important;color:var(--cobre)!important;margin:0!important}
+.foto-pick img{width:100%;height:100%;object-fit:contain;background:#fff}
+.foto-pick.lista{border-style:solid;border-color:var(--salvia)}
 .bd{padding:12px 12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
 .lbl{font-size:10.5px;font-weight:800;color:var(--gris);margin:4px 0 -4px;text-transform:uppercase;letter-spacing:.08em}
 .name{width:100%;border:1px solid transparent;border-radius:10px;padding:6px 8px;margin:-2px -8px 0;font-size:14.5px;font-weight:800;background:none;width:calc(100% + 16px)}
@@ -247,7 +256,7 @@ body.bloqueado .top,body.bloqueado main,body.bloqueado .foot{visibility:hidden}
       <div class="btns">
       <button class="add" id="addBtn">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        Agregar fotos
+        Agregar arreglo
       </button>
       <button class="add carp" id="carpetaBtn">Exportar de carpeta de fotos</button>
       </div>
@@ -317,12 +326,37 @@ body.bloqueado .top,body.bloqueado main,body.bloqueado .foot{visibility:hidden}
 <div class="ov" id="secOv">
   <div class="panel ancho">
     <h3>Secciones</h3>
-    <p>Con las flechas cambiás el orden en que aparecen en el catálogo. También podés cambiar el nombre y la descripción. La foto de portada se elige con la ★ de cada foto.</p>
+    <p>Con las flechas cambiás el orden en que aparecen en el catálogo. También podés cambiar el nombre y la descripción, quitar una sección o agregar una nueva. La foto de portada se elige con la ★ de cada foto.</p>
     <div id="secList"></div>
     <div class="row">
       <button class="btn pri" id="secSave">Guardar orden</button>
       <button class="btn" id="secClose">Cancelar</button>
     </div>
+  </div>
+</div>
+
+<div class="ov" id="nuevoOv">
+  <div class="panel ancho">
+    <h3>Agregar un arreglo</h3>
+    <form id="nuevoForm" novalidate>
+      <label>1. Foto</label>
+      <label class="foto-pick" id="nPick" for="nFoto">
+        <img id="nPrev" alt="" hidden>
+        <span id="nPickTxt">Tocá aquí para elegir la foto</span>
+      </label>
+      <input type="file" id="nFoto" accept="image/*" hidden>
+      <label for="nSec">2. Sección donde va</label>
+      <select id="nSec" class="secsel"></select>
+      <label for="nNom">3. Nombre</label>
+      <input type="text" id="nNom" placeholder="Ej.: Bandeja de cumpleaños con globos rosados" maxlength="90">
+      <label for="nDesc">4. Descripción</label>
+      <textarea id="nDesc" placeholder="Qué incluye, tamaño, colores…"></textarea>
+      <div class="err" id="nErr"></div>
+      <div class="row">
+        <button class="btn pri" type="submit" id="nOk">Publicar arreglo</button>
+        <button class="btn" type="button" id="nNo">Cancelar</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -354,14 +388,15 @@ body.bloqueado .top,body.bloqueado main,body.bloqueado .foot{visibility:hidden}
 <div class="ov" id="ayudaOv">
   <div class="panel ancho">
     <h3>Cómo usar tu panel</h3>
-    <p><b>Agregar una foto:</b> elegí la sección arriba → <b>+ Agregar fotos</b> → elegí la foto → escribí la <b>descripción</b>. Se guarda sola.</p>
+    <p><b>Agregar un arreglo:</b> tocá <b>+ Agregar arreglo</b> → elegí la <b>foto</b> → elegí la <b>sección</b> donde va → escribí el <b>nombre</b> y la <b>descripción</b> → <b>Publicar arreglo</b>.</p>
     <p><b>¿Ya se ve?</b> Arriba dice <b>"Publicado: el catálogo está al día"</b> cuando tus clientes ya lo ven (tarda 1 o 2 minutos).</p>
     <p><b>Cambiar nombre o descripción:</b> tocá el texto debajo de la foto y escribí.</p>
     <p><b>Mover de sección:</b> en <b>Sección</b>, elegí la correcta.</p>
     <p><b>Quitar una foto:</b> la <b>×</b> en la esquina de la foto.</p>
     <p><b>Portadas:</b> la <b>★</b> de una foto la pone como portada de su sección o como foto principal del inicio.</p>
     <p><b>Contacto, horario, textos del inicio:</b> Menú → <b>Datos de la tienda</b>.</p>
-    <p><b>Orden, nombres y descripciones de las secciones:</b> Menú → <b>Secciones</b>.</p>
+    <p><b>Secciones:</b> Menú → <b>Secciones</b>. Ahí cambiás el orden, el nombre y la descripción, <b>agregás</b> una sección nueva o <b>quitás</b> una (sus fotos pasan a la sección que elijas).</p>
+    <p>En el catálogo, tus clientes ven <b>solo secciones</b>: nunca todos los arreglos mezclados. Las secciones sin fotos no se muestran.</p>
     <p><b>Contraseña:</b> Menú → <b>Cambiar contraseña</b>. Si la olvidás: en la entrada, <b>"Olvidé mi contraseña"</b> y tu <b>código de recuperación</b>.</p>
     <p>Tus clientes solo pueden <b>ver</b> el catálogo. Editar únicamente se puede desde aquí, con tu contraseña.</p>
     <div class="row"><button class="btn pri" id="ayudaOk" type="button">Entendido</button></div>
@@ -444,7 +479,10 @@ function ordenarSecciones(){
   const orden = secPend || remoto.secciones;
   if(!Array.isArray(orden)){ SECCIONES = SEC_HTML.slice(); return; }
   const pos = {}; orden.forEach((s,i)=>pos[s.id]=i);
-  SECCIONES = SEC_HTML.map(s=>{const o=orden.find(x=>x.id===s.id)||{};return {...s, name:o.name||s.name, desc:typeof o.desc==="string"?o.desc:s.desc, img:o.img||s.img}})
+  const nuevas = orden.filter(o=>o&&o.nueva&&!o.oculta&&!SEC_HTML.some(s=>s.id===o.id)).map(o=>({id:o.id,name:o.name,desc:"",img:"",nueva:true}));
+  SECCIONES = SEC_HTML.concat(nuevas)
+    .filter(s=>!(orden.find(x=>x.id===s.id)||{}).oculta)
+    .map(s=>{const o=orden.find(x=>x.id===s.id)||{};return {...s, name:o.name||s.name, desc:typeof o.desc==="string"?o.desc:s.desc, img:o.img||s.img}})
     .sort((a,b)=>((a.id in pos)?pos[a.id]:999)-((b.id in pos)?pos[b.id]:999));
 }
 async function leerFotos(){
@@ -665,9 +703,53 @@ function pedirConexion(){ mostrarLogin("Entrá con tu contraseña para seguir.")
 $("viewer").addEventListener("click",()=>$("viewer").classList.remove("on"));
 
 /* ====== Fotos nuevas ====== */
+/* ====== Agregar un arreglo: foto + sección + nombre + descripción, todo junto ====== */
+let nArchivo=null;
+function abrirNuevo(){
+  nArchivo=null; $("nFoto").value=""; $("nPrev").hidden=true; $("nPrev").removeAttribute("src");
+  $("nPickTxt").hidden=false; $("nPick").classList.remove("lista");
+  $("nSec").innerHTML=SECCIONES.map(s=>`<option value="${s.id}"${s.id===actual?" selected":""}>${esc(s.name)}</option>`).join("");
+  $("nNom").value=""; $("nDesc").value=""; $("nErr").textContent=""; $("nOk").disabled=false; $("nOk").textContent="Publicar arreglo";
+  $("nuevoOv").classList.add("on");
+}
 $("addBtn").addEventListener("click",()=>{
   if(!token){ pedirConexion(); return; }
-  $("fileIn").click();
+  if(subiendo){ toast("Esperá que termine la foto que se está subiendo"); return; }
+  abrirNuevo();
+});
+$("nFoto").addEventListener("change",e=>{
+  const f=e.target.files[0]; if(!f) return;
+  nArchivo=f; $("nPrev").src=URL.createObjectURL(f); $("nPrev").hidden=false; $("nPickTxt").hidden=true; $("nPick").classList.add("lista");
+});
+$("nNo").addEventListener("click",()=>$("nuevoOv").classList.remove("on"));
+$("nuevoForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const dest=$("nSec").value, desc=$("nDesc").value.trim();
+  let nom=$("nNom").value.trim();
+  if(!nArchivo){ $("nErr").textContent="Falta elegir la foto."; return; }
+  if(!dest){ $("nErr").textContent="Elegí la sección."; return; }
+  if(!desc){ $("nErr").textContent="Escribí la descripción: es lo que leen tus clientes."; return; }
+  if(!nom) nom=desc.split(/\s+/).slice(0,6).join(" ").replace(/[.,;:]$/,"");
+  $("nOk").disabled=true; $("nOk").textContent="Subiendo…"; $("nErr").textContent="";
+  subiendo=true; clearTimeout(timer); pintarEstado(); pantallaEncendida(true);
+  try{
+    const blob=await achicar(nArchivo);
+    const limpio=nom.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"arreglo";
+    const path=`${FOLDER}/${dest}/${Date.now()}-${limpio}.jpg`;
+    const b=await gitApi("blobs",{method:"POST",body:JSON.stringify({content:await aBase64(blob),encoding:"base64"})});
+    if(!(await guardarTanda([{path,sha:b.sha,blob,name:nom,desc}],dest))) throw new Error("guardar");
+    const key="gh:"+path;
+    ghFotos[key]={key,img:path,src:URL.createObjectURL(blob),sha:b.sha,sec:dest,name:nom,origen:"gh"};
+    $("nuevoOv").classList.remove("on");
+    actual=dest; LS.set("rp_sec",actual); armar(); render();
+    toast(`Listo: "${nom}" quedó en "${(SECCIONES.find(s=>s.id===dest)||{}).name||dest}".`);
+    mostrarNueva(key);
+  }catch(err){
+    $("nErr").textContent=err.fatal?"Tu sesión venció. Cerrá sesión y entrá de nuevo.":"No se pudo subir. Revisá la señal e intentá de nuevo.";
+  }finally{
+    subiendo=false; pantallaEncendida(false); pintarEstado(); programarGuardado(400);
+    $("nOk").disabled=false; $("nOk").textContent="Publicar arreglo";
+  }
 });
 /* Subida de muchas fotos (probado para 100+):
    - cada foto se sube como "blob" a un ritmo que GitHub acepta (~60 por minuto)
@@ -710,7 +792,7 @@ async function guardarTanda(lista,dest,borrar=[]){
       const com=await gitApi("commits/"+padre);
       const d=await leerDatos(padre);
       const its={...d.items};
-      lista.forEach(x=>{ its["gh:"+x.path]={img:x.path,sec:dest,name:x.name,price:0,desc:""}; });
+      lista.forEach(x=>{ its["gh:"+x.path]={img:x.path,sec:dest,name:x.name,price:0,desc:x.desc||""}; });
       const act=new Date().toISOString();
       const datos=JSON.stringify({v:1,actualizado:act,...(d.tienda?{tienda:d.tienda}:{}),...(d.secciones?{secciones:d.secciones}:{}),items:its},null,1);
       const arbol=await gitApi("trees",{method:"POST",body:JSON.stringify({base_tree:com.tree.sha,tree:lista.map(x=>({path:x.path,mode:"100644",type:"blob",sha:x.sha}))
@@ -730,7 +812,7 @@ function mostrarNueva(key){
   const c=document.querySelector(`.card[data-k="${CSS.escape(key)}"]`); if(!c) return;
   c.classList.add("recien"); setTimeout(()=>c.classList.remove("recien"),6000);
   c.scrollIntoView({block:"center",behavior:"smooth"});
-  const t=c.querySelector("textarea"); if(t) setTimeout(()=>t.focus({preventScroll:true}),500);
+  const t=c.querySelector("textarea"); if(t&&!t.value.trim()) setTimeout(()=>t.focus({preventScroll:true}),500);
 }
 let wake=null;
 async function pantallaEncendida(on){
@@ -1098,18 +1180,33 @@ claveDelEnlace(); window.addEventListener("hashchange",claveDelEnlace);
 
 /* ====== Secciones: orden, nombre, descripción, portada ====== */
 let borrador=[];
-function secActual(){ return SECCIONES.map(s=>({id:s.id,name:s.name,desc:s.desc||"",img:s.img||""})); }
-function guardarSecciones(lista,msg){
-  secPend=lista.map(s=>({id:s.id,name:(s.name||"").trim()||(SEC_HTML.find(x=>x.id===s.id)||{}).name,desc:(s.desc||"").trim(),...(s.img?{img:s.img}:{})}));
-  LS.set("rp_secpend",secPend); ordenarSecciones(); pintarPick(); render(); pintarEstado();
+function secActual(){ return SECCIONES.map(s=>({id:s.id,name:s.name,desc:s.desc||"",img:s.img||"",...(s.nueva?{nueva:true}:{})})); }
+function guardarSecciones(lista,msg,quitadas=[]){
+  const antes=(secPend||remoto.secciones||[]).filter(o=>o&&o.oculta&&!lista.some(s=>s.id===o.id)&&!quitadas.includes(o.id));
+  secPend=lista.map(s=>({id:s.id,name:(s.name||"").trim()||(SEC_HTML.find(x=>x.id===s.id)||{}).name,desc:(s.desc||"").trim(),...(s.img?{img:s.img}:{}),...(s.nueva?{nueva:true}:{})}))
+    .concat(antes).concat(quitadas.map(id=>({id,oculta:true,...(SEC_HTML.some(s=>s.id===id)?{}:{nueva:true})})));
+  LS.set("rp_secpend",secPend); ordenarSecciones(); pintarPick(); armar(); render(); pintarEstado();
   toast(msg); programarGuardado(200);
 }
+function idSeccion(nombre){
+  const base=nombre.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30)||"seccion";
+  const usados=new Set(SEC_HTML.map(s=>s.id).concat((secPend||remoto.secciones||[]).map(s=>s.id)).concat(borrador.map(s=>s.id)));
+  let id=base,n=2; while(usados.has(id)) id=base+"-"+(n++); return id;
+}
+const fotosDe=id=>items.filter(i=>i.sec===id).length;
 function pintarSecList(){
-  $("secList").innerHTML=borrador.map((s,i)=>`<div class="srow-wrap" data-i="${i}"><div class="srow">
+  const vivas=borrador.filter(s=>!s.quitar);
+  $("secList").innerHTML=borrador.map((s,i)=>{
+    if(s.quitar) return `<div class="srow-wrap quitada" data-i="${i}"><b>${esc(s.name||"Sección nueva")}</b> se va a quitar${s.mover?` — sus fotos pasan a "${esc((borrador.find(x=>x.id===s.mover)||{}).name||"")}"`:""}. <button type="button" class="lnk" data-des>Deshacer</button></div>`;
+    const n=fotosDe(s.id), otras=vivas.filter(x=>x.id!==s.id);
+    return `<div class="srow-wrap" data-i="${i}"><div class="srow">
     <button type="button" data-mv="-1" aria-label="Subir" ${i===0?"disabled":""}>↑</button>
     <button type="button" data-mv="1" aria-label="Bajar" ${i===borrador.length-1?"disabled":""}>↓</button>
-    <input type="text" data-c="name" value="${esc(s.name)}" aria-label="Nombre de la sección"></div>
-    <textarea data-c="desc" aria-label="Descripción de la sección" placeholder="Descripción corta (se ve debajo del nombre)">${esc(s.desc)}</textarea></div>`).join("");
+    <input type="text" data-c="name" value="${esc(s.name)}" aria-label="Nombre de la sección" placeholder="Nombre de la sección"></div>
+    <textarea data-c="desc" aria-label="Descripción de la sección" placeholder="Descripción corta (se ve debajo del nombre)">${esc(s.desc)}</textarea>
+    <div class="squit">${s.preguntar&&n?`<span>Sus ${n} foto(s) pasan a:</span> <select data-dest>${otras.map(x=>`<option value="${x.id}">${esc(x.name||"Sección nueva")}</option>`).join("")}</select> <button type="button" class="lnk rojo" data-conf>Quitar</button> <button type="button" class="lnk" data-canc>No</button>`
+      :`<span class="peqtxt">${n} foto${n===1?"":"s"}</span> <button type="button" class="lnk rojo" data-quit ${vivas.length<2?"disabled":""}>Quitar sección</button>`}</div></div>`;
+  }).join("")+`<button type="button" class="btn full" id="secAdd" style="margin-top:4px">+ Agregar sección</button>`;
 }
 $("ordBtn").addEventListener("click",()=>{
   if(!token){ pedirConexion(); return; }
@@ -1117,12 +1214,34 @@ $("ordBtn").addEventListener("click",()=>{
 });
 $("secList").addEventListener("input",e=>{const r=e.target.closest(".srow-wrap");if(r&&e.target.dataset.c)borrador[+r.dataset.i][e.target.dataset.c]=e.target.value});
 $("secList").addEventListener("click",e=>{
-  const b=e.target.closest("[data-mv]"); if(!b) return;
-  const i=+b.closest(".srow-wrap").dataset.i, j=i+(+b.dataset.mv); if(j<0||j>=borrador.length) return;
-  [borrador[i],borrador[j]]=[borrador[j],borrador[i]]; pintarSecList();
+  if(e.target.id==="secAdd"){
+    borrador.push({id:"nueva-"+Date.now(),name:"",desc:"",img:"",nueva:true,provisoria:true}); pintarSecList();
+    const ins=$("secList").querySelectorAll('input[data-c="name"]'); ins[ins.length-1].focus(); return;
+  }
+  const w=e.target.closest(".srow-wrap"); if(!w) return;
+  const i=+w.dataset.i, s=borrador[i];
+  const b=e.target.closest("[data-mv]");
+  if(b){ const j=i+(+b.dataset.mv); if(j<0||j>=borrador.length) return; [borrador[i],borrador[j]]=[borrador[j],borrador[i]]; pintarSecList(); return; }
+  if(e.target.closest("[data-quit]")){ if(fotosDe(s.id)){ s.preguntar=true; } else if(s.provisoria){ borrador.splice(i,1); } else { s.quitar=true; } pintarSecList(); return; }
+  if(e.target.closest("[data-canc]")){ s.preguntar=false; pintarSecList(); return; }
+  if(e.target.closest("[data-conf]")){ s.mover=w.querySelector("[data-dest]").value; s.quitar=true; s.preguntar=false; pintarSecList(); return; }
+  if(e.target.closest("[data-des]")){ s.quitar=false; s.mover=null; pintarSecList(); return; }
 });
 $("secClose").addEventListener("click",()=>$("secOv").classList.remove("on"));
-$("secSave").addEventListener("click",()=>{ $("secOv").classList.remove("on"); guardarSecciones(borrador,"Secciones guardándose…"); });
+$("secSave").addEventListener("click",()=>{
+  const vivas=borrador.filter(s=>!s.quitar);
+  if(vivas.some(s=>!(s.name||"").trim())){ toast("Ponele nombre a todas las secciones"); return; }
+  // las secciones nuevas reciben su identificador definitivo a partir del nombre
+  vivas.filter(s=>s.provisoria).forEach(s=>{ const nuevo=idSeccion(s.name.trim()); borrador.forEach(x=>{ if(x.mover===s.id) x.mover=nuevo; }); s.id=nuevo; delete s.provisoria; });
+  // las fotos de las secciones que se quitan pasan a la sección elegida
+  borrador.filter(s=>s.quitar&&s.mover).forEach(s=>{
+    items.filter(it=>it.sec===s.id).forEach(it=>{ it.sec=s.mover; cambiar(it.key,{sec:s.mover,...(it.origen==="gh"?{img:it.img,name:it.name}:{})}); });
+  });
+  const quitadas=borrador.filter(s=>s.quitar&&!s.provisoria).map(s=>s.id);
+  if(quitadas.includes(actual)) actual=vivas[0].id;
+  $("secOv").classList.remove("on");
+  guardarSecciones(vivas.map(({quitar,mover,preguntar,...r})=>r),"Secciones guardándose…",quitadas);
+});
 
 /* ====== Portadas: la ★ de cada foto ====== */
 let fotoSel=null;

@@ -17,18 +17,16 @@ misma, desde cualquier teléfono, sin depender de nadie.
 
 ---
 
-## Agregar una foto a una sección que ya existe
+## Agregar un arreglo (foto + descripción + sección)
 
-1. Arriba, tocá la sección. Ejemplo: **Arreglos florales**.
-   Vas a ver todas las fotos que ya tiene.
-2. Tocá **+ Agregar fotos** y elegí la foto (o varias) de tu galería.
-3. Esperá el mensaje **"Listo: 1 foto(s) en Arreglos florales. Escribí la descripción."**
+1. Tocá **+ Agregar arreglo**.
+2. **Foto:** tocá el recuadro y elegí la foto de tu galería.
+3. **Sección donde va:** elegí la sección (viene marcada la que estabas viendo).
+4. **Nombre** y **Descripción:** qué incluye, tamaño, colores, etc.
+5. Tocá **Publicar arreglo** y esperá el mensaje **"Listo: … quedó en …"**.
    No cerrés la página mientras sube.
-4. La foto nueva queda marcada con un borde verde y el cursor ya está en la
-   **Descripción**: escribí qué incluye, tamaño, colores, etc.
-5. Si querés, cambiá el **nombre** (el texto en negrita debajo de la foto).
 
-No hace falta crear otra sección: la foto entra en la sección en la que estás.
+El panel te lleva a esa sección y deja el arreglo nuevo marcado con un borde verde.
 El borde blanco sobrante de la foto se recorta solo, para que se vea igual que las demás.
 
 ## ¿Ya se ve en el catálogo?
@@ -52,7 +50,11 @@ Para revisarlo como lo ven tus clientes, tocá **Ver catálogo**.
 - **Pasar una foto a otra sección:** en **Sección**, elegí la correcta.
 - **Quitar una foto del catálogo:** tocá la **×** en la esquina de la foto y confirmá.
 - **Ver la foto grande:** tocá la foto.
-- **Ordenar o renombrar secciones:** **Menú → Secciones**, flechas ↑ ↓ y **Guardar orden**.
+- **Secciones:** **Menú → Secciones**. Flechas ↑ ↓ para el orden, nombre y descripción,
+  **+ Agregar sección** para crear una nueva, y **Quitar sección** para quitarla
+  (te pregunta a qué sección pasar sus fotos). Al final, **Guardar orden**.
+- En el catálogo tus clientes ven **solo secciones**, nunca todos los arreglos mezclados.
+  Una sección sin fotos no se muestra hasta que le agregués su primer arreglo.
 - **Portadas:** la **★** de una foto la pone como portada de su sección o como foto principal del inicio.
 - **Contacto, horario, dirección, redes y textos del inicio:** **Menú → Datos de la tienda**.
 - **Descripción de una sección:** **Menú → Secciones**.

@@ -435,8 +435,17 @@ input,textarea,select,.name,.desc,.secsel,.price input,.panel input[type=passwor
 
 <script>
 /* ====== Ajustes ====== */
-const OWNER = "josecaste251-commits";
-const REPO = "regalosplus";
+/* Cuenta y proyecto de GitHub: se deducen de la dirección donde está publicado el sitio
+   (cuenta.github.io/proyecto/ o cuenta.github.io/ si el proyecto se llama cuenta.github.io).
+   Así, si se cambia el nombre de la cuenta o del proyecto, el panel sigue funcionando solo. */
+let OWNER = "josecaste251-commits", REPO = "regalosplus";
+(function(){
+  const host = location.hostname.toLowerCase();
+  if(!/\.github\.io$/.test(host)) return;
+  OWNER = host.replace(/\.github\.io$/, "");
+  const primero = location.pathname.split("/").filter(Boolean)[0] || "";
+  REPO = (primero && !["precios","admin"].includes(primero) && !/\.html?$/.test(primero)) ? primero : host;
+})();
 const BRANCH = "main";
 const FOLDER = "precios/fotos";
 const DATA = "precios/catalogo.json";
@@ -935,6 +944,7 @@ $("fileIn").addEventListener("change",async e=>{
    Se ponen las fotos en precios/carpeta (desde GitHub, con el link "Abrir la carpeta")
    y el botón las pasa a la sección elegida: las achica, las mete al catálogo y vacía la carpeta. */
 const CARPETA="precios/carpeta";
+(()=>{ const a=document.querySelector('#setupBox a[href*="personal-access-tokens"]'); if(a) a.href=a.href.replace(/target_name=[^&]*/, "target_name="+encodeURIComponent(OWNER)); })();
 $("carpetaLink").href=`https://github.com/${OWNER}/${REPO}/upload/${BRANCH}/${CARPETA}`;
 $("carpetaBtn").addEventListener("click",async()=>{
   if(!token){ pedirConexion(); return; }
